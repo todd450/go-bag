@@ -1056,6 +1056,19 @@ test("vercel.json serves / and /app fresh, the scripts forever, and photos throu
   for (const p of ["/app", "/app/"]) assert.equal(v.rewrites.find(r => r.source === p)?.destination, "/app/index.html", `${p} is served, not redirected`);
   assert.ok(!("trailingSlash" in v) && !("cleanUrls" in v), "no setting that redirects /app and /app/ into each other");
   assert.ok(!(v.redirects || []).some(r => /^\/app/.test(r.source)), "no redirect on /app");
+  assert.ok((v.redirects || []).every(r => r.has?.some(h => h.type === "host")), "every redirect is for another host, so the live address redirects nothing");
+});
+
+test("the old address forwards every path to gobag.fivebadgers.com, temporarily while sign-in still names it", () => {
+  const v = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
+  // Supabase's Site URL still names the old host, so a sign-in link may land there and must be carried
+  // across with its ?code. A 307 keeps that and leaves the move undoable; it becomes 308 once Supabase moves.
+  assert.deepEqual(v.redirects, [{
+    source: "/:path*",
+    has: [{ type: "host", value: "gobag.halfbadger.com" }],
+    destination: "https://gobag.fivebadgers.com/:path*",
+    permanent: false,
+  }]);
 });
 
 test("Claude's JSON answers parse even with a stray code fence or sentence around them", async () => {

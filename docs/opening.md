@@ -3,11 +3,14 @@
 The founder's checklist from #70: follow it top to bottom, and don't skip ahead. The site stays
 behind Vercel's Deployment Protection until step 5 comes back all 0s (D7).
 
-The site's domain is `gobag.halfbadger.com` (24 Nov 2026): it is on the Vercel project,
-Supabase's Redirect URLs allow it, and Supabase's Site URL is `https://gobag.halfbadger.com/app`,
-as step 3 asks.
+The site's domain is `gobag.fivebadgers.com` (2 Dec 2026, after the lab's rename to Five Badgers).
+It is on the Vercel project. The old `gobag.halfbadger.com` (24 Nov 2026) stays on the project and
+forwards every path and query to the new host with a 307 (`vercel.json`). Supabase's Redirect URLs
+must allow `https://gobag.fivebadgers.com/app` and its Site URL must become that address, as step 3
+asks; until then a sign-in link may land on the old host and the forward carries it across. Once
+Supabase names the new host, the forward can become permanent (308).
 
-Placeholders: `go-bag.example` stands for the founder's domain (D8; now `gobag.halfbadger.com`),
+Placeholders: `go-bag.example` stands for the founder's domain (D8; now `gobag.fivebadgers.com`),
 `alex@example.com` and `sam@example.com` for real addresses, and `<household_id>` for a household's
 id, copied from the SQL that finds it. Run SQL in the Supabase dashboard's SQL Editor for project
 `go-bag`. A session may run it for you only with your yes, since it touches the family's data.
