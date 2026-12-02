@@ -8,9 +8,9 @@
   },
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "gobag.halfbadger.com" }],
-      "destination": "https://gobag.fivebadgers.com/:path*",
+      "destination": "https://gobag.fivebadgers.com/$1",
       "permanent": false
     }
   ],
