@@ -1063,10 +1063,11 @@ test("the old address forwards every path to gobag.fivebadgers.com, temporarily 
   const v = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
   // Supabase's Site URL still names the old host, so a sign-in link may land there and must be carried
   // across with its ?code. A 307 keeps that and leaves the move undoable; it becomes 308 once Supabase moves.
+  // "/(.*)", not "/:path*": on Vercel the latter skipped "/" and "/app/" (any path ending in a slash), seen live on 2 Dec 2026.
   assert.deepEqual(v.redirects, [{
-    source: "/:path*",
+    source: "/(.*)",
     has: [{ type: "host", value: "gobag.halfbadger.com" }],
-    destination: "https://gobag.fivebadgers.com/:path*",
+    destination: "https://gobag.fivebadgers.com/$1",
     permanent: false,
   }]);
 });
