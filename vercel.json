@@ -11,7 +11,7 @@
       "source": "/(.*)",
       "has": [{ "type": "host", "value": "gobag.halfbadger.com" }],
       "destination": "https://gobag.fivebadgers.com/$1",
-      "permanent": false
+      "permanent": true
     }
   ],
   "rewrites": [

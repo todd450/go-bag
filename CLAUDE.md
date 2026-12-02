@@ -27,8 +27,8 @@ rule that must hold becomes a test in `check.sh`, a lint rule or a hook, and its
 - **Shipping:** changes reach `main` only through a pull request. Merging to `main` deploys to
   production: yes. Vercel builds every push to `main` and makes it production at
   https://gobag.fivebadgers.com (2 Dec 2026; it was `gobag.halfbadger.com` from 24 Nov, which now
-  forwards every path there with a 307 from `vercel.json`, kept temporary until Supabase's Site URL
-  names the new host). `go-bag.vercel.app` still serves the same deployment,
+  forwards every path there with a permanent 308 from `vercel.json`, since Supabase's Site URL
+  names the new host, #188). `go-bag.vercel.app` still serves the same deployment,
   with no redirect, and stays on Supabase's redirect list. The integrator merges even though merging
   deploys (the founder, 11 Nov 2026): once a PR's reviewers have approved it, the integrator readies
   it (up to date, Vercel preview built) and turns on auto-merge, and GitHub merges it when the
