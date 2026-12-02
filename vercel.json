@@ -6,6 +6,14 @@
   "functions": {
     "api/sample.mjs": { "maxDuration": 300 }
   },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "gobag.halfbadger.com" }],
+      "destination": "https://gobag.fivebadgers.com/:path*",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     { "source": "/_blob/:id", "destination": "/api/blob?id=:id" },
     { "source": "/app", "destination": "/app/index.html" },

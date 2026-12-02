@@ -2,7 +2,7 @@
 
 Photograph what is in your emergency kits and see how ready your household is: scores sized to who
 lives with you, where you live, and the emergencies you care about most, plus a shopping list and a
-family plan that close the gaps. It runs at https://gobag.halfbadger.com, with a public landing at
+family plan that close the gaps. It runs at https://gobag.fivebadgers.com, with a public landing at
 `/` and the app at `/app` behind a sign-in. Anyone can create an account: each account gets a
 private household of its own, and the founder's family shares one. *(Drafted from the founder's
 requests; the founder rewrites it.)*
@@ -26,7 +26,9 @@ rule that must hold becomes a test in `check.sh`, a lint rule or a hook, and its
   is `tests/household.json`.
 - **Shipping:** changes reach `main` only through a pull request. Merging to `main` deploys to
   production: yes. Vercel builds every push to `main` and makes it production at
-  https://gobag.halfbadger.com (24 Nov 2026). `go-bag.vercel.app` still serves the same deployment,
+  https://gobag.fivebadgers.com (2 Dec 2026; it was `gobag.halfbadger.com` from 24 Nov, which now
+  forwards every path there with a 307 from `vercel.json`, kept temporary until Supabase's Site URL
+  names the new host). `go-bag.vercel.app` still serves the same deployment,
   with no redirect, and stays on Supabase's redirect list. The integrator merges even though merging
   deploys (the founder, 11 Nov 2026): once a PR's reviewers have approved it, the integrator readies
   it (up to date, Vercel preview built) and turns on auto-merge, and GitHub merges it when the
