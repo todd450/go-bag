@@ -804,7 +804,6 @@ html:has(.review-sheet) { overflow: hidden; }
 .gs-head { border-bottom: 2pt solid #000; padding-bottom: 6pt; }
 .gs-eye { font-size: 10pt; }
 .gs-head h2 { font-size: 24pt; font-weight: 700; line-height: 1.1; margin-top: 2pt; }
-.gs-line { font-size: 11pt; margin-top: 2pt; }
 .gs-steps { list-style: none; margin: 0; padding: 0; }
 .gs-steps li { display: grid; grid-template-columns: 15pt 16pt minmax(0, 1fr); gap: 0 8pt; align-items: start; padding: 9pt 0; border-bottom: .75pt solid #000; break-inside: avoid; }
 .gs-box { width: 15pt; height: 15pt; border: 1.5pt solid #000; border-radius: 2pt; margin-top: 2pt; }
@@ -814,7 +813,7 @@ html:has(.review-sheet) { overflow: hidden; }
 .gs-blank { display: inline-block; width: 55%; height: 1em; border-bottom: 1pt solid #000; vertical-align: baseline; }
 .gs-none { font-size: 12pt; margin: 10pt 0 4pt; }
 .gs-sup { margin: 0; padding-left: 14pt; font-size: 12pt; line-height: 1.5; }
-.gs-foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12pt; margin-top: 16pt; padding-top: 8pt; border-top: 2pt solid #000; font-size: 11pt; line-height: 1.35; break-inside: avoid; }
+.gs-foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12pt; margin-top: 16pt; padding-top: 8pt; border-top: 2pt solid #000; font-size: 12pt; line-height: 1.35; break-inside: avoid; }
 .gs-foot h3 { font-size: 10pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3pt; }
 .gs-foot p { margin-bottom: 3pt; }
 .gs-foot .gs-blank { display: block; width: 100%; height: 1.4em; }
@@ -1904,7 +1903,7 @@ function viewGoSheet(M) {
   const end = `<div class="gs-foot">${col("Meet", foot.meet)}${col("Call", foot.call)}${col("Medications", foot.meds)}</div>
     <p class="gs-fine">Your household's own plan, from Go Bag. Follow local officials first. Steps adapted from Ready.gov and US health agencies, for the US.</p>`;
   return goSheet(M).map(p => `<section class="gs-page" aria-label="${esc(p.name)}">
-    <div class="gs-head"><p class="gs-eye">Go sheet · printed ${esc(on)}</p><h2>${esc(p.name)}</h2>${p.line ? `<p class="gs-line">${esc(p.line)}</p>` : ""}</div>
+    <div class="gs-head"><p class="gs-eye">Go sheet · printed ${esc(on)}</p><h2>${esc(p.name)}</h2></div>
     ${p.written ? `<ol class="gs-steps">${p.steps.map((s, i) => `<li><span class="gs-box" aria-hidden="true"></span><span class="gs-n">${i + 1}</span><div><p class="gs-do">${esc(s.do)}</p>${where(s)}</div></li>`).join("")}</ol>`
       : `<p class="gs-none">Go Bag has no steps for this one yet. Call 911 if it's serious. Where its supplies are:</p><ul class="gs-sup">${p.supplies.map(x => `<li>${fill(x)}</li>`).join("")}</ul>`}
     ${end}</section>`).join("");
@@ -2507,8 +2506,9 @@ const ACT = {
      fire before it has drawn the pages. */
   goPrint: async () => {
     const M = model(), box = $("#go-sheet");
-    if (!box) return;
-    if (!M.active.length) { toast("No emergency applies here yet. Check hazards for your town first."); return; }
+    // No box, or a sheet already filled: a second tap while the first waits for the font
+    if (!box || box.innerHTML) return;
+    if (!M.active.length) { toast("Nothing to print: every emergency is marked not relevant."); return; }
     box.innerHTML = viewGoSheet(M);
     document.body.classList.add("go-print");
     const fonts = document.fonts?.load ? Promise.all(["700 16pt Figtree", "500 12pt Figtree"].map(f => document.fonts.load(f))) : null;
