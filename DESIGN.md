@@ -4,7 +4,9 @@ The source of truth for how Go Bag looks. Read it before any visual change. It w
 founder on 24 Nov 2026 as an evolution of the look that shipped then, not a replacement. The page
 (`emergency-kit-audit.html`) and the landing page (`web/landing.html`) do not match it yet: the
 restyle is its own pull request, and until it merges the tokens below are the target, not the
-current state.
+current state. On 9 Dec 2026 the founder added two parts of a from-scratch proposal ("Ready and
+Go"): status plates, and Go, the register for the hour an emergency happens. Neither is built yet;
+both are targets like the rest.
 
 ## Product context
 
@@ -16,6 +18,9 @@ current state.
 - **Project type:** a phone-first web app that also works on a desktop, plus one landing page.
 - **The one thing to remember:** calm competence. "This makes a scary subject feel handled."
   Every choice below serves that. When a choice does not, it loses.
+- **Two speeds:** people open Go Bag calmly, a few times a season, to plan, and maybe once in the
+  worst hour of their year. Everything here serves the first by default. **Go** (its own section
+  below) is the register for the second.
 
 ## Aesthetic direction
 
@@ -92,13 +97,38 @@ current state.
 - **Dark mode:** the same roles on redesigned surfaces, as in the table. Follows
   `prefers-color-scheme` unless `data-theme` is set, as today.
 
+### Status plates
+
+An item's status is a plate: a rounded square holding the item's icon from `ICONS`. The fill says
+the status, in colors that already mean it here, so a kit reads at a glance as its plates fill.
+
+| Status | Fill | Icon | Means |
+|--------|------|------|-------|
+| Packed | `--good` | `--card` | In the kit, in date, counting. |
+| To get | none: a 1.5px dashed `--ink-2` edge | `--ink-2` | A gap: an unticked line, never an error. |
+| Expiring soon | `--warn` | `--card` | Still counts; replace it soon. |
+| Expired | `--bad` | `--card` | No longer counts. |
+| Next step | `--brand` | `--card` | The one gap that adds the most points. At most one per screen. |
+
+- **Size and shape:** 28px in a kit strip, 40px beside a next step, 48px in a kit's flat-lay, with
+  a radius of about a quarter of the side (6px, 10px, 12px). The icon is 60% of the side, at its
+  usual 2px stroke.
+- **Kit strip:** on Readiness, each kit row shows a strip of plates: packed first, then expiring
+  and expired, then blanks, ending in "+n more" when the row runs out of room. How much of the
+  strip is filled is the kit's readiness at a glance; its number stays beside it.
+- **Contrast:** every fill is at least 5:1 against its icon and against `--card`, in both themes
+  (the lowest is `--good` in light, 5.0:1), above the 3:1 icons need. The blank's edge is
+  `--ink-2`, not `--rule-2`: `--rule-2` is under 2:1 against `--card` and would vanish.
+- **Plates show status, not progress.** Persimmon stays on the ring and bars, and plates never
+  take it. Outside plates, `--good`, `--warn` and `--bad` stay text and edge colors, as before.
+
 ## Spacing
 
 - **Base unit:** 4px. **Density:** comfortable.
 - **Scale:** 2, 4, 8, 12, 16, 24, 32, 48, 64.
 - **In use:** 16px phone gutters, 24px between panels and sections, 20px by 24px panel padding
   (16px on phones), 10px inside a stack, 8px between related facts.
-- **Touch targets:** 40px minimum height for buttons, 32px for chips.
+- **Touch targets:** 40px minimum height for buttons, 32px for chips; 64px in Go.
 
 ## Layout
 
@@ -108,8 +138,8 @@ current state.
 - **Max content width:** 1320px. Text blocks stop at 70ch.
 - **Breakpoints:** 560, 640, 760 and 1000px, as the page has them.
 - **Radius:** 4px for small tags, 12px for notices and menus, 14px for cards on phones and tiles,
-  16px for panels, and a full pill for buttons, chips and the header score. Not one radius for
-  everything.
+  16px for panels, a quarter of the side for status plates, and a full pill for buttons, chips
+  and the header score. Not one radius for everything.
 - **Elevation:** none. Cards sit on the paper with a 1px `--rule` hairline and no shadow. The
   page reads as printed, not floating.
 
@@ -122,12 +152,56 @@ current state.
   (`cubic-bezier(.3, 1.6, .5, 1)`) is the one playful moment; do not add a second.
 - **Reduced motion:** every animation has a `prefers-reduced-motion: reduce` rule that removes it.
 
+## Go: the hour it happens
+
+Go is the register for using Go Bag during an emergency: the go sheet for each emergency (rung 8
+in `docs/eleven-stars.md`), on screen or printed. It is not built yet. When it is, it uses these
+values in place of the everyday ones above, and every other rule in this file still holds.
+
+| Token | Everyday | Go | Because |
+|-------|----------|----|---------|
+| Ground | `--paper` and `--card` | `--go-ground` `#000000` | The power may be out for days, and black costs an OLED screen almost no battery. |
+| Text | `--ink`, `--ink-2` | `--go-ink` `#F2F6F3`, `--go-ink-2` `#A3B0AA` | Every text at least 7:1 (WCAG AAA): 19:1 and 9:1 on black, for smoke, glare and cracked screens. |
+| Accent | cobalt, persimmon | `--go-glow` `#BDF3A4`, the current step and its button only | Like glow-in-the-dark exit markings: 16:1 on black, and black text on it is 16:1. |
+| Lines | `--rule` | `--go-rule` `#2A302D` | Step segments and dividers only, never the only cue. |
+| Instruction | 1.4rem Figtree 600 | 2.4rem Figtree 700, line height 1.1 | Read at arm's length, in a hurry. |
+| Body | 15px Figtree 400 | 1.3rem Figtree 500; nothing under 1.05rem | The same reason, one step down from the instruction. |
+| Button | 40px pill, 0.9rem | 64px pill, full width, 1.4rem Figtree 700 | Shaking hands, gloves, a child on one hip. |
+| Actions | as many as needed | one, plus "Can't find it" | Every choice costs time when people are frightened. |
+| Motion | as in Motion | none: steps cut | Animation spends time and battery. |
+| Network | syncs | none needed once saved | Phone networks jam or fail in disasters. |
+
+- **The screen:** the emergency's name and "Step 2 of 6" at the top in `--go-glow`, a row of step
+  segments, what is done in `--go-ink-2`, the one instruction, one line on where to find it, the
+  next step in `--go-ink-2`, then the buttons at the bottom within thumb reach and the meeting
+  place below them. No wordmark, tabs, score or Fraunces: the score is for planning.
+- **Theme:** Go is black in light and dark mode alike; it ignores `prefers-color-scheme` and
+  `data-theme`. The glow never appears on an everyday screen.
+- **Print:** the same sheet prints black on white at the same sizes, one emergency per page, and
+  reads on a black-and-white printer. Packed plates print as a black fill, blanks as a dashed
+  outline. Printing needs no decision; making the app work with no signal (an installable app with
+  offline storage) is the founder's call.
+- **Reaching it:** once built, Go is one tap from every tab, and the printed sheet looks like the
+  screen.
+- **Words:** one order per screen, verb first, six words or fewer, and no question it does not
+  need answered. Everyday screens explain why, in whole sentences.
+
+  | Moment | Everyday | Go |
+  |--------|----------|----|
+  | A kit | The hall closet go-bag covers 1 of the 25 things a 72-hour bag needs for your household. | Grab the hall closet go-bag. |
+  | A gap | The trunk bag has no radio yet. One would bring alerts when phones are down. | No radio. Use the car's. |
+  | A step done | Packed. The go-bag now has water for 3 days. | Done. Next: medicine bag. |
+
 ## Do not
 
 - Use red, hazard yellow, tactical olive or stencil type to make a point.
 - Set Fraunces on anything but score numerals and one headline per screen.
 - Tint the cards: photos sit on them.
-- Add shadows, gradients, decorative blobs or icon grids.
+- Add shadows, gradients, decorative blobs or decorative icon grids. A kit's status plates are
+  data, not decoration.
+- Fill a plate for anything but its status, or show a gap as anything but a blank.
+- Bring Go's black, glow or sizes onto an everyday screen, or the everyday accents into Go.
+- Animate anything in Go, or put more than one action and its way out on a Go screen.
 - Add shame or celebration to the score: no streaks, no confetti. Pair every score with the next
   useful step instead.
 
@@ -142,3 +216,8 @@ current state.
 | 24 Nov 2026 | Red means expired, destructive or broken, never a gap or a low score. | The category shouts; Go Bag writes things down. |
 | 24 Nov 2026 | Wordmark frozen in Inter 700. | It was the founder's pick (PR #91) and a font change must not redraw it. |
 | 24 Nov 2026 | Approved from a before/after of the real app, all tabs, phone and desktop. | Not shown in that preview, so still unseen by the founder: a Fraunces headline, and dark mode. |
+| 9 Dec 2026 | Status plates added, from the "Ready and Go" proposal. | A kit should read at a glance. Plates reuse colors that already mean packed, expiring and expired here, and a gap stays a blank. |
+| 9 Dec 2026 | Go added: a black, one-step register for the emergency itself, written down before it is built. | The product exists for the first hour of a real emergency (rung 8 in `docs/eleven-stars.md`), and the everyday look is made for planning. Writing it down now keeps the go sheet, printed or on screen, consistent when it is built. |
+| 9 Dec 2026 | Go uses Figtree at larger sizes, not a new typeface. | The proposal set everything in Atkinson Hyperlegible. One family keeps loading light, and size and contrast do the work. |
+| 9 Dec 2026 | The founder chose to blend these two parts into the fieldbook, not replace it. | Not adopted from the proposal: a white ground, Atkinson Hyperlegible throughout, the four safety-sign colors (RAL 6032, 5005, 1003, 3001) and its own pictograms. The proposal, private to the founder: https://claude.ai/artifact/TxaFAEnGu8X5brtKxJ9GTc |
+| 9 Dec 2026 | Plates and Go exist only as mock-ups. | Not yet seen by the founder in the real app. Approve each from a before/after of the real app, as on 24 Nov. |
