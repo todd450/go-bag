@@ -90,7 +90,8 @@ both are targets like the rest.
 
 - **Red only means expired, destructive or broken.** A gap, a missing essential or a 0% score is
   not an error: it is an unticked line. Show it in ink, with an empty outline where a mark would
-  be. Never color a low score red.
+  be (a status plate's outline: `--brand` for the next step, `--good` for Short). Never color a
+  low score red.
 - **Persimmon belongs to progress.** Not buttons, headings or decorative rules.
 - **Contrast:** body and secondary text meet WCAG AA (4.5:1) on both `--paper` and `--card`.
   Check any new text color against both.
@@ -101,33 +102,43 @@ both are targets like the rest.
 
 A status plate is a rounded square holding an icon from `ICONS`. Its form says whether the thing
 counts: filled counts, a band along the bottom counts in part, and an outline does not count.
-Color repeats that in words the page already uses, so no status depends on color alone.
+Color repeats it, in colors that already mean these things here, so no status depends on color
+alone. Every edge and strike is 1.5px, except the next step's 2px.
 
 | Status | Form | Color | Means |
 |--------|------|-------|-------|
 | Packed | filled | `--good` fill, `--card` icon | Covered, in date, counting. |
 | Short | solid outline with a band across the bottom fifth, under the icon | `--good` edge, band and icon | Partly covered, as the page's "Short on" says. |
-| Expiring soon | filled, top-right corner cut at 45° | `--warn` fill, `--card` icon | Counts, but under 90 days left (`expState()` in `core.js`). |
-| Expired | outline with a diagonal strike | `--bad` edge, strike and icon | Counts nothing (`core.js` skips it). |
+| Expiring soon | filled, top-right corner cut off at 45°, a third of the side | `--warn` fill, `--card` icon | Counts, but under 90 days left (`expState()` in `core.js`). |
+| Expired | outline with a strike from bottom-left to top-right | `--bad` edge, strike and icon | Counts nothing (`core.js` skips it). |
 | To get | dashed outline | `--ink-2` edge and icon | A gap: an unticked line, never an error. |
-| Next step | solid outline, 2px | `--brand` edge and icon | The one gap that adds the most points. Still a blank; only its edge marks it. At most one per screen. |
+| Next step | solid outline, 2px | `--brand` edge and icon | The one gap that adds the most points. Still a blank; only its edge marks it. At most one per screen: where a "Next best step" panel is shown, it holds this plate, and the kit strips show that line as it otherwise would be. |
 
 - **What gets a plate:** on Readiness, each kit row shows one plate per checklist line of the
-  kit's standard (a category's quantity or a named essential), not one per item. A line takes the
-  status of what covers it. In a kit's flat-lay, each item's tile takes the item's own status
-  (packed, expiring or expired).
+  kit's standard (a category's quantity or a named essential), not one per item. A line is Packed
+  when in-date items cover it fully; Expiring when it is fully covered but one of those items has
+  under 90 days left; Short when in-date items cover part of it; Expired when nothing in date
+  covers it and an expired item is on it; otherwise To get. The next step marks one such line.
+- **In the flat-lay:** an item's own picture, cut from the kit photo, stays: the household's
+  photos are the product's imagery. Its status goes in a 20px plate in the tile's top-right
+  corner. Only an item with no picture shows a full 48px plate. An item takes its own status:
+  packed, expiring or expired, or, when it is in date but counts nothing yet (no essential
+  picked, or not on the kit's checklist), a dashed `--ink-2` outline named "Water: doesn't count
+  yet".
 - **Order and overflow:** the strip shows what needs doing first: next step, expired, expiring,
   short, to get, then packed. When the row runs out of room, packed plates collapse first into one
   "n packed" count, then the rest into "+n more", so a packed plate never hides a gap. The kit's
-  number and its persimmon bar stay: the strip says what, the bar says how much.
-- **Size and shape:** 28px in a kit strip, 40px beside a next step, 48px in a kit's flat-lay, with
-  a radius of a quarter of the side (7px, 10px, 12px). The icon is 60% of the side, at the page's
+  number and its bar stay: the strip says what, the bar says how much.
+- **Size and shape:** 28px in a kit strip, 40px beside a next step, 48px for a flat-lay item with
+  no picture and 20px as a badge on one, with a radius of a quarter of the side (7px, 10px, 12px,
+  5px). The icon is 60% of the side, at the page's
   icon stroke (`stroke-width: 1.7` in the 24-unit viewBox).
 - **Name:** every plate has an accessible name of its line or item and status, such as
   `aria-label="Water: expired"`. The icon inside stays `aria-hidden`.
-- **Contrast:** every fill and edge is about 5:1 or more against `--card` and against its icon,
-  in both themes (the lowest is `--good` in light, 4.99:1), above the 3:1 icons need. The dashed
-  edge is `--ink-2`, not `--rule-2`: `--rule-2` is under 2:1 against `--card` and would vanish.
+- **Contrast:** every fill, edge and icon is about 5:1 or more against `--card` in both themes
+  (the lowest is `--good` in light, 4.99:1), and at least 4.39:1 against `--paper`, where flat-lay
+  tiles sit (`--good` again). Icons need 3:1. The dashed edge is `--ink-2`, not `--rule-2`:
+  `--rule-2` is under 2:1 against `--card` and would vanish.
 - **Print:** black on white, the forms carry it all: packed solid, short outlined with a band,
   expiring solid with the cut corner, expired outlined and struck, to get dashed, and the next step
   a 2px outline.
@@ -179,19 +190,20 @@ that Go leaves out the header, tabs and score.
 | Lines | `--rule` | `--go-rule` `#2A302D` | Steps not reached yet, and dividers. Never the only cue. |
 | Instruction | 1.4rem Figtree 600 | 2.4rem Figtree 700, line height 1.1 | Read at arm's length, in a hurry. |
 | Body | 15px Figtree 400 | 1.3rem Figtree 500; nothing under 1.05rem | The same reason, one step down from the instruction. |
-| Button | 40px pill, 0.9rem | 64px pill, full width, 1.4rem Figtree 700 | Shaking hands, gloves, a child on one hip. |
-| Actions | as many as needed | one, plus "Can't find it" | Every choice costs time when people are frightened. |
+| Button | 40px pill, 0.9rem | 64px pill, full width, 1.4rem Figtree 700. Only the step's main button is filled with `--go-glow` (black text); "Can't find it" and call buttons have a 2px `--go-ink-2` edge and `--go-ink` text | Shaking hands, gloves, a child on one hip. |
+| Actions | as many as needed | on a step screen, one, plus "Can't find it" (the emergency list and the last step's call buttons are the exceptions) | Every choice costs time when people are frightened. |
 | Motion | as in Motion | none: steps cut | Animation spends time and battery. |
-| Network | syncs | prints, or saves as a PDF, with no signal | Phone networks jam or fail in disasters. Working on screen with no signal waits on the founder's call (how the app stores data). |
+| Network | syncs | printed or saved as a PDF beforehand, it works with no signal | Phone networks jam or fail in disasters. Working on screen with no signal waits on the founder's call (how the app stores data). |
 
 - **Getting there:** once built, Go is one tap from every tab. That tap opens the household's
-  emergencies as 64px rows, highest weight first (the score's own weights); choosing one starts
-  its steps.
+  emergencies that Readiness scores (none it leaves out) as 64px rows, highest weight first (the
+  score's own weights); choosing one starts its steps.
 - **The screen:** at the top, "Close" in `--go-ink-2` (a 64px target, not counted as an action),
-  the emergency's name in `--go-ink` 700 and "Step 2 of 6" in `--go-ink-2`. Then a row of step
-  segments: done in `--go-ink-2`, current in `--go-glow`, not yet in `--go-rule`. Then what is
-  done in `--go-ink-2`, the one instruction, one line on where to find it, and the next step in
-  `--go-ink-2`. The buttons sit at the bottom within thumb reach, with the meeting place below.
+  the emergency's name in Figtree 700 at 1.4rem in `--go-ink` (no Fraunces in Go), and "Step 2
+  of 6" in `--go-ink-2`. Then a row of step segments: done in `--go-ink-2`, current in
+  `--go-glow`, not yet in `--go-rule`. Then what is done in `--go-ink-2`, the one instruction, one
+  line on where to find it, and the next step in `--go-ink-2`. The buttons sit at the bottom
+  within thumb reach, with the meeting place below.
 - **Can't find it:** skips to the next step and lists the skipped step again at the end.
 - **Last step:** every sheet ends with who to call and the household's medications. Tap-to-call
   buttons are allowed there, one 64px pill each.
@@ -220,7 +232,8 @@ that Go leaves out the header, tabs and score.
   exception: they are data, not decoration.
 - Fill a plate that does not count, or show a gap as anything but an outline.
 - Bring Go's black, glow or sizes onto an everyday screen, or the everyday accents into Go.
-- Animate anything in Go, or put more than one action and its way out on a Go screen.
+- Animate anything in Go, or put more than one action and its way out on a Go step screen (the
+  emergency list and the last step's call buttons excepted).
 - Add shame or celebration to the score: no streaks, no confetti. Pair every score with the next
   useful step instead.
 
