@@ -116,27 +116,31 @@ alone. Every edge and strike is 1.5px, except the next step's 2px.
 
 - **What gets a plate:** on Readiness, each kit row shows one plate per checklist line of the
   kit's standard (a category's quantity or a named essential), not one per item. A line is Packed
-  when in-date items cover it fully; Expiring when it is fully covered but one of those items has
+  when items with 90 days or more left cover it fully; Expiring when it is fully covered but one of those items has
   under 90 days left; Short when in-date items cover part of it; Expired when nothing in date
   covers it and an expired item is on it; otherwise To get. The next step marks one such line.
 - **In the flat-lay:** an item's own picture, cut from the kit photo, stays: the household's
-  photos are the product's imagery. Its status goes in a 20px plate in the tile's top-right
-  corner. Only an item with no picture shows a full 48px plate. An item takes its own status:
-  packed, expiring or expired, or, when it is in date but counts nothing yet (no essential
-  picked, or not on the kit's checklist), a dashed `--ink-2` outline named "Water: doesn't count
-  yet".
+  photos are the product's imagery. Its status goes in a 20px badge in the tile's top-right
+  corner, on a `--card` backing (a backing, not a status fill) so an outline never sits on the
+  photo; the "×N" quantity moves to the top-left. Only an item with no picture shows a full 48px
+  plate. An item takes its own status: packed, expiring or expired, or, when it is in date but
+  counts nothing, a dashed `--ink-2` outline: "doesn't count yet" when no essential is picked or
+  it is not on the kit's checklist, "doesn't count" when it is tagged as none of the
+  essentials.
 - **Order and overflow:** the strip shows what needs doing first: next step, expired, expiring,
   short, to get, then packed. When the row runs out of room, packed plates collapse first into one
   "n packed" count, then the rest into "+n more", so a packed plate never hides a gap. The kit's
   number and its bar stay: the strip says what, the bar says how much.
 - **Size and shape:** 28px in a kit strip, 40px beside a next step, 48px for a flat-lay item with
   no picture and 20px as a badge on one, with a radius of a quarter of the side (7px, 10px, 12px,
-  5px). The icon is 60% of the side, at the page's
-  icon stroke (`stroke-width: 1.7` in the 24-unit viewBox).
-- **Name:** every plate has an accessible name of its line or item and status, such as
-  `aria-label="Water: expired"`. The icon inside stays `aria-hidden`.
+  5px). The icon is 60% of the side, at the page's icon stroke (`stroke-width: 1.7` in the
+  24-unit viewBox), or 2.4 on a 20px badge so it doesn't fade to a hairline.
+- **Name:** every plate is `role="img"` with an accessible name of its line or item and status,
+  such as `aria-label="Water: expired"`; the icon inside stays `aria-hidden`. In the flat-lay, the
+  status goes in the tile button's own label ("Water, expired, edit"), which would otherwise
+  override the badge's.
 - **Contrast:** every fill, edge and icon is about 5:1 or more against `--card` in both themes
-  (the lowest is `--good` in light, 4.99:1), and at least 4.39:1 against `--paper`, where flat-lay
+  (the lowest is `--good` in light, 4.99:1), and at least 4.38:1 against `--paper`, where flat-lay
   tiles sit (`--good` again). Icons need 3:1. The dashed edge is `--ink-2`, not `--rule-2`:
   `--rule-2` is under 2:1 against `--card` and would vanish.
 - **Print:** black on white, the forms carry it all: packed solid, short outlined with a band,
@@ -196,7 +200,7 @@ that Go leaves out the header, tabs and score.
 | Network | syncs | printed or saved as a PDF beforehand, it works with no signal | Phone networks jam or fail in disasters. Working on screen with no signal waits on the founder's call (how the app stores data). |
 
 - **Getting there:** once built, Go is one tap from every tab. That tap opens the household's
-  emergencies that Readiness scores (none it leaves out) as 64px rows, highest weight first (the
+  emergencies as 64px rows, leaving out the ones that don't apply, highest weight first (the
   score's own weights); choosing one starts its steps.
 - **The screen:** at the top, "Close" in `--go-ink-2` (a 64px target, not counted as an action),
   the emergency's name in Figtree 700 at 1.4rem in `--go-ink` (no Fraunces in Go), and "Step 2
