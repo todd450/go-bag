@@ -958,8 +958,11 @@ function kitLines(kit, r, items = HOUSEHOLD.items.filter(i => i.kitId === kit.id
   const old = items.filter(it => expState(it) === "expired");
   const lines = r.rows.flatMap((row, i) => {
     const sr = safe[i];
+    // An expired item is on one line only, as fillRow gives each item one: the uncovered lines of its essential take them in turn
+    const left = {};
+    for (const it of old) if (it.category === row.cat) left[essentialOf(it)] = (left[essentialOf(it)] || 0) + 1;
     if (row.ess) return row.ess.map((e, j) => ({ cat: row.cat, essential: e.id, label: e.label,
-      st: sr.ess[j].have ? "packed" : e.have ? "soon" : old.some(it => it.category === row.cat && essentialOf(it) === e.id) ? "expired" : "get" }));
+      st: sr.ess[j].have ? "packed" : e.have ? "soon" : left[e.id]-- > 0 ? "expired" : "get" }));
     return [{ cat: row.cat, label: catLabel(row.cat),
       st: sr.cov >= 1 ? "packed" : row.cov >= 1 ? "soon" : row.cov > 0 ? "short" : old.some(it => it.category === row.cat) ? "expired" : "get" }];
   });

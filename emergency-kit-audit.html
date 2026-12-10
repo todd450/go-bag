@@ -351,7 +351,8 @@ button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
 .plate.get, .plate.uncounted, .plate.none { border-style: dashed; }
 .plate.next { border: 2px solid var(--brand); color: var(--brand); }
 /* A kit's strip on Readiness: what needs doing first, with what doesn't fit counted at its end (fitStrips) */
-.kit-row .strip { grid-column: 1 / -1; display: flex; gap: 5px; align-items: center; overflow: hidden; margin: 4px 0 2px; }
+/* Nothing in a strip is a control: a tap anywhere on it opens the kit, like the rest of the row */
+.kit-row .strip { pointer-events: none; grid-column: 1 / -1; display: flex; gap: 5px; align-items: center; overflow: hidden; margin: 4px 0 2px; }
 .strip-n { flex: none; padding: 0 2px; font-size: .78rem; color: var(--ink-2); white-space: nowrap; }
 /* What it costs (#138): the kits' table */
 .cost-grid { display: grid; gap: 16px; }

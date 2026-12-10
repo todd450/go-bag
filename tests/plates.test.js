@@ -122,3 +122,19 @@ test("plates follow DESIGN.md: radius a quarter of the side, 1.5px edges, 2px fo
   assert.match(rules, /\.plate\.p20 \.ic \{ stroke-width: 2\.4; \}/);
   assert.doesNotMatch(rules, /--meter|--bad[^)]*\)[^}]*\.plate\.(get|short)/, "plates show status, not progress");
 });
+
+test("an expired item is on one line only: with two people's prescriptions, one expired bottle marks one line expired", () => {
+  const app = load({ fixture: "tests/household" });
+  app.run(`S.profile.members[0].conditions = ["diabetes"];
+    S.items.push({ id: "rx", kitId: "go", name: "Old insulin", category: "medications", qty: 1, essential: "prescriptions", expires: "2020-01" })`);
+  const rx = lines(app, "go").filter(l => l.essential === "prescriptions");
+  assert.equal(rx.length, 2, "one line per person on daily medication");
+  assert.deepEqual(rx.map(l => l.st).sort(), ["expired", "get"]);
+  app.run(`S.items.push({ id: "rx2", kitId: "go", name: "Old pills", category: "medications", qty: 1, essential: "prescriptions", expires: "2020-01" })`);
+  assert.deepEqual(lines(app, "go").filter(l => l.essential === "prescriptions").map(l => l.st), ["expired", "expired"]);
+});
+
+test("a tap on a kit's strip opens the kit: nothing in the strip takes it from the row's button", () => {
+  const css = fs.readFileSync(PAGE, "utf8").match(/<style>([\s\S]*?)<\/style>/)[1];
+  assert.match(css, /\.kit-row \.strip \{ pointer-events: none;/);
+});
