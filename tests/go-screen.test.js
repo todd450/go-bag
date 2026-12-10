@@ -87,6 +87,18 @@ test("Can't find it moves on and lists the step again at the end, once; the last
   assert.equal(app.run("S.go"), null);
 });
 
+test("a change saved mid-run (another device removes the go-bag) never moves or breaks the steps", () => {
+  const app = load({ fixture: "tests/household" });
+  const steps = app.json(`goSteps(goSheet(model()).find(s => s.id === "evacuation"))`);
+  open(app, "evacuation");
+  for (let i = 0; i < 4; i++) app.run("ACT.goNext()");
+  app.run(`HOUSEHOLD.kits = HOUSEHOLD.kits.filter(k => k.type !== "go"); S.kits = HOUSEHOLD.kits; render()`);
+  assert.ok(app.json(`goSteps(goSheet(model()).find(s => s.id === "evacuation")).length`) < steps.length, "the sheet itself did shrink");
+  assert.match(app.run("viewGo(model())"), new RegExp(`id="go-do">${steps[4].do.replace(/'/g, "&#39;")}<`), "still the fifth step");
+  for (let i = 4; i < steps.length; i++) app.run("ACT.goNext()");
+  assert.match(app.run("viewGo(model())"), /id="go-do">Call for help if needed</, "and on to who to call");
+});
+
 test("an emergency with no steps written yet shows where its supplies are, then who to call", () => {
   const app = load({ fixture: "tests/household" });
   const id = app.json(`goSheet(model()).find(s => !s.written && goSteps(s).length)?.id`);

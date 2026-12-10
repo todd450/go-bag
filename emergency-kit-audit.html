@@ -1994,7 +1994,8 @@ function viewHousehold() {
    Black in light and dark alike, over the whole app: the household's emergencies, highest weight first, then one
    order a screen. "Can't find it" moves on and lists the step again at the end; the last screen is who to call and
    everyone's medications. S.go.q is the steps' order (with skipped ones again at its end), S.go.pos the screen. */
-const goStart = id => ({ id, q: goSteps(goSheet(model()).find(s => s.id === id)).map((_, i) => i), pos: 0, again: [], past: [] });
+// The steps are kept as they were when the run started: a change saved from another device mid-run never moves them
+const goStart = id => { const steps = goSteps(goSheet(model()).find(s => s.id === id)); return { id, steps, q: steps.map((_, i) => i), pos: 0, again: [], past: [] }; };
 function viewGo(M) {
   const G = S.go, sheets = goSheet(M), close = `<button type="button" class="go-close" id="go-close" data-act="goClose">Close</button>`;
   const sheet = G.id && sheets.find(s => s.id === G.id);
@@ -2005,7 +2006,7 @@ function viewGo(M) {
     ${sheets.length ? `<ul class="go-list">${sheets.map(s => `<li><button type="button" class="go-row" id="go-${esc(s.id)}" data-act="goPick" data-id="${esc(s.id)}">${esc(s.name)}</button></li>`).join("")}</ul>`
       : `<p class="go-note">No emergency applies to your household yet.</p>`}
   </div>`;
-  const steps = goSteps(sheet), foot = goFoot(M.h), n = G.q.length + 1, at = Math.min(G.pos, G.q.length), last = at === G.q.length;
+  const steps = G.steps, foot = goFoot(M.h), n = G.q.length + 1, at = Math.min(G.pos, G.q.length), last = at === G.q.length;
   const cur = last ? null : steps[G.q[at]], prev = G.past[G.past.length - 1];
   const next = at + 1 < G.q.length ? steps[G.q[at + 1]].do : at + 1 === G.q.length ? "Call for help if needed" : "";
   const meet = goText((HOUSEHOLD.plan || {}).meetNear);
@@ -2611,9 +2612,9 @@ const ACT = {
   goOpen: () => { S.go = { id: null }; render(); $("#go-close")?.focus(); },
   goClose: () => { S.go = null; render(); $("#go-open")?.focus(); },
   goPick: b => { S.go = goStart(b.dataset.id); render(); $("#go-main")?.focus(); },
-  goNext: () => { const G = S.go, steps = goSteps(goSheet(model()).find(s => s.id === G.id));
+  goNext: () => { const G = S.go, steps = G.steps;
     G.past.push({ do: steps[G.q[G.pos]].do }); G.pos++; render(); $("#go-main")?.focus(); },
-  goSkip: () => { const G = S.go, i = G.q[G.pos], steps = goSteps(goSheet(model()).find(s => s.id === G.id));
+  goSkip: () => { const G = S.go, i = G.q[G.pos], steps = G.steps;
     G.past.push({ do: steps[i].do, skipped: true });
     if (!G.again.includes(i)) { G.again.push(i); G.q.push(i); } // listed once more at the end, then let go
     G.pos++; render(); $("#go-main")?.focus(); },
