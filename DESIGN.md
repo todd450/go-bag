@@ -128,8 +128,9 @@ Color repeats that in words the page already uses, so no status depends on color
 - **Contrast:** every fill and edge is about 5:1 or more against `--card` and against its icon,
   in both themes (the lowest is `--good` in light, 4.99:1), above the 3:1 icons need. The dashed
   edge is `--ink-2`, not `--rule-2`: `--rule-2` is under 2:1 against `--card` and would vanish.
-- **Print:** black on white, the forms carry it all: packed solid, short outlined with a band, expiring
-  solid with the cut corner, expired outlined and struck, to get dashed, next step a 2px outline.
+- **Print:** black on white, the forms carry it all: packed solid, short outlined with a band,
+  expiring solid with the cut corner, expired outlined and struck, to get dashed, and the next step
+  a 2px outline.
 - **Plates show status, not progress.** Persimmon stays on the ring and bars, and plates never
   take it. Outside plates, these colors keep the uses in the token table.
 
