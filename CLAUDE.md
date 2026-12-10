@@ -104,3 +104,7 @@ rule that must hold becomes a test in `check.sh`, a lint rule or a hook, and its
     Claude session and saved to the item (`tests/amazon.test.js`). Shopping lines link through the curated
     `PICKS` table, which only changes through a pull request, and a search link is never built from household
     data (`tests/picks.test.js`).
+  - The printed go sheet's steps are `GO_STEPS` in `core.js`, adapted from public US guidance and changed only
+    through a pull request (#192): each an order of six words or fewer, verb first, filled in with the household's
+    own kits, plan and medications. A house fire or carbon monoxide step never sends anyone back for things
+    (`tests/go-sheet.test.js`).

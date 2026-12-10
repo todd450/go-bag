@@ -5,8 +5,8 @@ founder on 24 Nov 2026 as an evolution of the look that shipped then, not a repl
 (`emergency-kit-audit.html`) and the landing page (`web/landing.html`) do not match it yet: the
 restyle is its own pull request, and until it merges the tokens below are the target, not the
 current state. On 9 Dec 2026 the founder added two parts of a from-scratch proposal ("Ready and
-Go"): status plates, and Go, the register for the hour an emergency happens. Neither is built yet;
-both are targets like the rest.
+Go"): status plates, and Go, the register for the hour an emergency happens. Of these, only Go's
+printed go sheet is built (#192); the rest are targets like everything else.
 
 ## Product context
 
@@ -182,8 +182,8 @@ alone. Every edge and strike is 1.5px, except the next step's 2px.
 ## Go: the hour it happens
 
 Go is the register for using Go Bag during an emergency: the go sheet for each emergency (rung 8
-in `docs/eleven-stars.md`), on screen or printed. It is not built yet. When it is, it uses these
-values in place of the everyday ones above. Every other rule in this file still holds, except
+in `docs/eleven-stars.md`), on screen or printed. The printed sheet is built (#192); Go on screen is
+not. Go uses these values in place of the everyday ones above. Every other rule in this file still holds, except
 that Go leaves out the header, tabs and score.
 
 | Token | Everyday | Go | Because |
@@ -216,7 +216,10 @@ that Go leaves out the header, tabs and score.
 - **Print:** one page per emergency, black on white: every step as a numbered checklist with tick
   boxes, instructions in Figtree 700 at 16pt, where-to-find lines at 12pt, no buttons and no
   plates, and the meeting place, contacts and medications at the foot. Printing needs no
-  decision.
+  decision. Built on 9 Dec 2026 (#192): "Print go sheet" on the Household tab, beside the family
+  plan. Its steps are `GO_STEPS` in `core.js`, the same for every household, and each step's
+  where-to-find line comes from the household's own kits, plan and medications. A blank in the plan
+  prints as a line to write in by hand.
 - **Words:** one order per screen, verb first, six words or fewer (not counting a kit's or a
   person's name), and no question it does not need answered. Everyday screens explain why, in
   whole sentences.
@@ -257,3 +260,4 @@ that Go leaves out the header, tabs and score.
 | 9 Dec 2026 | Go uses Figtree at larger sizes, not a new typeface. | The proposal set everything in Atkinson Hyperlegible. One family keeps loading light, and size and contrast do the work. |
 | 9 Dec 2026 | The founder chose to blend these two parts into the fieldbook, not replace it. | Not adopted from the proposal: a white ground, Atkinson Hyperlegible throughout, the four safety-sign colors (RAL 6032, 5005, 1003, 3001) and its own pictograms. The proposal, private to the founder: https://claude.ai/artifact/TxaFAEnGu8X5brtKxJ9GTc |
 | 9 Dec 2026 | Plates and Go exist only as mock-ups. | Not yet seen by the founder in the real app. Approve each from a before/after of the real app, as on 24 Nov. |
+| 9 Dec 2026 | The go sheet's steps are a fixed list for each emergency, written from public US guidance and kept in `core.js` (#192, option B). | The app stored no steps. A fixed list adds no saved data, every household gets the same reviewed wording, and it changes only through a pull request. Claude writing each household's steps, or the household writing its own, were not chosen. |

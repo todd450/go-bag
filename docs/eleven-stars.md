@@ -20,6 +20,8 @@ emergency itself, and more of the household takes part.
    that matter; gaps named by essential; a shopping list ranked by the points each line adds,
    with Amazon picks; what is spent and what the rest costs; a family plan; weight and space
    for each bag. It is very good at the audit, and it is a tool you have to remember to open.
+   Since 9 Dec 2026 it also prints a go sheet for each emergency (#192), the smallest part of
+   rung 8.
 6. **The kit stays true over time** (#150). A supply is followed from ordered to packed to
    expiring, and replacement reminders land on the calendar.
 7. **Go Bag reaches out when it matters** (#149). A winter storm watch is issued and the
@@ -51,6 +53,14 @@ option B, a printed sheet for each bag, is halfway there. It needs no new outsid
 should come from data the app already keeps. Printing or saving it as a PDF from the browser
 needs no decision; making the app itself work offline (a service worker, an installable app)
 would be the founder's call.
+
+**Built on 9 Dec 2026 (#192):** the printed go sheet. "Print go sheet" on the Household tab prints
+a page for each emergency that applies, with numbered steps from a fixed list in `core.js` (the
+founder's option B), each filled in with where the household's kits, supplies, meeting places,
+shut-offs, contact and medications are. Ten emergencies (nine of them health ones) have no steps
+yet and print where their supplies are instead. Still open: the family drill, which would be the
+first evidence anyone uses it, and Go on screen, which needs signal until the founder decides on
+working offline.
 
 What holds it back (the page's size budget was another, until the founder removed it on
 14 Nov 2026):
