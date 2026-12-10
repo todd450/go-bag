@@ -19,7 +19,9 @@ const CLASSIC = "<style>::-webkit-scrollbar { width: 15px; height: 15px; backgro
 // `dir` is the caller's scratch folder; `flags` go ahead of the address. A Chrome killed from outside before it
 // answers (seen on a laptop whose main checkout ran the checks while another run had Chrome up: SIGKILL within
 // milliseconds, nothing printed) is started again, three starts at most, each with a profile of its own, since a
-// killed Chrome leaves its profile locked. A Chrome that runs out its time, or exits with an error, is a failure.
+// killed Chrome leaves its profile locked. A Chrome that exits with an error after printing the whole page (seen
+// again and again while another session ran Chrome tests: status 2, every measurement in the dump) has answered,
+// so its page is used. A Chrome that runs out its time, or exits with an error and less than a whole page, fails.
 function dumpDom(url, dir, { flags = [], budget = 5000, timeout = 60000, starts = 3, bin = chrome } = {}) {
   for (let n = 1; ; n++) {
     try {
@@ -27,6 +29,7 @@ function dumpDom(url, dir, { flags = [], budget = 5000, timeout = 60000, starts 
         `--virtual-time-budget=${budget}`, "--dump-dom", url], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], timeout, maxBuffer: 1e8 });
     } catch (e) {
       const killed = e.signal && e.code !== "ETIMEDOUT";
+      if (!e.signal && e.status && /<\/html>\s*$/.test(e.stdout || "")) return e.stdout;
       if (!killed || n >= starts) { if (killed) e.message = `Chrome was killed (${e.signal}) in each of ${n} starts: ${e.message}`; throw e; }
     }
   }

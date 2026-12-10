@@ -107,6 +107,17 @@ test("a one-shot Chrome killed as it starts is started again, with a new profile
   assert.equal(fs.readFileSync(log, "utf8").trim().split("\n").length, 1, "an error of Chrome's own is not retried");
 });
 
+// Headless Chrome sometimes prints the whole settled page and then exits with status 2, most often while another
+// session runs Chrome tests. The page it printed is its answer; an error exit with only part of a page still fails.
+test("a one-shot Chrome that prints the whole page and then exits with an error still answers", () => {
+  const { dumpDom } = require("./phone");
+  const fake = (name, out) => { const f = path.join(dir, name); fs.writeFileSync(f, `#!/bin/sh\nprintf '%s\\n' '${out}'\nexit 2\n`, { mode: 0o755 }); return f; };
+  const whole = "<!DOCTYPE html>\n<html><head></head><body data-out=\"[]\"></body></html>";
+  assert.equal(dumpDom("file:///x", dir, { bin: fake("whole-then-2", whole) }), whole + "\n");
+  assert.throws(() => dumpDom("file:///x", dir, { bin: fake("half-then-2", "<html><body><p>half") }), e => e.status === 2);
+  assert.throws(() => dumpDom("file:///x", dir, { bin: fake("nothing-then-2", "") }), e => e.status === 2);
+});
+
 // Starting Chrome is most of what a browser test waits for (issue #147), so one test file's pages share one Chrome.
 // Each page still starts clean, as a new Chrome's would: its own storage and screen size, none of the last page's.
 // Once the last page closes, Chrome exits, so the test file's process can end.
