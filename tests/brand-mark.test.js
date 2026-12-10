@@ -187,9 +187,9 @@ test("the brand is Cobalt, and Partway's orange stays the meter's", () => {
   assert.deepEqual(decl("brand-track"), ["#CCD8F6", "#28385F", "#28385F"]);
   assert.deepEqual(decl("brand-tint"), ["#E8EEFC"]);
   assert.deepEqual(decl("brand-deep"), ["#1E43AE"]);
-  assert.deepEqual(decl("meter"), ["#E0612A", "#F07A45", "#F07A45"]);
+  assert.deepEqual(decl("meter"), ["#DB5A26", "#F07A45", "#F07A45"], "persimmon, as DESIGN.md has it");
   // The old brand orange is left only on --meter, so no var(--brand) can still resolve to it.
-  for (const old of ["#E0612A", "#F07A45"]) {
+  for (const old of ["#DB5A26", "#F07A45"]) {
     const uses = (css.match(new RegExp(old, "gi")) || []).length;
     assert.equal(uses, decl("meter").filter(v => v === old).length, `${old} appears only as --meter`);
   }

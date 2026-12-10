@@ -5,6 +5,8 @@
 // the same fixture, writes <out>/compare.html (each pair side by side, images embedded, so it is one
 // file to send), and prints which shots changed. Each shot is the whole tab, top to bottom.
 //
+// SCHEME=dark shoots both pages in dark mode (prefers-color-scheme), so a restyle can be checked in both themes.
+//
 // Needs Google Chrome or Chromium (set CHROME to its path if it isn't found) and Node 22, whose
 // built-in WebSocket drives Chrome over the DevTools protocol. Plain `chrome --screenshot` can't be
 // used: headless Chrome won't make a window narrower than 500px, so a "390px" shot is really a
@@ -183,6 +185,7 @@ function tabs(base, change, { baseLoader, loader = LOADER, warn = console.warn }
 async function shoot(page, file, view, size, png, n) {
   const { width, height, mobile } = SIZES[size];
   await page.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile });
+  if (process.env.SCHEME) await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: process.env.SCHEME }] });
   const loaded = page.once("Page.loadEventFired");
   // A new query string makes each shot a fresh load: the page reads its tab from the hash only at start.
   await page.send("Page.navigate", { url: `file://${file}?shot=${n}#${view}` });
