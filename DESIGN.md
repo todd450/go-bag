@@ -4,8 +4,9 @@ The source of truth for how Go Bag looks. Read it before any visual change. It w
 founder on 24 Nov 2026 as an evolution of the look that shipped then, not a replacement. The page
 (`emergency-kit-audit.html`) and the landing page (`web/landing.html`) were restyled to it on
 9 Dec 2026 (#194): its tokens, type, radius and flat cards are the current state. On 9 Dec 2026 the founder added two parts of a from-scratch proposal ("Ready and
-Go"): status plates, and Go, the register for the hour an emergency happens. Of these, only Go's
-printed go sheet is built (#192); the rest are targets like everything else.
+Go"): status plates, and Go, the register for the hour an emergency happens. Of these, status
+plates are built (#195) and so is Go's printed go sheet (#192); Go on screen is a target like
+everything else.
 
 ## Product context
 
@@ -259,4 +260,5 @@ that Go leaves out the header, tabs and score.
 | 9 Dec 2026 | Go uses Figtree at larger sizes, not a new typeface. | The proposal set everything in Atkinson Hyperlegible. One family keeps loading light, and size and contrast do the work. |
 | 9 Dec 2026 | The founder chose to blend these two parts into the fieldbook, not replace it. | Not adopted from the proposal: a white ground, Atkinson Hyperlegible throughout, the four safety-sign colors (RAL 6032, 5005, 1003, 3001) and its own pictograms. The proposal, private to the founder: https://claude.ai/artifact/TxaFAEnGu8X5brtKxJ9GTc |
 | 9 Dec 2026 | Plates and Go exist only as mock-ups. | Not yet seen by the founder in the real app. Approve each from a before/after of the real app, as on 24 Nov. |
+| 10 Dec 2026 | Status plates built (#195), approved from a before/after of the real app. | Two choices the spec left open: a kit row keeps its "Missing…" sentence under the strip, since an icon alone doesn't say which essential is missing; and a flat-lay item with no picture puts its "×N" under its 48px plate, so a big number never covers it. |
 | 9 Dec 2026 | The go sheet's steps are a fixed list for each emergency, written from public US guidance and kept in `core.js` (#192, option B). | The app stored no steps. A fixed list adds no saved data, every household gets the same reviewed wording, and it changes only through a pull request. Claude writing each household's steps, or the household writing its own, were not chosen. |
