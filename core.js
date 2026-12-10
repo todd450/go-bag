@@ -179,7 +179,7 @@ const HAZARDS = [
   { id: "choking", group: "health", name: "Choking", severity: "critical", mode: "anywhere", kits: ["home", "go", "car"], days: 1, when: "Mealtimes, small toys · first minutes", base: h => h.kids || h.infants || h.seniors ? "moderate" : "low", needs: ["cpr"] },
   { id: "heartattack", group: "health", name: "Heart attack", severity: "critical", mode: "anywhere", kits: ["home", "go", "car"], days: 1, when: "Anywhere · call 911, then chew an aspirin", base: h => h.heart || h.seniors ? "moderate" : "low", needs: ["aspirin"] },
   { id: "cardiac", group: "health", name: "Cardiac arrest", severity: "critical", mode: "anywhere", kits: ["home", "go", "car"], days: 1, when: "Anywhere · call 911, start CPR", base: h => h.heart || h.seniors ? "moderate" : "low", needs: ["cpr"] },
-  { id: "poison", group: "health", name: "Poisoning", severity: "serious", mode: "anywhere", kits: ["home"], days: 1, when: "Mostly at home · call Poison Control first", base: h => h.kids || h.infants ? "moderate" : "low", needs: ["poison"] },
+  { id: "poison", group: "health", name: "Poisoning", severity: "serious", mode: "anywhere", kits: ["home"], days: 1, when: "Mostly at home · 911 if they collapse, else Poison Help", base: h => h.kids || h.infants ? "moderate" : "low", needs: ["poison"] },
   { id: "overdose", group: "health", name: "Opioid overdose", severity: "critical", mode: "anywhere", kits: ["home", "go", "car"], days: 1, when: "Anywhere · call 911, give naloxone", base: h => h.opioids ? "moderate" : "low", needs: ["naloxone", "cpr"] },
   { id: "co", group: "health", name: "Carbon monoxide poisoning", severity: "critical", mode: "anywhere", kits: ["home"], days: 1, when: "At home · worst in outages, with generators and heaters", base: h => /^(House|Townhouse|Mobile home)$/.test(h.home) ? "moderate" : "low", needs: ["co_alarm"] },
   { id: "bites", group: "health", name: "Bites and stings", severity: "minor", mode: "anywhere", kits: ["home", "go", "car"], days: 1, when: "Pets, outdoors · first hour", base: h => h.pets || h.kids ? "moderate" : "low", needs: ["bites", "wound", "medications"] },
@@ -1028,10 +1028,10 @@ const GO_STEPS = {
   injury: [["Call 911"], ["Press hard on the wound", "", "Both hands, and don't let up."], ["Pack deep wounds with gauze", "cat:trauma/gauze", "Then press hard on it."],
     ["Use the tourniquet on a limb", "cat:trauma/tourniquet", "2–3 inches above the wound, not on a joint. Tighten until the bleeding stops; it hurts. Note the time."],
     ["Keep pressing until help arrives"]],
-  heartattack: [["Call 911"], ["Chew an aspirin", "cat:aspirin/aspirin", "Four 81 mg or one 325 mg. Not if allergic. Ask the 911 operator."], ["Sit down and rest"],
+  heartattack: [["Call 911"], ["Chew an aspirin", "cat:aspirin", "Four 81 mg or one 325 mg. Not if allergic. Ask the 911 operator."], ["Sit down and rest"],
     ["Unlock the front door"], ["Start CPR if they collapse", "cat:cpr"]],
   cardiac: [["Call 911, on speaker", "", "No response, and not breathing or only gasping."], ["Send someone for the AED", "cat:cpr/aed", "Alone? Get it first only if it's close."],
-    ["Push hard and fast mid-chest", "", "100 to 120 a minute. Don't stop."], ["Keep going until help takes over"]],
+    ["Push hard and fast mid-chest", "", "100 to 120 a minute. Don't stop."], ["Keep going until help takes over", "", "When the AED comes, turn it on and do what it says."]],
   poison: [["Call 911 if they collapse", "", "Or have trouble breathing, a seizure, or won't wake."], ["Call Poison Help", "", "1-800-222-1222, any hour. Don't make them throw up."],
     ["Rinse skin or eyes 15 minutes", "", "Breathed fumes? Get to fresh air."], ["Keep the container to show them"]],
   overdose: [["Call 911"], ["Give the naloxone spray", "cat:naloxone", "One spray in one nostril."], ["Start rescue breathing or CPR", "", "If they aren't breathing."],
@@ -1059,8 +1059,7 @@ const GO_WANT = {
   aed: ["AED", /\b(aeds?|defibrillators?)\b/i],
   tourniquet: ["Tourniquet", /\btourniquets?\b/i],
   rescue: ["Seizure rescue medicine", /\b(midazolam|diazepam|nayzilam|valtoco|diastat|libervant|rescue)\b/i],
-  aspirin: ["Aspirin", /\baspirin\b/i],
-  n95: ["N95 masks", /\b(k?n95s?|n99|p100|respirators?)\b/i],
+  n95: ["Masks", /\b(k?n95s?|n99|p100|respirators?)\b/i],
 };
 const GO_KIT_WORDS = { go: ["go-bag", "go-bags"], home: ["home supply", "home supplies"], car: ["vehicle kit", "vehicle kits"] };
 const GO_PLAN = { meetNear: "Near home", meetFar: "Farther away", destination: "If told to evacuate", shutGas: "Gas shut-off", shutWater: "Water shut-off", shutPower: "Electrical panel" };
