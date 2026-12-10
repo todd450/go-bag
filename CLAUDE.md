@@ -60,7 +60,7 @@ rule that must hold becomes a test in `check.sh`, a lint rule or a hook, and its
 - **Design:** read `DESIGN.md` before any visual change. Fonts, colours, spacing, radius and motion
   are defined there, with what each colour may mean; do not depart from it without the founder's
   yes, and flag code that does not match it. The page matches it since the restyle (#194);
-  status plates since #195; Go on screen is still a target.
+  status plates since #195; Go on screen too, except working offline, which waits on the founder.
 - **Screenshots in every PR that changes the page:** run
   `node tools/screenshots.js <scratch dir>`. It shoots every tab at phone (390) and desktop (1440)
   width, from `origin/main` and from your change, with `tests/household` loaded. It takes about
