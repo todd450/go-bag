@@ -1,0 +1,58 @@
+{
+  "about": "The standard made-up household with its family plan filled in, for the go sheet (#192): all three meeting places, an out-of-area contact, every shut-off, two medications, a place for each kit, two go-bags, and supplies the steps point to, one of them expired. Earthquake, wildfire, winter and flood are rated, so disaster pages print too.",
+  "profile": {
+    "location": "Springfield, OR",
+    "members": [
+      { "label": "Alex", "years": 41 },
+      { "label": "Sam", "years": 39, "conditions": ["meds"] },
+      { "label": "Jordan", "years": 9 },
+      { "label": "Riley", "years": 6, "conditions": ["allergy"] },
+      { "label": "Casey", "years": 2 }
+    ],
+    "pets": [{ "kind": "Dog", "count": 1 }],
+    "vehicles": 1,
+    "home": "House"
+  },
+  "hazards": {
+    "assessedAt": 1793563200000,
+    "location": "Springfield, OR",
+    "levels": { "earthquake": "high", "wildfire": "moderate", "winter": "moderate", "flood": "low" },
+    "reasons": {}
+  },
+  "plan": {
+    "meetNear": "Mailbox at the end of the driveway",
+    "meetFar": "Picnic shelter at Maple Street park",
+    "destination": "Aunt Jo's, 12 Cedar Lane, Eugene",
+    "contactName": "Pat Lee (cousin)",
+    "contactPhone": "555-0142",
+    "shutWater": "Basement, behind the furnace",
+    "shutGas": "Meter on the north wall, wrench on the hook beside it",
+    "shutPower": "Garage, left of the door",
+    "meds": [
+      { "who": "Sam", "name": "Lisinopril 10 mg", "refill": "2027-01-15" },
+      { "who": "Riley", "name": "EpiPen Jr", "refill": "" }
+    ]
+  },
+  "kits": [
+    { "id": "go", "name": "Hall closet go-bag", "type": "go", "where": "Hall closet", "createdAt": 1 },
+    { "id": "go2", "name": "Kids' go-bag", "type": "go", "where": "Kids' room", "createdAt": 2 },
+    { "id": "home", "name": "Basement bin", "type": "home", "where": "Basement shelves", "createdAt": 3 },
+    { "id": "car", "name": "Trunk bag", "type": "car", "where": "Car trunk", "createdAt": 4 }
+  ],
+  "items": [
+    { "id": "i1", "kitId": "home", "name": "Water jugs", "category": "water", "qty": 4, "liters": 15 },
+    { "id": "i2", "kitId": "home", "name": "Canned soup", "category": "food", "qty": 12, "kcal": 3600 },
+    { "id": "i3", "kitId": "home", "name": "Fire extinguisher", "category": "fire_safety", "qty": 1, "essential": "extinguisher" },
+    { "id": "i4", "kitId": "go", "name": "First-aid kit", "category": "first_aid", "qty": 1 },
+    { "id": "i5", "kitId": "go", "name": "Headlamp", "category": "light", "qty": 2 },
+    { "id": "i6", "kitId": "car", "name": "Jumper cables", "category": "car", "qty": 1 },
+    { "id": "i7", "kitId": "go", "name": "Old ibuprofen", "category": "medications", "qty": 1, "expires": "2020-01" },
+    { "id": "i8", "kitId": "go2", "name": "EpiPen Jr", "category": "allergy", "qty": 2 },
+    { "id": "i9", "kitId": "car", "name": "Old EpiPen", "category": "allergy", "qty": 1, "expires": "2021-03" },
+    { "id": "i10", "kitId": "go", "name": "Tourniquet", "category": "trauma", "qty": 1 },
+    { "id": "i11", "kitId": "home", "name": "Crank radio", "category": "communication", "qty": 1, "essential": "radio" },
+    { "id": "i12", "kitId": "go", "name": "N95 masks", "category": "masks", "qty": 5 },
+    { "id": "i13", "kitId": "home", "name": "Duct tape", "category": "tools", "qty": 1, "essential": "duct_tape" },
+    { "id": "i14", "kitId": "car", "name": "First-aid pouch", "category": "first_aid", "qty": 1 }
+  ]
+}

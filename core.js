@@ -967,6 +967,129 @@ const personName = (m, i) => m.label || `Person ${i + 1}`;
 const daysCovered = (st, h) => !st || !h.people ? 0 : Math.min(st.liters / (h.people * 3.8 + h.pets), h.kcalDay ? st.kcal / h.kcalDay : 0);
 const MILESTONES = { home: [1, 3, 7, 14], go: [1, 3] };
 
+/* ---------- the go sheet (rung 8, issue #192) ----------
+   What to do in each emergency, printed one page each (DESIGN.md, "Go: the hour it happens"). A step is
+   [what to do, where to find it, a note]. What to do is the same for every household: an order, verb first, six
+   words or fewer (DESIGN.md, Go's Words), where {go}, {home} and {car} become the kit's type, one or several.
+   Where to find it is filled in from what the household saved (goWhere), by kind:
+     kit:TYPE       the household's kits of that type, by name and place. No such kit: the step is left out.
+     meds           everyone's medications, from the plan and who takes daily medication. None: left out.
+     pets           the household's pets. None: left out.
+     mobile         kept only for a mobile home.
+     plan:FIELD     a place from the family plan, or a line to write it in.
+     contact        the out-of-area contact and their phone, or a line to write them in.
+     cat:CATEGORY, ess:ESSENTIAL   which kits hold it, or a line to write it in.
+   Adapted from public US guidance: Ready.gov for the disasters; the CDC, the American Heart Association, the Red
+   Cross, Stop the Bleed, SAMHSA, Poison Help and the Epilepsy Foundation for health. It changes only through a pull
+   request. An emergency with no list yet prints where its supplies are and who to call, and no steps (#192). */
+const GO_STEPS = {
+  outage: [["Open the {home}", "kit:home"], ["Keep the fridge and freezer shut"], ["Unplug electronics and appliances"],
+    ["Run generators outside, away from windows"], ["Keep medications cold if needed", "meds"], ["Go somewhere with power if needed", "", "If it gets too hot or too cold at home."]],
+  evacuation: [["Grab the {go}", "kit:go"], ["Take everyone's medications", "meds"], ["Bring the pets", "pets"], ["Take the car with its {car}", "kit:car"],
+    ["Follow the routes officials give"], ["Go where you planned to go", "plan:destination"], ["Text your out-of-area contact", "contact", "Texts often get through when calls don't."]],
+  // Nothing to fetch: in a fire, you get out and stay out.
+  housefire: [["Wake everyone and get out"], ["Stay low under the smoke"], ["Feel each door before opening it", "", "Hot? Use your second way out."], ["Leave everything behind"],
+    ["Meet at your spot near home", "plan:meetNear"], ["Call 911 from outside"], ["Stay out once you're out"]],
+  stranded: [["Stay with the car"], ["Call 911 or roadside help"], ["Open the {car}", "kit:car"], ["Tie bright cloth to the antenna", "", "At night, turn on the inside light."],
+    ["Keep the exhaust pipe clear", "", "Run the engine 10 minutes an hour for heat, with a window cracked."], ["Text your out-of-area contact", "contact"]],
+  earthquake: [["Drop, cover and hold on", "", "Stay put until the shaking stops."], ["Check everyone for injuries", "cat:first_aid"], ["Smell for gas leaks", "plan:shutGas", "Smell gas? Turn it off and get out."],
+    ["Leave a damaged building"], ["Drop again in aftershocks"], ["Open the {home}", "kit:home"], ["Text your out-of-area contact", "contact"]],
+  wildfire: [["Leave as soon as you're told", "", "If you're trapped, call 911."], ["Grab the {go}", "kit:go"], ["Take everyone's medications", "meds"], ["Bring the pets", "pets"],
+    ["Put on the N95 masks", "cat:masks"], ["Go where you planned to go", "plan:destination"], ["Text your out-of-area contact", "contact"]],
+  hurricane: [["Leave if officials say to", "plan:destination"], ["Stay inside, away from windows"], ["Open the {home}", "kit:home"], ["Turn on the emergency radio", "ess:radio"],
+    ["Turn around at flooded roads", "", "Six inches of moving water can knock you down."], ["Run generators outside, away from windows"], ["Text your out-of-area contact", "contact"]],
+  flood: [["Get to higher ground now"], ["Grab the {go}", "kit:go"], ["Take everyone's medications", "meds"], ["Bring the pets", "pets"],
+    ["Turn around at flooded roads", "", "A foot of moving water can sweep a car away."], ["Go where you planned to go", "plan:destination"], ["Text your out-of-area contact", "contact"]],
+  tornado: [["Leave for a sturdy building", "mobile", "A mobile home isn't safe in a tornado."], ["Go to your lowest inside room", "", "A basement, or a small room with no windows."],
+    ["Get under something sturdy"], ["Cover your head and neck"], ["Listen for the all-clear", "ess:radio"], ["Check everyone for injuries", "cat:first_aid"], ["Text your out-of-area contact", "contact"]],
+  winter: [["Stay home and off the roads"], ["Open the {home}", "kit:home"], ["Dress in warm layers"], ["Keep everyone in one warm room"], ["Run generators outside, away from windows"],
+    ["Watch for frostbite and hypothermia", "", "Numb skin, shivering or confusion: warm them up and get help."], ["Text your out-of-area contact", "contact"]],
+  heat: [["Find air conditioning", "", "A library, a mall or a cooling center."], ["Drink water before you're thirsty", "cat:water"], ["Rest in the coolest room"],
+    ["Leave nobody in a parked car"], ["Watch for dizziness and confusion", "", "Signs of heat stroke: call 911."], ["Keep medications out of the heat", "meds"]],
+  pandemic: [["Stay home except for essentials"], ["Open the {home}", "kit:home"], ["Wash hands often with soap"], ["Wear masks around others", "cat:masks"],
+    ["Keep anyone sick in one room"], ["Refill prescriptions early", "meds"], ["Follow public health guidance"]],
+  chemical: [["Get everyone inside now"], ["Close windows, doors and vents"], ["Turn off fans, heat and AC"], ["Go to an inside room"],
+    ["Seal gaps with tape and plastic", "ess:duct_tape", "Only if officials say to."], ["Listen on the emergency radio", "ess:radio"], ["Stay until officials say it's safe"]],
+  tsunami: [["Move to high ground now", "", "Strong shaking near the coast is the warning."], ["Grab the {go} on your way", "kit:go"], ["Go on foot if you can"],
+    ["Stay up high until it's safe", "", "More waves can come for hours."], ["Text your out-of-area contact", "contact"]],
+  injury: [["Call 911"], ["Press hard on the wound", "", "Both hands, and don't let up."], ["Use the tourniquet on a limb", "cat:trauma", "Above the wound, if pressing doesn't stop it."],
+    ["Keep pressing until help arrives"]],
+  heartattack: [["Call 911"], ["Chew an aspirin", "cat:aspirin", "Not if allergic to it. Ask the 911 operator."], ["Sit down and rest"], ["Unlock the front door"],
+    ["Start CPR if they collapse", "cat:cpr"]],
+  cardiac: [["Call 911, on speaker"], ["Push hard and fast mid-chest", "", "100 to 120 a minute. Don't stop."], ["Get the AED and follow it", "cat:cpr"], ["Keep going until help takes over"]],
+  poison: [["Call Poison Help", "", "1-800-222-1222, any hour."], ["Keep the container to show them"], ["Call 911 if they collapse", "", "Or have trouble breathing, or a seizure."]],
+  overdose: [["Call 911"], ["Give the naloxone spray", "cat:naloxone", "One spray in one nostril."], ["Start rescue breathing or CPR", "", "If they aren't breathing."],
+    ["Spray again after 2–3 minutes", "", "If they don't wake up."], ["Turn them on their side", "", "Once they're breathing. Stay with them."]],
+  // Carbon monoxide: the one health emergency written beyond #192's first set, since "where the supplies are" would keep people inside.
+  co: [["Get everyone outside now", "", "Leave the doors open behind you."], ["Call 911 from outside"], ["Stay out until it's cleared"]],
+  anaphylaxis: [["Use the epinephrine injector", "cat:allergy", "Outer thigh, through clothes if needed."], ["Call 911"], ["Lie them down, legs raised", "", "Sit them up if breathing is hard."],
+    ["Repeat if no better soon", "", "After 5 to 15 minutes, with a second injector."], ["Go to the hospital anyway", "", "It can come back hours later."]],
+  seizure: [["Time the seizure"], ["Clear the space around them"], ["Cushion the head"], ["Turn them on their side"], ["Put nothing in their mouth"],
+    ["Give the rescue medicine if prescribed", "cat:seizure"], ["Call 911 past 5 minutes"]],
+  lowsugar: [["Give 15 g of fast sugar", "cat:sugar", "Glucose tablets, or half a cup of juice."], ["Recheck in 15 minutes", "cat:diagnostics"], ["Repeat if it's still low"],
+    ["Give glucagon if they can't swallow", "cat:sugar"], ["Call 911 if they pass out"]],
+};
+const GO_KIT_WORDS = { go: ["go-bag", "go-bags"], home: ["home supply", "home supplies"], car: ["vehicle kit", "vehicle kits"] };
+const GO_PLAN = { meetNear: "Near home", meetFar: "Farther away", destination: "If told to evacuate", shutGas: "Gas shut-off", shutWater: "Water shut-off", shutPower: "Electrical panel" };
+const goText = v => typeof v === "string" ? v.trim() : "";
+const kitPlace = k => `${goText(k.name) || KIT_TYPES[k.type] || "Kit"}${goText(k.where) ? ` (${goText(k.where)})` : ""}`;
+/* Everyone's medications: each one the plan names, then anyone on daily medication with none named yet, with no
+   name to print (a line to write it in). */
+function goMeds(h) {
+  const meds = (Array.isArray(HOUSEHOLD.plan?.meds) ? HOUSEHOLD.plan.meds : []).map(x => ({ label: goText(x?.who), text: goText(x?.name) })).filter(x => x.label || x.text);
+  h.members.forEach((m, i) => { const n = personName(m, i); if (onDailyMeds(m) && !meds.some(x => x.label === n)) meds.push({ label: n, text: "" }); });
+  return meds;
+}
+/* Where one step's thing is, from the household's saved data: { label, text }, where text "" is a line to write it
+   in; {} for a step with nothing to find; null when the step doesn't apply to this household. */
+function goWhere(kind, h) {
+  if (!kind) return {};
+  const [k, v] = kind.split(":"), plan = HOUSEHOLD.plan || {};
+  if (k === "kit") { const ks = HOUSEHOLD.kits.filter(x => x.type === v); return ks.length ? { text: ks.map(kitPlace).join(" · ") } : null; }
+  if (k === "meds") { const ms = goMeds(h); return ms.length ? { text: ms.map(x => x.text ? (x.label ? `${x.label}: ${x.text}` : x.text) : `${x.label}'s medication`).join(" · ") } : null; }
+  if (k === "pets") {
+    const ps = (Array.isArray(HOUSEHOLD.profile?.pets) ? HOUSEHOLD.profile.pets : []).filter(p => num(p?.count) > 0);
+    return ps.length ? { text: ps.map(p => `${goText(p.kind) || "Pet"}${num(p.count) > 1 ? ` ×${num(p.count)}` : ""}`).join(" · ") } : null;
+  }
+  if (k === "mobile") return h.home === "Mobile home" ? {} : null;
+  if (k === "plan") return { label: GO_PLAN[v], text: goText(plan[v]) };
+  if (k === "contact") return { label: "Out-of-area contact", text: [goText(plan.contactName), goText(plan.contactPhone)].filter(Boolean).join(" · ") };
+  if (k === "cat" || k === "ess") {
+    const label = k === "cat" ? catLabel(v) : Object.values(ESSENTIALS).flat().find(e => e.id === v)?.label || v;
+    const fits = it => k === "cat" ? it.category === v : essentialOf(it) === v;
+    // One item per kit, the in-date ones first, and at most three kits
+    const found = HOUSEHOLD.kits.map(kit => {
+      const its = HOUSEHOLD.items.filter(it => it.kitId === kit.id && fits(it)), ok = its.find(it => expState(it) !== "expired");
+      return its.length ? { kit, it: ok || its[0], old: !ok } : null;
+    }).filter(Boolean).sort((a, b) => a.old - b.old).slice(0, 3);
+    return { label, text: found.map(x => `${goText(x.it.name) || label}${x.old ? " (expired)" : ""}, ${kitPlace(x.kit)}`).join(" · ") };
+  }
+  return {};
+}
+/* The go sheet: one page for each emergency that applies to the household, most weight first (the score's own
+   weights), each with its steps filled in for this household. An emergency with no steps written lists where its
+   supplies are instead (`supplies`), and prints no steps. */
+function goSheet(M) {
+  const count = t => HOUSEHOLD.kits.filter(k => k.type === t).length;
+  const words = s => s.replace(/\{(go|home|car)\}/g, (_, t) => GO_KIT_WORDS[t][count(t) > 1 ? 1 : 0]);
+  return M.active.map((r, i) => [r, i]).sort((a, b) => b[0].wt - a[0].wt || a[1] - b[1]).map(([{ hz }]) => {
+    const list = GO_STEPS[hz.id];
+    const steps = (list || []).map(([act, find, note]) => { const w = goWhere(find, M.h); return w && { do: words(act), ...w, note: note || "" }; }).filter(Boolean);
+    const supplies = list ? [] : [...new Set(hz.needs)].map(c => goWhere("cat:" + c, M.h));
+    // Whether you leave or stay is what matters in the hour itself, not how many days a kit should last
+    return { id: hz.id, name: hz.name, line: hz.group ? "" : MODES[hz.mode]?.label || "", written: !!list, steps, supplies };
+  });
+}
+/* The foot of every page: where to meet, who to call and everyone's medications. A blank text is a line to write in. */
+function goFoot(h) {
+  const plan = HOUSEHOLD.plan || {};
+  return {
+    meet: ["meetNear", "meetFar", "destination"].map(k => ({ label: GO_PLAN[k], text: goText(plan[k]) })),
+    call: [{ label: "Emergency", text: "911" }, goWhere("contact", h)],
+    meds: goMeds(h),
+  };
+}
+
 /* In Node, every name above; in the browser (no `module`) the names are already globals. */
 if (typeof module === "object" && module && module.exports) module.exports = {
   CATS, ZONES, zoneOf, ESSENTIALS, essentialList, essentialOf, essentialOk, essentialsFor, AGE, yearsOf, groupOf,
@@ -979,5 +1102,6 @@ if (typeof module === "object" && module && module.exports) module.exports = {
   tripOf, shopItems, gapKey, replaced, coversGap, shopFromItem, splitListed, gapName, shopFromGap, ownKit, shopKit, kitGaps, KIT_STD, kitReadiness,
   dollars, cents, itemCost, kitTypeOf, spentOn, shortOf, lineCost, kitCost, hzCost, householdCost, PACK, WATER_G,
   itemLoad, bodyKg, carryShare, carryKg, PACK_L, CONTAINER_KINDS, CTR_MAX, cutText, containerOf, kitLimits, packPlan,
-  itemValues, servesLine, essGap, gapGains, gapGain, essWord, modeLine, personName, daysCovered, MILESTONES
+  itemValues, servesLine, essGap, gapGains, gapGain, essWord, modeLine, personName, daysCovered, MILESTONES,
+  GO_STEPS, GO_KIT_WORDS, GO_PLAN, goText, kitPlace, goMeds, goWhere, goSheet, goFoot
 };

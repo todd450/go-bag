@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Figtree:wght@500;700&display=swap" media="print">
 <link rel="icon" type="image/svg+xml" href="data:,">
 <style>
 /* Layout: calm white workspace — one typeface, black controls, Cobalt for the brand, orange only for Partway progress.
@@ -788,6 +788,37 @@ html:has(.review-sheet) { overflow: hidden; }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--paper); padding: 12px 18px; border-radius: 12px; z-index: 20; width: max-content; max-width: calc(100% - 32px); font-size: .9rem; display: flex; gap: 14px; align-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, .18); }
 .toast button { background: none; color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: 4px 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
 @media (max-width: 640px) { .toast { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); } }
+/* The go sheet (rung 8, #192): printed only, black on white, one emergency to a page (DESIGN.md, Go's Print). It stays
+   hidden on screen; Print go sheet fills it and marks the body, so printing shows the sheet alone, without the app. */
+.hh-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hh-go .small { flex: 1 1 280px; max-width: 70ch; }
+#go-sheet { display: none; font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif; font-weight: 500; color: #000; background: #fff; }
+@media print {
+  body.go-print { background: #fff; }
+  body.go-print .top, body.go-print main, body.go-print .toast, body.go-print .fly { display: none !important; }
+  body.go-print #go-sheet { display: block; }
+}
+@page { margin: 14mm 16mm; }
+.gs-page { break-after: page; }
+.gs-page:last-child { break-after: auto; }
+.gs-head { border-bottom: 2pt solid #000; padding-bottom: 6pt; }
+.gs-eye { font-size: 10pt; }
+.gs-head h2 { font-size: 24pt; font-weight: 700; line-height: 1.1; margin-top: 2pt; }
+.gs-line { font-size: 11pt; margin-top: 2pt; }
+.gs-steps { list-style: none; margin: 0; padding: 0; }
+.gs-steps li { display: grid; grid-template-columns: 15pt 16pt minmax(0, 1fr); gap: 0 8pt; align-items: start; padding: 9pt 0; border-bottom: .75pt solid #000; break-inside: avoid; }
+.gs-box { width: 15pt; height: 15pt; border: 1.5pt solid #000; border-radius: 2pt; margin-top: 2pt; }
+.gs-n, .gs-do { font-size: 16pt; font-weight: 700; line-height: 1.2; }
+.gs-n { text-align: right; }
+.gs-where { font-size: 12pt; line-height: 1.35; margin-top: 2pt; }
+.gs-blank { display: inline-block; width: 55%; height: 1em; border-bottom: 1pt solid #000; vertical-align: baseline; }
+.gs-none { font-size: 12pt; margin: 10pt 0 4pt; }
+.gs-sup { margin: 0; padding-left: 14pt; font-size: 12pt; line-height: 1.5; }
+.gs-foot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12pt; margin-top: 16pt; padding-top: 8pt; border-top: 2pt solid #000; font-size: 11pt; line-height: 1.35; break-inside: avoid; }
+.gs-foot h3 { font-size: 10pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3pt; }
+.gs-foot p { margin-bottom: 3pt; }
+.gs-foot .gs-blank { display: block; width: 100%; height: 1.4em; }
+.gs-fine { font-size: 9pt; margin-top: 10pt; }
 </style>
 
 <header class="top">
@@ -809,6 +840,7 @@ html:has(.review-sheet) { overflow: hidden; }
 </main>
 <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
 <div class="toast" id="toast" role="status" hidden><span id="toast-msg"></span><button id="toast-act" type="button" hidden></button></div>
+<div id="go-sheet"></div>
 
 <script>
 /* The core (data tables, the household model, scoring, shopping and packing) is core.js, which loads before this
@@ -1855,10 +1887,27 @@ function viewHousehold() {
   <section class="stack hh-sec">
     <div class="sec-h"><h3>Our plan</h3><span class="small muted">What a kit can't hold</span></div>
     <div class="hh-plan">${hhRoute(p)}${hhShutoffs(p)}${hhContact(p)}</div>
+    <div class="hh-go"><button type="button" class="btn ghost sm" id="go-print" data-act="goPrint">${icon("list")}Print go sheet</button>
+      <span class="small muted">A page for each emergency that could happen to your household: what to do, step by step, where your things are and who to call. Keep one in each bag, and save it as a PDF on every phone, so it works with no signal.</span></div>
     <label class="panel hh-notes"><span class="small muted">Anything else that matters in an emergency</span>
       <textarea class="ed" id="hh-notes" data-input="hh" data-p="notes" rows="1" placeholder="Near a river or coast, wooded lot, well water, wood stove, upstairs bedrooms, a commute over a bridge…" ${D()}>${esc(d.notes || "")}</textarea></label>
   </section>
   ${viewReview()}`;
+}
+/* The go sheet (rung 8, #192): a page for each emergency that applies, from goSheet in core.js, only ever printed.
+   Black on white, no buttons and no plates (DESIGN.md, Go's Print); a blank is a line to write in by hand. */
+function viewGoSheet(M) {
+  const foot = goFoot(M.h), on = when(Date.now());
+  const fill = x => `${x.label ? `<b>${esc(x.label)}:</b> ` : ""}${x.text === "" ? `<span class="gs-blank"></span>` : esc(x.text)}`;
+  const where = s => `${s.text !== undefined ? `<p class="gs-where">${fill(s)}</p>` : ""}${s.note ? `<p class="gs-where">${esc(s.note)}</p>` : ""}`;
+  const col = (h, xs) => `<div><h3>${h}</h3>${xs.length ? xs.map(x => `<p>${fill(x)}</p>`).join("") : "<p>None listed</p>"}</div>`;
+  const end = `<div class="gs-foot">${col("Meet", foot.meet)}${col("Call", foot.call)}${col("Medications", foot.meds)}</div>
+    <p class="gs-fine">Your household's own plan, from Go Bag. Follow local officials first. Steps adapted from Ready.gov and US health agencies, for the US.</p>`;
+  return goSheet(M).map(p => `<section class="gs-page" aria-label="${esc(p.name)}">
+    <div class="gs-head"><p class="gs-eye">Go sheet · printed ${esc(on)}</p><h2>${esc(p.name)}</h2>${p.line ? `<p class="gs-line">${esc(p.line)}</p>` : ""}</div>
+    ${p.written ? `<ol class="gs-steps">${p.steps.map((s, i) => `<li><span class="gs-box" aria-hidden="true"></span><span class="gs-n">${i + 1}</span><div><p class="gs-do">${esc(s.do)}</p>${where(s)}</div></li>`).join("")}</ol>`
+      : `<p class="gs-none">Go Bag has no steps for this one yet. Call 911 if it's serious. Where its supplies are:</p><ul class="gs-sup">${p.supplies.map(x => `<li>${fill(x)}</li>`).join("")}</ul>`}
+    ${end}</section>`).join("");
 }
 
 /* Open lines in the chosen order and, with a budget, the ones it buys, most points per dollar first. The tools and
@@ -2453,6 +2502,25 @@ const ACT = {
   kitView: b => { S.listKit = b.dataset.v === "list" ? S.openKit : null; render(); },
   flEdit: b => { S.flOpen = S.flOpen === b.dataset.id ? null : b.dataset.id; render(); document.getElementById(b.id)?.focus(); },
   flAdd: () => { S.listKit = S.openKit; render(); $("#add-name")?.focus(); },
+  /* Print go sheet (#192): fills the hidden sheet, gives Figtree up to 2 s to load so the print isn't in a fallback
+     face, and prints. The sheet is emptied at the next touch or key press, not at "afterprint", which a phone can
+     fire before it has drawn the pages. */
+  goPrint: async () => {
+    const M = model(), box = $("#go-sheet");
+    if (!box) return;
+    if (!M.active.length) { toast("No emergency applies here yet. Check hazards for your town first."); return; }
+    box.innerHTML = viewGoSheet(M);
+    document.body.classList.add("go-print");
+    const fonts = document.fonts?.load ? Promise.all(["700 16pt Figtree", "500 12pt Figtree"].map(f => document.fonts.load(f))) : null;
+    await Promise.race([fonts, new Promise(ok => setTimeout(ok, 2000))]).catch(() => {});
+    const done = () => {
+      for (const t of ["pointerdown", "keydown"]) document.removeEventListener?.(t, done, true);
+      document.body.classList.remove("go-print"); box.innerHTML = "";
+    };
+    if (typeof window.print !== "function") return done();
+    for (const t of ["pointerdown", "keydown"]) document.addEventListener(t, done, true);
+    window.print();
+  },
   // From a person's card the medication is theirs; otherwise the first person on daily medication with none yet
   planMedAdd: async b => {
     const meds = Array.isArray(S.plan?.meds) ? S.plan.meds : [];
