@@ -2,9 +2,8 @@
 
 The source of truth for how Go Bag looks. Read it before any visual change. It was agreed with the
 founder on 24 Nov 2026 as an evolution of the look that shipped then, not a replacement. The page
-(`emergency-kit-audit.html`) and the landing page (`web/landing.html`) do not match it yet: the
-restyle is its own pull request, and until it merges the tokens below are the target, not the
-current state. On 9 Dec 2026 the founder added two parts of a from-scratch proposal ("Ready and
+(`emergency-kit-audit.html`) and the landing page (`web/landing.html`) were restyled to it on
+9 Dec 2026 (#194): its tokens, type, radius and flat cards are the current state. On 9 Dec 2026 the founder added two parts of a from-scratch proposal ("Ready and
 Go"): status plates, and Go, the register for the hour an emergency happens. Of these, only Go's
 printed go sheet is built (#192); the rest are targets like everything else.
 

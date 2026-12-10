@@ -70,7 +70,7 @@
 .gb-auth *{box-sizing:border-box}
 .gb-auth p{margin:0}
 .gb-auth-card{margin:auto;width:100%;max-width:380px;min-width:0;display:grid;gap:14px;background:var(--card);
-  border:1px solid var(--rule);border-radius:16px;padding:20px 24px;box-shadow:var(--shadow)}
+  border:1px solid var(--rule);border-radius:16px;padding:20px 24px}
 @media (max-width:560px){.gb-auth-card{padding:16px;border-radius:14px}}
 .gb-auth-case{display:block}
 .gb-auth-ct{stroke:var(--brand-track)}

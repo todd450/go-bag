@@ -1,5 +1,6 @@
 // Usability fixes the founder asked for on 11 Nov 2026:
-// - An emergency's score is in plain ink; only one that needs attention is red.
+// - An emergency's score is in plain ink. One that needs attention said so in red until DESIGN.md (24 Nov 2026):
+//   red now means only expired, destructive or broken, so it stays ink and a screen reader still hears it.
 // - Buttons say what they do: "Add to list", "Add the top N" and "Shopping list", and points read "+1 pt", "+3 pts".
 // - "Delete kit" sits in a "⋯" menu, away from the Packed and To get switch.
 // - An empty field on Household is a box with grey hint text, not blue text that reads as a link.
@@ -44,19 +45,23 @@ async function onPage(fixture, width, hash, steps) {
   }
 }
 
-test("an emergency's score is in plain ink, and red only when it needs attention", () => {
+test("an emergency's score is in plain ink, never red, and one that needs attention says so to a screen reader", () => {
   const { run, json } = load({ fixture: "tests/household" });
   const scores = () => json(`(() => { const M = model(), h = household();
-    return M.results.map(r => [r.hz.id, r.hz.group === "health" && r.rel === "high" && r.score < 50, (hzRow(r, h, M).match(/<span class="pct"([^>]*)>/) || [])[1]]); })()`);
+    return M.results.map(r => [r.hz.id, r.hz.group === "health" && r.rel === "high" && r.score < 50, hzRow(r, h, M)]); })()`);
   let rows = scores();
   assert.ok(rows.length > 10);
-  for (const [id, alarm, attrs] of rows) assert.equal(attrs, alarm ? ` style="color:var(--bad)"` : "", id);
+  for (const [id, alarm, html] of rows) {
+    assert.match(html, /<span class="pct">/, id);
+    assert.ok(!html.includes("var(--bad)"), `${id} has no red`);
+    assert.equal(html.includes("needs attention"), alarm, id);
+  }
   // One that needs attention: a health emergency rated High that scores under 50
   run(`S.items = []; S.hazards = { ...S.hazards, levels: { ...S.hazards?.levels, burns: "high" } }`);
   rows = scores();
   const burns = rows.find(r => r[0] === "burns");
-  assert.deepEqual(burns.slice(1), [true, ` style="color:var(--bad)"`]);
-  assert.ok(rows.some(r => !r[1] && r[2] === ""), "the others stay plain, however low they score");
+  assert.equal(burns[1], true);
+  assert.match(burns[2], /<span class="pct">\d+%<span class="vh">, needs attention<\/span>/);
 });
 
 test("points say they are points: +1 pt, +3 pts", () => {

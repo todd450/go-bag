@@ -6,11 +6,11 @@
 <title>Go Bag: see how ready your household is</title>
 <meta name="description" content="Photograph what's in your emergency kits. Go Bag scores them for who lives with you and where you live, then turns the gaps into a shopping list and a family plan.">
 <script>try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^sb-.+-auth-token$/.test(k) && localStorage.getItem(k)) { location.replace("/app"); break; } } } catch (e) {}
-/* Inter's stylesheet is asked for as print, so the first paint never waits on Google; it is switched on once loaded (issue 160). */
+/* The fonts' stylesheet is asked for as print, so the first paint never waits on Google; it is switched on once loaded (issue 160). */
 try { document.addEventListener("DOMContentLoaded", function () { var f = document.querySelector('link[rel="stylesheet"][media="print"]'); if (f) { var on = function () { f.media = "all"; }; if (f.sheet) on(); else f.addEventListener("load", on); } }); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Figtree:wght@500;700&display=swap" media="print">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@700&display=swap" media="print">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
@@ -20,7 +20,6 @@ try { document.addEventListener("DOMContentLoaded", function () { var f = docume
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; }
 h1, h2, h3 { font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
-h1 { font-family: var(--f-display); }
 h2 { font-size: 1.2rem; letter-spacing: -.015em; }
 h3 { font-size: 1.05rem; }
 p { margin: 0; }
@@ -33,7 +32,7 @@ a { color: var(--ink); text-underline-offset: 2px; overflow-wrap: anywhere; }
 .eyebrow { font-size: .8rem; font-weight: 500; color: var(--ink-2); }
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 20px 24px; min-width: 0; box-shadow: var(--shadow); }
+.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 20px 24px; min-width: 0; }
 .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; max-width: 100%; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: .9rem; text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; transition: background-color .15s, border-color .15s; }
@@ -46,7 +45,7 @@ a { color: var(--ink); text-underline-offset: 2px; overflow-wrap: anywhere; }
 .top { background: var(--card); border-bottom: 1px solid var(--rule); }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
 /* The wordmark, as in the app: "Go [case] Bag" */
-.brand { display: flex; align-items: center; gap: .22em; min-width: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+.brand { font-family: var(--f-mark); display: flex; align-items: center; gap: .22em; min-width: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
 .brand .go { color: var(--brand); }
 .brand .case { margin-top: -.12em; }
 .top-in .btn { flex: none; }
@@ -74,7 +73,7 @@ a { color: var(--ink); text-underline-offset: 2px; overflow-wrap: anywhere; }
 .ring .trk { stroke: var(--rule); }
 .ring .val { stroke: var(--meter); stroke-linecap: round; }
 .score { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.score .num { font-family: var(--f-display); font-size: 2.6rem; font-weight: 700; line-height: .9; letter-spacing: -.04em; }
+.score .num { font-family: var(--f-display); font-size: 2.6rem; font-weight: 600; font-variation-settings: "SOFT" 60; font-variant-numeric: lining-nums; line-height: .9; letter-spacing: -.02em; }
 .score .of { font-size: .78rem; color: var(--ink-2); }
 .band { display: inline-flex; align-items: center; justify-self: start; font-size: .78rem; font-weight: 600; white-space: nowrap; background: var(--paper); border-radius: 999px; padding: 2px 10px; }
 .acts { display: grid; }

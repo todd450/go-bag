@@ -183,7 +183,7 @@ test("the print styles: Figtree 700 at 16pt for steps, 12pt for where lines, bla
   const print = css.match(/@media print \{([\s\S]*?)\n\}/)[1];
   assert.match(print, /body\.go-print \.top, body\.go-print main, body\.go-print \.toast/);
   assert.match(print, /body\.go-print #go-sheet \{ display: block; \}/);
-  assert.match(fs.readFileSync(PAGE, "utf8"), /family=Figtree:wght@500;700&/);
+  assert.match(fs.readFileSync(PAGE, "utf8"), /family=Figtree:wght@400;500;600;700&/);
 });
 
 test("Print go sheet fills the sheet and prints it, and the next touch or key press empties it", async () => {

@@ -91,7 +91,7 @@ test("the case mark is the page's at 75, the font links are the page's own, and 
   assert.ok(out.includes(mark), "the top bar's case mark is caseMark(75, 28)");
   const pageLinks = new Set(page.match(/<link\b[^>]*>/g));
   const links = out.match(/<link\b[^>]*>/g) || [];
-  assert.ok(links.some(l => /fonts\.googleapis\.com\/css2\?family=Inter/.test(l)), "the Inter stylesheet");
+  assert.ok(links.some(l => /fonts\.googleapis\.com\/css2\?family=Figtree.*family=Fraunces.*family=Inter:wght@700&/.test(l)), "the Figtree, Fraunces and Inter (wordmark) stylesheet");
   // The icon links are the build's own, to the files it puts at the site's root; the app's page gets the same two.
   const icons = require("../tools/build-web").ICON_LINKS.match(/<link\b[^>]*>/g);
   assert.deepEqual(links.filter(l => /rel="[^"]*icon/.test(l)), icons, "the site's icon links, as the build writes them for /app");
