@@ -334,6 +334,26 @@ button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
 .kit-row .chev { width: 14px; height: 14px; color: var(--rule-2); transition: color .15s, transform .15s; }
 .kit-row:hover .chev { color: var(--ink); transform: translateX(2px); }
 @media (prefers-reduced-motion: reduce) { .kit-row .chev { transition: none; } }
+/* Status plates (DESIGN.md): the form says whether a thing counts (filled, a band, an outline) and the color repeats
+   it, so no status rests on color alone. Edges and strikes are 1.5px, the next step's 2px; radius a quarter of the side. */
+.plate { position: relative; display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1.5px solid var(--ink-2); border-radius: 7px; overflow: hidden; color: var(--ink-2); }
+.plate[hidden], .strip-n[hidden] { display: none; }
+.plate .ic { width: 60%; height: 60%; stroke-width: 1.7; }
+.plate.p40 { width: 40px; height: 40px; border-radius: 10px; }
+.plate.p48 { width: 48px; height: 48px; border-radius: 12px; }
+.plate.p20 { width: 20px; height: 20px; border-radius: 5px; } .plate.p20 .ic { stroke-width: 2.4; }
+.plate.packed { background: var(--good); border-color: var(--good); color: var(--card); }
+.plate.short { border-color: var(--good); color: var(--good); }
+.plate.short::after { content: ""; position: absolute; inset: auto 0 0; height: 20%; background: var(--good); }
+.plate.soon { background: var(--warn); border-color: var(--warn); color: var(--card); clip-path: polygon(0 0, 66.67% 0, 100% 33.33%, 100% 100%, 0 100%); }
+.plate.expired { border-color: var(--bad); color: var(--bad); }
+.plate.expired::after { content: ""; position: absolute; left: 50%; top: 50%; width: 150%; height: 1.5px; background: var(--bad); transform: translate(-50%, -50%) rotate(-45deg); }
+.plate.get, .plate.uncounted, .plate.none { border-style: dashed; }
+.plate.next { border: 2px solid var(--brand); color: var(--brand); }
+/* A kit's strip on Readiness: what needs doing first, with what doesn't fit counted at its end (fitStrips) */
+/* Nothing in a strip is a control: a tap anywhere on it opens the kit, like the rest of the row */
+.kit-row .strip { pointer-events: none; grid-column: 1 / -1; display: flex; gap: 5px; align-items: center; overflow: hidden; margin: 4px 0 2px; }
+.strip-n { flex: none; padding: 0 2px; font-size: .78rem; color: var(--ink-2); white-space: nowrap; }
 /* What it costs (#138): the kits' table */
 .cost-grid { display: grid; gap: 16px; }
 .cost-t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9rem; }
@@ -349,7 +369,7 @@ button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
 .exp-row { align-items: center; } .exp-row .ell { flex: 1; } .exp-row .btn, .exp-on { flex: none; }
 /* The next best step: one thing to do, above the score */
 .next { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; border-color: color-mix(in srgb, var(--brand) 45%, var(--rule)); }
-.next > .stack { gap: 3px; flex: 1 1 260px; min-width: 0; } .next-t { font-size: 1.05rem; overflow-wrap: anywhere; }
+.next > .stack { gap: 3px; flex: 1 1 200px; min-width: 0; } .next > .plate { align-self: flex-start; } .next-t { font-size: 1.05rem; overflow-wrap: anywhere; }
 .kit-chk { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--ink-2); margin: 0; }
 .kit-chk.stale { color: var(--warn); }
 .cost-unp { display: block; white-space: nowrap; }
@@ -747,10 +767,11 @@ html:has(.review-sheet) { overflow: hidden; }
 @media (min-width: 561px) { .fl-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } }
 .fl-tile, .fl-add { position: relative; display: flex; flex-direction: column; gap: 1px; min-width: 0; min-height: 76px; padding: 8px 5px 6px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font-size: .72rem; line-height: 1.25; }
 .fl-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 4px; margin-bottom: 3px; }
-.fl-tile .ic { width: 22px; height: 22px; color: var(--ink-2); }
 .fl-pic { width: 100%; height: 52px; object-fit: contain; }
+/* An item's status on its picture: a plate on a card backing, so an outline never sits on the photo */
+.fl-badge { position: absolute; top: -2px; right: 0; display: grid; border-radius: 5px; background: var(--card); }
 .fl-top:has(.fl-pic) { position: relative; }
-.fl-top:has(.fl-pic) .fl-q { position: absolute; top: -2px; right: 0; padding: 0 4px; border-radius: 6px; background: var(--paper); }
+.fl-top:has(.fl-pic) .fl-q { position: absolute; top: -2px; left: 0; padding: 0 4px; border-radius: 6px; background: var(--paper); }
 .fl-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-weight: 500; }
 .fl-exp { color: var(--ink-2); font-size: .68rem; }
 .fl-q { min-width: 0; overflow-wrap: anywhere; font-size: .72rem; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -797,6 +818,10 @@ html:has(.review-sheet) { overflow: hidden; }
   body.go-print { background: #fff; }
   body.go-print .top, body.go-print main, body.go-print .toast, body.go-print .fly { display: none !important; }
   body.go-print #go-sheet { display: block; }
+  /* Plates in black on white: the forms carry it all */
+  .plate { color: #000 !important; border-color: #000 !important; background: none !important; }
+  .plate.packed, .plate.soon { background: #000 !important; color: #fff !important; }
+  .plate.short::after, .plate.expired::after { background: #000 !important; }
 }
 @page { margin: 14mm 16mm; }
 .gs-page { break-after: page; }
@@ -1057,6 +1082,34 @@ const ICONS = {
   chev: '<path d="M9 5.5l6.5 6.5L9 18.5"/>',
 };
 const icon = (k, cls = "ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${Object.hasOwn(ICONS, k) ? ICONS[k] : ICONS.other}</svg>`;
+/* A status plate (DESIGN.md, Status plates): an icon in a rounded square whose form says whether the thing counts.
+   `st` is a kitLines status, an itemStatus, or "next"; `size` is 28 (a kit strip), 40 (a next step), 48 (a flat-lay
+   item with no picture) or 20 (a badge on an item's picture). `name` and the status word are its accessible name;
+   pass no name for a plate whose button already says it. */
+const PLATE_WORD = { packed: "packed", soon: "expiring soon", short: "short", expired: "expired", get: "to get", next: "next step", uncounted: "doesn't count yet", none: "doesn't count" };
+const plate = (k, st, name, size = 28) => `<span class="plate ${st} p${size}"${name ? ` role="img" aria-label="${esc(name + ": " + PLATE_WORD[st])}"` : ` aria-hidden="true"`}>${icon(k)}</span>`;
+/* A kit's strip: one plate per checklist line, what needs doing first. Every plate is in the markup, and fitStrips
+   hides what doesn't fit behind "+n more" and "n packed" (stripFit). */
+function plateStrip(lines) {
+  const gaps = lines.filter(l => l.st !== "packed"), packed = lines.filter(l => l.st === "packed");
+  const names = ls => ls.map(l => `${l.label}: ${PLATE_WORD[l.st]}`).join(", ");
+  return `<div class="strip" data-gaps="${gaps.length}" data-packed="${packed.length}">${lines.map(l => plate(l.cat, l.st, l.label)).join("")}`
+    + `<span class="strip-n more" hidden></span><span class="strip-n packed-n" hidden role="img" aria-label="${esc(packed.length + " packed: " + names(packed))}">${packed.length} packed</span></div>`;
+}
+/* Fits every kit strip on the page to its width: see stripFit. Run after each render and on resize. */
+function fitStrips() {
+  for (const el of document.querySelectorAll(".strip")) {
+    const w = el.clientWidth;
+    if (!w) continue;
+    const plates = [...el.querySelectorAll(".plate")], g = +el.dataset.gaps, p = +el.dataset.packed;
+    const f = stripFit(g, p, Math.floor((w + 5) / 33));
+    plates.forEach((x, i) => { x.hidden = i < g ? i >= f.gaps : !f.packed; });
+    const more = el.querySelector(".more"), pk = el.querySelector(".packed-n");
+    more.hidden = !f.more; pk.hidden = !f.packedCount;
+    if (f.more) { more.textContent = `+${f.more} more`; more.setAttribute("role", "img");
+      more.setAttribute("aria-label", `${f.more} more: ${plates.slice(f.gaps, g).map(x => x.getAttribute("aria-label")).join(", ")}`); }
+  }
+}
 /* The brand mark (#49): a supply case whose outline is the gauge. Two halves run from the bottom centre up
    each side and meet under the handle, filled to the score; handle, seam, latches and cross stay solid. */
 const caseScore = s => Math.round(Math.min(100, Math.max(0, Number(s) || 0)));
@@ -1177,10 +1230,10 @@ function nextStep(M) {
   const cost = p => p === 0 ? "free, from home" : p == null ? "" : `about ${usd(p)}`, kitOf = id => S.kits.find(k => k.id === id)?.name;
   const line = shopItems().filter(e => !e.done && !e.ordered).map(e => ({ e, i: shopInfo(e, M) })).sort((a, b) => b.i.gain - a.i.gain)[0];
   const gap = splitListed(M.gaps).off.map(g => ({ g, gain: gapGain(M, g) })).sort((a, b) => b.gain - a.gain)[0];
-  if (line?.i.gain && line.i.gain >= (gap?.gain || 0)) return { t: line.i.price === 0 ? `From home: ${line.i.line}` : `Buy: ${line.i.line}`,
+  if (line?.i.gain && line.i.gain >= (gap?.gain || 0)) return { cat: line.e.cat, name: line.i.line, t: line.i.price === 0 ? `From home: ${line.i.line}` : `Buy: ${line.i.line}`,
     d: [`${pts(line.i.gain)}, the most of anything on your list`, cost(line.i.price), kitOf(shopKit(line.e)) && `goes in ${kitOf(shopKit(line.e))}`].filter(Boolean).join(" · "), btn: `data-act="shopOpen"`, label: "Open the shopping list" };
   if (gap?.gain) { const n = gapName(gap.g), e = shopFromGap(gap.g, M.h);
-    return { t: `Get ${n}`, d: [`${pts(gap.gain)}, the most of anything you're missing`, cost(linePrice(e, M)), kitOf(shopKit(e)) && `goes in ${kitOf(shopKit(e))}`].filter(Boolean).join(" · "),
+    return { cat: gap.g.cat, name: cap(n), t: `Get ${n}`, d: [`${pts(gap.gain)}, the most of anything you're missing`, cost(linePrice(e, M)), kitOf(shopKit(e)) && `goes in ${kitOf(shopKit(e))}`].filter(Boolean).join(" · "),
       btn: `data-act="shopAdd" data-cat="${esc(gap.g.cat)}"${gap.g.essential ? ` data-essential="${esc(gap.g.essential)}"` : ""}`, label: "Add to shopping list" }; }
   const old = M.exp.find(x => !replaceLine(x.it.id));
   if (old) return { t: `Replace ${old.it.name}`, d: `${old.st === "expired" ? "Expired" : "Expires"} ${old.it.expires} · in ${old.kit}${old.st === "expired" ? " · it doesn't count until it's replaced" : ""}`, btn: `data-act="shopReplace" data-id="${esc(old.it.id)}"`, label: "Add to shopping list" };
@@ -1222,7 +1275,7 @@ function viewOverview(M) {
     ${shown.length ? `<div class="hz-grid">${shown.map(r => hzRow(r, h, M)).join("")}</div>` : ""}
     ${low.size ? `<div class="grp-low"><button class="btn ghost sm" data-act="toggleLow" data-g="${key}" aria-expanded="${open}">${past.length ? (open ? `Show the first ${HZ_TOP} only` : `Show ${low.size} more`) : `${open ? "Hide" : "Show"} ${low.size} less likely`}</button></div>` : ""}</div>` : ""; };
   return `
-  ${step ? `<section class="panel next" id="next-step" aria-labelledby="next-h"><div class="stack"><p class="eyebrow" id="next-h">Next best step</p><b class="next-t">${esc(step.t)}</b><p class="small muted">${esc(step.d)}</p></div><button class="btn sm" id="next-go" ${step.btn}>${esc(step.label)}</button></section>` : ""}
+  ${step ? `<section class="panel next" id="next-step" aria-labelledby="next-h">${step.cat ? plate(step.cat, "next", step.name, 40) : ""}<div class="stack"><p class="eyebrow" id="next-h">Next best step</p><b class="next-t">${esc(step.t)}</b><p class="small muted">${esc(step.d)}</p></div><button class="btn sm" id="next-go" ${step.btn}>${esc(step.label)}</button></section>` : ""}
   <div class="panel sum">
     <div class="sum-score">
       <p class="eyebrow">Household readiness</p>
@@ -1296,6 +1349,7 @@ function kitRow(k, r) {
     <div class="bar" style="--c:${c}"><span style="width:${r.score}%"></span></div>
     <div class="pct">${r.score}%</div>
     ${icon("chev", "ic chev")}
+    ${plateStrip(kitLines(k, r))}
     <p class="kit-miss small muted ell">${esc(missText)}</p>
   </div>`;
 }
@@ -1613,16 +1667,16 @@ function kitDetail(kit, ready, M = model()) {
   </div>` : shots}
   ${draft ? draftTable(draft) : ""}
   ${sparse ? top : ""}
-  ${contentsPanel(kit, items, list)}
+  ${contentsPanel(kit, items, list, val)}
   ${fold("ck", `Checklist · ${ready.rows.filter(x => x.cov >= 1).length} of ${ready.rows.length} covered`, kitChecklist(kit, ready, M))}
   ${fold("pk", "Weight and space", packPanel(kit, ready))}`}`;
 }
 /* The Contents panel: Flat-lay, one tile per item in the zones of ZONES, or List, the item table (`list`). It shows
    what is packed; what is missing is the kit's To get. */
-function contentsPanel(kit, items, list) {
+function contentsPanel(kit, items, list, vals = itemValues(kit, kitReadiness(kit, household(), model().active))) {
   const seg = (v, label) => `<button type="button" data-act="kitView" data-v="${v}" aria-pressed="${!!list === (v === "list")}">${label}</button>`;
   const byZone = new Map(ZONES.map(z => [z, []]));
-  for (const it of [...items].sort((a, b) => String(a.category).localeCompare(String(b.category)) || String(a.name).localeCompare(String(b.name)))) byZone.get(zoneOf(it.category)).push(flTile(it));
+  for (const it of [...items].sort((a, b) => String(a.category).localeCompare(String(b.category)) || String(a.name).localeCompare(String(b.name)))) byZone.get(zoneOf(it.category)).push(flTile(it, itemStatus(it, vals[it.id])));
   const flat = (items.length ? "" : `<p class="fl-empty muted">Nothing in this kit yet.</p>`)
     + [...byZone].filter(([, ts]) => ts.length).map(([z, ts]) => `<section class="fl-zone"><h3 class="fl-h">${esc(z.label)}</h3><ul class="fl-grid">${ts.join("")}</ul></section>`).join("");
   return `<div class="panel stack">
@@ -1633,13 +1687,15 @@ function contentsPanel(kit, items, list) {
 /* One item's tile: its picture cut from the kit's photos (else its category icon), name, ×N over 1 and its expiry when
    near. Its note shows only in its opened fields. For a viewer who can write it is a button that opens the item's
    fields (itemFields) under its row, one tile at a time. */
-function flTile(it) {
+function flTile(it, ps = itemStatus(it)) {
   const st = expState(it), q = Math.max(1, num(it.qty)), name = String(it.name ?? "").trim() || catLabel(it.category);
-  const pic = typeof it.thumb === "string" && it.thumb ? `<img class="fl-pic" src="/_blob/${esc(it.thumb)}" alt="" loading="lazy">` : icon(it.category);
+  // Its status: a 20px badge on its picture, on a card backing, or a 48px plate where it has none. A button says it in its own label.
+  const said = S.canWrite ? "" : name, hasPic = typeof it.thumb === "string" && it.thumb;
+  const pic = hasPic ? `<img class="fl-pic" src="/_blob/${esc(it.thumb)}" alt="" loading="lazy"><span class="fl-badge">${plate(it.category, ps, said, 20)}</span>` : plate(it.category, ps, said, 48);
   const body = `<span class="fl-top">${pic}${q > 1 ? `<span class="fl-q">×${f1(q)}</span>` : ""}</span><span class="fl-name">${esc(name)}</span>`
     + `${st ? `<span class="fl-exp">${st === "expired" ? "Expired" : "Expires"} ${esc(it.expires)}</span>` : ""}`;
   const open = S.canWrite && S.flOpen === it.id;
-  return `<li class="fl-tile${st ? " " + st : ""}" data-id="${esc(it.id)}">${S.canWrite ? `<button type="button" class="fl-ed" id="fl-${esc(it.id)}" data-act="flEdit" data-id="${esc(it.id)}" aria-expanded="${open}" aria-label="${esc(name + ", edit")}">${body}</button>` : body}</li>`
+  return `<li class="fl-tile${st ? " " + st : ""}" data-id="${esc(it.id)}">${S.canWrite ? `<button type="button" class="fl-ed" id="fl-${esc(it.id)}" data-act="flEdit" data-id="${esc(it.id)}" aria-expanded="${open}" aria-label="${esc(`${name}, ${PLATE_WORD[ps]}, edit`)}">${body}</button>` : body}</li>`
     + (open ? `<li class="fl-fields">${itemFields(it).filter(f => f[2]).map(([c, l, h]) => `<div class="fl-f ${c}" data-label="${l}">${h}</div>`).join("")}</li>` : "");
 }
 function catOptions(sel) { return Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${v[0]}</option>`).join(""); }
@@ -2096,6 +2152,7 @@ function render() {
   for (const v of VIEWS) { const e = $("#v-" + v); e.hidden = v !== S.view; if (e.hidden) e.innerHTML = ""; }
   const el = $("#v-" + S.view);
   el.innerHTML = S.view === "overview" ? viewOverview(M) : S.view === "kits" ? viewKits(M) : viewHousehold();
+  fitStrips();
   if (keep) {
     const n = document.getElementById(keep.id);
     if (n) {
@@ -2689,6 +2746,7 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-act]
 // A "⋯" menu closes on a click anywhere else, and on Escape
 const shutMenus = t => document.querySelectorAll("details.more[open]").forEach(d => d.contains(t) || (d.open = false));
 document.addEventListener("click", e => shutMenus(e.target));
+window.addEventListener?.("resize", fitStrips);
 document.addEventListener("keydown", e => e.key === "Escape" && shutMenus());
 document.addEventListener("input", e => {
   const t = e.target;

@@ -106,7 +106,10 @@ test("tapping a tile opens only that item, tapping it or another closes it, and 
   for (const t of ts) {
     assert.match(t.button, /^<button type="button"/, "a real button");
     assert.equal(t.expanded, "false");
-    assert.equal(t.label, `${unesc(t.body.match(/<span class="fl-name">([\s\S]*?)<\/span>/)[1])}, edit`);
+    // Its name, its status (the badge's, which the button's own label would otherwise hide), then what tapping does
+    const name = unesc(t.body.match(/<span class="fl-name">([\s\S]*?)<\/span>/)[1]);
+    assert.match(t.label, /, (packed|expiring soon|expired|doesn't count yet|doesn't count), edit$/);
+    assert.ok(t.label.startsWith(name + ", "), t.label);
     assert.equal(t.dataset.id, attr(t.li, "data-id"));
   }
   assert.deepEqual(opened(html), [], "nothing is open at first");
@@ -233,7 +236,7 @@ test("a name or note holding markup stays escaped on the tile's button and in it
   const html = tapItem(app, "go", "x1");
   assert.ok(!html.includes("<img src=x"), "no raw markup");
   const t = tileButtons(html).find(t => t.dataset.id === "x1");
-  assert.equal(t.label, `${evil}, edit`);
+  assert.equal(t.label, `${evil}, doesn't count yet, edit`);
   assert.equal(opened(html).find(c => c.f === "name").value, evil);
 });
 

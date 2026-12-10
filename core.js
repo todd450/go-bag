@@ -946,6 +946,46 @@ function itemValues(kit, r) {
   }
   return out;
 }
+/* ---------- status plates (DESIGN.md, Status plates) ---------- */
+/* Each checklist line of a kit, from kitReadiness's `r`, and what it is: a counted category's quantity is one line and
+   a named essential is one line. A line is packed when items with 90 days or more left cover it fully, "soon" (expiring)
+   when it is fully covered only with an item that has under 90 days left, short when in-date items cover part of it,
+   expired when nothing in date covers it and an expired item is on it, else "get" (to get). It scores the kit a second
+   time without the items expiring soon, so it adds nothing to the score. In the strip's order: what needs doing first. */
+const LINE_ORDER = ["expired", "soon", "short", "get", "packed"];
+function kitLines(kit, r, items = HOUSEHOLD.items.filter(i => i.kitId === kit.id)) {
+  const safe = kitReadiness(kit, r.h, r.drivers, items.filter(it => expState(it) !== "soon")).rows;
+  const old = items.filter(it => expState(it) === "expired");
+  const lines = r.rows.flatMap((row, i) => {
+    const sr = safe[i];
+    // An expired item is on one line only, as fillRow gives each item one: the uncovered lines of its essential take them in turn
+    const left = {};
+    for (const it of old) if (it.category === row.cat) left[essentialOf(it)] = (left[essentialOf(it)] || 0) + 1;
+    if (row.ess) return row.ess.map((e, j) => ({ cat: row.cat, essential: e.id, label: e.label,
+      st: sr.ess[j].have ? "packed" : e.have ? "soon" : left[e.id]-- > 0 ? "expired" : "get" }));
+    return [{ cat: row.cat, label: catLabel(row.cat),
+      st: sr.cov >= 1 ? "packed" : row.cov >= 1 ? "soon" : row.cov > 0 ? "short" : old.some(it => it.category === row.cat) ? "expired" : "get" }];
+  });
+  return lines.map((l, i) => [l, i]).sort((a, b) => LINE_ORDER.indexOf(a[0].st) - LINE_ORDER.indexOf(b[0].st) || a[1] - b[1]).map(x => x[0]);
+}
+/* What a strip of `gaps` then `packed` plates shows in room for `cap` plates: packed plates collapse first into one
+   "n packed" count, then the gaps that don't fit into "+n more", so a packed plate never hides a gap. Each count takes
+   `w` plates' room. */
+function stripFit(gaps, packed, cap, w = 2) {
+  if (gaps + packed <= cap) return { gaps, packed, more: 0, packedCount: false };
+  const room = cap - (packed ? w : 0);
+  if (gaps <= room) return { gaps, packed: 0, more: 0, packedCount: packed > 0 };
+  const shown = Math.max(0, room - w);
+  return { gaps: shown, packed: 0, more: gaps - shown, packedCount: packed > 0 };
+}
+/* An item's own status in the flat-lay: expired; in date but counting nothing ("none" when it is tagged as none of
+   the essentials, "uncounted" otherwise); expiring soon; else packed. `v` is its itemValues entry. */
+function itemStatus(it, v) {
+  const st = expState(it);
+  if (st === "expired") return "expired";
+  if (v && !v.pts) return essentialOf(it) === "none" ? "none" : "uncounted";
+  return st === "soon" ? "soon" : "packed";
+}
 const servesLine = r => `${r.serves} ${r.serves === 1 ? "person" : "people"}${r.kh.pets && r.std.mode !== "vehicle" ?` and ${r.kh.pets} pet${r.kh.pets > 1 ? "s" : ""}` : ""}`;
 /* The household gap a row's missing essential is: the same essential with the same label. There is none when every
    emergency that counts has it (another kit covers it, or the emergency doesn't apply), so adding it moves no score. */
@@ -1134,6 +1174,6 @@ if (typeof module === "object" && module && module.exports) module.exports = {
   tripOf, shopItems, gapKey, replaced, coversGap, shopFromItem, splitListed, gapName, shopFromGap, ownKit, shopKit, kitGaps, KIT_STD, kitReadiness,
   dollars, cents, itemCost, kitTypeOf, spentOn, shortOf, lineCost, kitCost, hzCost, householdCost, PACK, WATER_G,
   itemLoad, bodyKg, carryShare, carryKg, PACK_L, CONTAINER_KINDS, CTR_MAX, cutText, containerOf, kitLimits, packPlan,
-  itemValues, servesLine, essGap, gapGains, gapGain, essWord, modeLine, personName, daysCovered, MILESTONES,
+  itemValues, LINE_ORDER, kitLines, stripFit, itemStatus, servesLine, essGap, gapGains, gapGain, essWord, modeLine, personName, daysCovered, MILESTONES,
   GO_STEPS, GO_WANT, GO_KIT_WORDS, GO_PLAN, goText, kitPlace, goMeds, goWhere, goSheet, goFoot
 };

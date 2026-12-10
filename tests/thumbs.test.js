@@ -45,16 +45,18 @@ test("a box counts only as [photo from 1, left, top, right, bottom] inside 0–1
     assert.equal(json(`cleanBox(${JSON.stringify(bad)})`), null, JSON.stringify(bad));
 });
 
-test("a tile shows the item's picture when it has one, escaped, and its category icon when not", () => {
+test("a tile shows the item's picture with a status badge when it has one, escaped, and its category's plate when not", () => {
   const app = load({ fixture: "tests/household" });
   app.run(`S.items.push({ id: "p1", kitId: "go", name: "Whistle", category: "communication", thumb: "abc.png" }, { id: "p2", kitId: "go", name: "Rope", category: "tools", thumb: 'x"><b>' })`);
   const html = app.run(`flTile(S.items.find(i => i.id === "p1")) + "|" + flTile(S.items.find(i => i.id === "p2")) + "|" + flTile(S.items.find(i => i.id === "i4"))`);
   const [p1, p2, plain] = html.split("|");
   assert.match(p1, /<img class="fl-pic" src="\/_blob\/abc\.png" alt=""/);
-  assert.doesNotMatch(p1, /<svg/);
+  // A picture keeps a 20px status badge on a card backing; only an item with no picture shows a full 48px plate
+  assert.match(p1, /<span class="fl-badge"><span class="plate \w+ p20"/);
+  assert.doesNotMatch(p1, /p48/);
   assert.ok(!p2.includes('x"><b>'), "a thumb id holding markup stays inside its attribute");
   assert.doesNotMatch(plain, /fl-pic/);
-  assert.match(plain, /<svg class="ic"/);
+  assert.match(plain, /<span class="plate \w+ p48"[^>]*><svg class="ic"/);
 });
 
 // A scan whose Claude places items by box. Batches hold 2 photos, so a box's photo number counts within its batch.
