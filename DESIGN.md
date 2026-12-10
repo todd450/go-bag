@@ -5,8 +5,8 @@ founder on 24 Nov 2026 as an evolution of the look that shipped then, not a repl
 (`emergency-kit-audit.html`) and the landing page (`web/landing.html`) were restyled to it on
 9 Dec 2026 (#194): its tokens, type, radius and flat cards are the current state. On 9 Dec 2026 the founder added two parts of a from-scratch proposal ("Ready and
 Go"): status plates, and Go, the register for the hour an emergency happens. Of these, status
-plates are built (#195) and so is Go's printed go sheet (#192); Go on screen is a target like
-everything else.
+plates are built (#195), and so is Go, printed (#192) and on screen; only Go working with no
+signal on screen waits on the founder.
 
 ## Product context
 
@@ -182,8 +182,9 @@ alone. Every edge and strike is 1.5px, except the next step's 2px.
 ## Go: the hour it happens
 
 Go is the register for using Go Bag during an emergency: the go sheet for each emergency (rung 8
-in `docs/eleven-stars.md`), on screen or printed. The printed sheet is built (#192); Go on screen is
-not. Go uses these values in place of the everyday ones above. Every other rule in this file still holds, except
+in `docs/eleven-stars.md`), on screen or printed. Both are built: the printed sheet (#192) and Go on
+screen, opened by a Go button in the header on every tab (an everyday button: Go's black and glow stay
+inside Go). Working with no signal on screen waits on the founder. Go uses these values in place of the everyday ones above. Every other rule in this file still holds, except
 that Go leaves out the header, tabs and score.
 
 | Token | Everyday | Go | Because |

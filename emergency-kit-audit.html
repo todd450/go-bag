@@ -99,6 +99,42 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hdr-end { display: flex; align-items: center; justify-content: flex-end; gap: 10px; justify-self: end; }
 .hdr-score { font-size: .8rem; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px; background: var(--paper); border-radius: 999px; padding: 4px 14px; white-space: nowrap; }
 .hdr-score:empty { display: none; }
+/* Go's way in, one tap from every tab: an everyday button, never Go's black or glow */
+.go-open { flex: none; gap: 6px; }
+.go-open .ic { width: 16px; height: 16px; }
+@media (min-width: 641px) and (max-width: 1000px) { .btn.sm.go-open { padding: 4px 12px; } .go-open .ic { display: none; } }
+/* The narrowest one-row header: Go, the score and the account button close up so the row still fits */
+@media (min-width: 641px) and (max-width: 760px) { .btn.sm.go-open { padding: 4px 10px; } .hdr-end { gap: 5px; } }
+/* Go (DESIGN.md, "Go: the hour it happens"): black over the whole app in light and dark alike, no motion, one order a
+   screen. Its tokens are set here and nowhere else, so neither prefers-color-scheme nor data-theme reaches them. */
+#go { --go-ground: #000000; --go-ink: #F2F6F3; --go-ink-2: #A3B0AA; --go-glow: #BDF3A4; --go-rule: #2A302D;
+  position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: var(--go-ground); color: var(--go-ink); color-scheme: dark;
+  font-family: var(--f-body); font-size: 1.3rem; font-weight: 500; line-height: 1.35; }
+#go[hidden] { display: none; }
+#go, #go * { transition: none !important; animation: none !important; }
+body:has(#go:not([hidden])) { overflow: hidden; }
+#go :focus-visible { outline: 3px solid var(--go-ink); outline-offset: 3px; }
+.go-in { box-sizing: border-box; min-height: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px;
+  padding: max(4px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); }
+.go-top { display: flex; align-items: center; gap: 4px 16px; }
+.go-close { flex: none; min-width: 64px; min-height: 64px; padding: 0 12px 0 0; background: none; border: 0; color: var(--go-ink-2); font: inherit; font-size: 1.05rem; text-align: left; cursor: pointer; }
+#go .go-h { font-family: var(--f-body); font-size: 1.4rem; font-weight: 700; line-height: 1.2; color: var(--go-ink); margin: 0; }
+.go-n, .go-past, .go-next, .go-meet, .go-note { color: var(--go-ink-2); font-size: 1.05rem; }
+.go-n { margin: 2px 0 0; }
+.go-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.go-seg i { height: 6px; border-radius: 3px; background: var(--go-rule); }
+.go-seg i.d { background: var(--go-ink-2); } .go-seg i.c { background: var(--go-glow); }
+.go-past { display: flex; gap: 8px; align-items: center; margin: 8px 0 0; } .go-past .ic { width: 20px; height: 20px; stroke-width: 2.4; }
+.go-body { display: grid; gap: 10px; }
+.go-do { font-size: 2.4rem; font-weight: 700; line-height: 1.1; margin: 0; overflow-wrap: anywhere; }
+.go-where, .go-note, .go-next, .go-meet { margin: 0; overflow-wrap: anywhere; }
+.go-meds ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.go-btns { margin-top: auto; display: grid; gap: 12px; padding-top: 8px; }
+.go-btn { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 64px; padding: 8px 20px;
+  border: 2px solid var(--go-ink-2); border-radius: 999px; background: none; color: var(--go-ink); font: inherit; font-size: 1.4rem; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+.go-btn.main { background: var(--go-glow); border-color: var(--go-glow); color: #000000; }
+.go-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.go-row { box-sizing: border-box; width: 100%; min-height: 64px; padding: 12px 20px; border: 2px solid var(--go-ink-2); border-radius: 16px; background: none; color: var(--go-ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .hdr-score b { font-family: var(--f-display); font-size: 1.15rem; font-weight: 600; font-variation-settings: "SOFT" 60; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; }
 /* On Readiness the ring shows the score: the header's copy fades in as the ring passes under the header (the inset is the header's height), where scroll timelines work */
 @keyframes hs { from { opacity: 0; } }
@@ -123,7 +159,7 @@ nav.tabs button[aria-current="page"] .art { transform: none; }
   .hdr-score .eyebrow:first-child { display: none; }
 }
 @media (min-width: 641px) and (max-width: 760px) {
-  nav.tabs { gap: 12px; }
+  nav.tabs { gap: 8px; }
   nav.tabs button { gap: 4px; padding: 0 2px; }
   nav.tabs .art { width: 28px; height: 28px; }
 }
@@ -818,6 +854,7 @@ html:has(.review-sheet) { overflow: hidden; }
   body.go-print { background: #fff; }
   body.go-print .top, body.go-print main, body.go-print .toast, body.go-print .fly { display: none !important; }
   body.go-print #go-sheet { display: block; }
+  #go, .go-open { display: none !important; }
   /* Plates in black on white: the forms carry it all */
   .plate { color: #000 !important; border-color: #000 !important; background: none !important; }
   .plate.packed, .plate.soon { background: #000 !important; color: #fff !important; }
@@ -853,7 +890,7 @@ html:has(.review-sheet) { overflow: hidden; }
       <button data-act="tab" data-v="kits">Kits</button>
       <button data-act="tab" data-v="household">Household</button>
     </nav>
-    <div class="hdr-end"><div class="hdr-score" id="hdr-score"></div></div>
+    <div class="hdr-end"><button type="button" class="btn sm go-open" id="go-open" data-act="goOpen" aria-label="Go: an emergency, one step at a time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4H6v16h7.5"/><path d="M10.5 12h9.5M17 8.5l3.5 3.5-3.5 3.5"/></svg>Go</button><div class="hdr-score" id="hdr-score"></div></div>
   </div>
 </header>
 <main class="wrap">
@@ -865,6 +902,7 @@ html:has(.review-sheet) { overflow: hidden; }
 <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden>
 <div class="toast" id="toast" role="status" hidden><span id="toast-msg"></span><button id="toast-act" type="button" hidden></button></div>
 <div id="go-sheet"></div>
+<div id="go" hidden></div>
 
 <script>
 /* The core (data tables, the household model, scoring, shopping and packing) is core.js, which loads before this
@@ -999,6 +1037,7 @@ function cleanRows(out) {
 /* ---------- state ---------- */
 const VIEWS = ["overview", "kits", "household"];
 const S = {
+  go: null, // Go on screen: null, { id: null } for the emergency list, or one emergency's run (goStart). Memory only
   // Old addresses: #plan and #review open Household, where the plan and the review now live, and #shop the Kits tab with Review open
   view: VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : ["#plan", "#review"].includes(location.hash) ? "household" : location.hash === "#shop" ? "kits" : "overview",
   live: false, loaded: false, slow: false, canWrite: true,
@@ -1951,6 +1990,44 @@ function viewHousehold() {
 }
 /* The go sheet (rung 8, #192): a page for each emergency that applies, from goSheet in core.js, only ever printed.
    Black on white, no buttons and no plates (DESIGN.md, Go's Print); a blank is a line to write in by hand. */
+/* ---------- Go on screen (DESIGN.md, "Go: the hour it happens") ----------
+   Black in light and dark alike, over the whole app: the household's emergencies, highest weight first, then one
+   order a screen. "Can't find it" moves on and lists the step again at the end; the last screen is who to call and
+   everyone's medications. S.go.q is the steps' order (with skipped ones again at its end), S.go.pos the screen. */
+// The steps are kept as they were when the run started: a change saved from another device mid-run never moves them
+const goStart = id => { const steps = goSteps(goSheet(model()).find(s => s.id === id)); return { id, steps, q: steps.map((_, i) => i), pos: 0, again: [], past: [] }; };
+function viewGo(M) {
+  const G = S.go, sheets = goSheet(M), close = `<button type="button" class="go-close" id="go-close" data-act="goClose">Close</button>`;
+  const sheet = G.id && sheets.find(s => s.id === G.id);
+  const dialog = `<div class="go-in" role="dialog" aria-modal="true" aria-labelledby="go-title">`;
+  if (!sheet) return `${dialog}
+    <div class="go-top">${close}</div>
+    <h2 class="go-h" id="go-title">Choose the emergency</h2>
+    ${sheets.length ? `<ul class="go-list">${sheets.map(s => `<li><button type="button" class="go-row" id="go-${esc(s.id)}" data-act="goPick" data-id="${esc(s.id)}">${esc(s.name)}</button></li>`).join("")}</ul>`
+      : `<p class="go-note">No emergency applies to your household yet.</p>`}
+  </div>`;
+  const steps = G.steps, foot = goFoot(M.h), n = G.q.length + 1, at = Math.min(G.pos, G.q.length), last = at === G.q.length;
+  const cur = last ? null : steps[G.q[at]], prev = G.past[G.past.length - 1];
+  const next = at + 1 < G.q.length ? steps[G.q[at + 1]].do : at + 1 === G.q.length ? "Call for help if needed" : "";
+  const meet = goText((HOUSEHOLD.plan || {}).meetNear);
+  const where = !cur ? "" : cur.text ? `${cur.label ? `${esc(cur.label)}: ` : ""}${esc(cur.text)}` : cur.label ? `${esc(cur.label)}: not saved yet` : "";
+  const contact = foot.call[1] || {}, tel = goTel((HOUSEHOLD.plan || {}).contactPhone), who = goText((HOUSEHOLD.plan || {}).contactName);
+  const body = cur ? `<p class="go-do" id="go-do">${esc(cur.do)}</p>${where ? `<p class="go-where">${where}</p>` : ""}${cur.note ? `<p class="go-note">${esc(cur.note)}</p>` : ""}`
+    : `<p class="go-do" id="go-do">Call for help if needed</p>
+      ${contact.text ? `<p class="go-where">${esc(contact.label)}: ${esc(contact.text)}</p>` : ""}
+      ${foot.meds.length ? `<div class="go-meds"><p class="go-note">Medications</p><ul>${foot.meds.map(x => `<li>${esc(x.label)}${x.text ? `: ${esc(x.text)}` : ": not saved yet"}</li>`).join("")}</ul></div>` : ""}`;
+  const btns = cur ? `<button type="button" class="go-btn main" id="go-main" data-act="goNext">Done</button>${cur.label || cur.text ? `<button type="button" class="go-btn" id="go-skip" data-act="goSkip">Can't find it</button>` : ""}`
+    : `<a class="go-btn" href="tel:911">Call 911</a>${tel ? `<a class="go-btn" href="tel:${esc(tel)}">Call ${esc(who || "your contact")}</a>` : ""}<button type="button" class="go-btn main" id="go-main" data-act="goClose">Done</button>`;
+  return `${dialog}
+    <div class="go-top">${close}<div><h2 class="go-h" id="go-title">${esc(sheet.name)}</h2><p class="go-n">Step ${at + 1} of ${n}</p></div></div>
+    <div class="go-seg" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i class="${i < at ? "d" : i === at ? "c" : ""}"></i>`).join("")}</div>
+    ${prev ? `<p class="go-past">${prev.skipped ? "Skipped: " : `${icon("yes")}<span class="vh">Done: </span>`}${esc(prev.do)}</p>` : ""}
+    <div class="go-body" aria-live="polite">${body}</div>
+    ${next ? `<p class="go-next">Then: ${esc(next)}</p>` : ""}
+    <div class="go-btns">${btns}</div>
+    ${meet ? `<p class="go-meet">Meet: ${esc(meet)}</p>` : ""}
+  </div>`;
+}
 function viewGoSheet(M) {
   const foot = goFoot(M.h), on = when(Date.now());
   const fill = x => `${x.label ? `<b>${esc(x.label)}:</b> ` : ""}${x.text === "" ? `<span class="gs-blank"></span>` : esc(x.text)}`;
@@ -2147,7 +2224,9 @@ function render() {
     }
   }
   $("#banner").innerHTML = viewBanner();
-  $(".top").inert = $("#banner").inert = S.view === "kits" && !!S.allKits; // Review is modal
+  $(".top").inert = $("#banner").inert = S.view === "kits" && !!S.allKits || !!S.go; // Review and Go are modal
+  const go = $("#go");
+  if (go) { go.hidden = !S.go; go.innerHTML = S.go ? viewGo(M) : ""; const m = $("main"); if (m) m.inert = !!S.go; }
   // A hidden tab keeps no markup, so no id is on the page twice
   for (const v of VIEWS) { const e = $("#v-" + v); e.hidden = v !== S.view; if (e.hidden) e.innerHTML = ""; }
   const el = $("#v-" + S.view);
@@ -2525,10 +2604,20 @@ function setPath(o, path, val) {
 let reviewFrom;
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
-  if (S.allKits && S.view === "kits") ACT.allBack();
+  if (S.go) ACT.goClose();
+  else if (S.allKits && S.view === "kits") ACT.allBack();
   else if (S.condPick != null && S.view === "household") { const i = S.condPick; S.condPick = null; render(); document.getElementById(`hh-m${i}-label`)?.focus(); }
 });
 const ACT = {
+  goOpen: () => { S.go = { id: null }; render(); $("#go-close")?.focus(); },
+  goClose: () => { S.go = null; render(); $("#go-open")?.focus(); },
+  goPick: b => { S.go = goStart(b.dataset.id); render(); $("#go-main")?.focus(); },
+  goNext: () => { const G = S.go, steps = G.steps;
+    G.past.push({ do: steps[G.q[G.pos]].do }); G.pos++; render(); $("#go-main")?.focus(); },
+  goSkip: () => { const G = S.go, i = G.q[G.pos], steps = G.steps;
+    G.past.push({ do: steps[i].do, skipped: true });
+    if (!G.again.includes(i)) { G.again.push(i); G.q.push(i); } // listed once more at the end, then let go
+    G.pos++; render(); $("#go-main")?.focus(); },
   tab: b => { S.view = b.dataset.v; try { history.replaceState(null, "", "#" + S.view); } catch (_) {} render(); window.scrollTo({ top: 0 }); },
   addKit: () => { S.addKit = true; render(); $("#nk-name")?.focus(); },
   cancelKit: () => { S.addKit = false; render(); $(".add-kit")?.focus(); },

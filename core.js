@@ -1152,6 +1152,19 @@ function goSheet(M) {
     return { id: hz.id, name: hz.name, written: !!list, steps, supplies };
   });
 }
+/* Go on screen (DESIGN.md, Go): one emergency's go sheet as its step screens, one order each, in the sheet's order.
+   Each is { do, label, text, note }: text "" with a label is a place not saved yet. An emergency with no steps
+   written has one screen, where its supplies are, or none when nothing is found. Who to call and the medications
+   come last, from goFoot, on the page's own last screen. */
+function goSteps(sheet) {
+  if (!sheet) return [];
+  const step = s => ({ do: s.do, label: s.label || "", text: s.text || "", note: s.note || "" });
+  if (sheet.written) return sheet.steps.map(step);
+  const found = sheet.supplies.filter(x => x && x.text);
+  return found.length ? [{ do: "Get your supplies", label: "", text: found.map(x => `${x.label}: ${x.text}`).join(" · "), note: "" }] : [];
+}
+/* A phone number to dial from saved text, or "" when it holds too few digits to be one. */
+const goTel = t => { const d = goText(t).replace(/[^\d+]/g, ""); return d.replace(/\D/g, "").length >= 3 ? d : ""; };
 /* The foot of every page: where to meet, who to call and everyone's medications. A blank text is a line to write in. */
 function goFoot(h) {
   const plan = HOUSEHOLD.plan || {};
@@ -1175,5 +1188,5 @@ if (typeof module === "object" && module && module.exports) module.exports = {
   dollars, cents, itemCost, kitTypeOf, spentOn, shortOf, lineCost, kitCost, hzCost, householdCost, PACK, WATER_G,
   itemLoad, bodyKg, carryShare, carryKg, PACK_L, CONTAINER_KINDS, CTR_MAX, cutText, containerOf, kitLimits, packPlan,
   itemValues, LINE_ORDER, kitLines, stripFit, itemStatus, servesLine, essGap, gapGains, gapGain, essWord, modeLine, personName, daysCovered, MILESTONES,
-  GO_STEPS, GO_WANT, GO_KIT_WORDS, GO_PLAN, goText, kitPlace, goMeds, goWhere, goSheet, goFoot
+  GO_STEPS, GO_WANT, GO_KIT_WORDS, GO_PLAN, goText, kitPlace, goMeds, goWhere, goSheet, goSteps, goTel, goFoot
 };
