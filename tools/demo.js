@@ -24,31 +24,36 @@ function dated(f, now) {
   };
 }
 
-// Also runs in the browser. The three things that need Claude say so at the tap, before a photo is picked,
-// in the app's own toast. It listens on the way down, ahead of the page's own click handler.
+// Also runs in the browser. The things that need Claude say so at the tap, and a photo dropped in says so at "Read",
+// in the app's own toast. Go's call buttons don't dial from a made-up household. It listens on the way down, ahead of the page's own click handler.
 function needsAccount() {
   const WHY = {
     pickPhotos: "Reading photos works in your own account. In the demo, add an item by hand.",
+    readTray: "Reading photos works in your own account. In the demo, add an item by hand.",
     hzCheck: "Checking a town's hazards works in your own account.",
     rvRun: "Claude's review works in your own account.",
   };
   document.addEventListener("click", e => {
-    const why = WHY[e.target.closest?.("[data-act]")?.dataset.act];
+    const why = e.target.closest?.('a[href^="tel:"]') ? "The demo doesn't call anyone. In a real emergency, dial 911 on your phone."
+      : WHY[e.target.closest?.("[data-act]")?.dataset.act];
     if (!why) return;
     e.preventDefault(); e.stopPropagation();
     window.toast(why);
   }, true);
 }
 
-// The strip above the app's header. It scrolls away, so the header and tabs stick where they always do.
+// The strip above the app's header. It scrolls away, so the header and tabs stick where they always do. While the
+// app makes its own header inert (Go, the shopping list), the strip's link can't take focus behind it either.
 const BAR = `<style>
 .demo-bar { background: var(--paper); border-bottom: 1px solid var(--rule); font-size: .85rem; }
 .demo-bar > div { max-width: 1320px; margin: 0 auto; padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .demo-bar p { margin: 0; }
 .demo-bar a { flex: none; text-decoration: none; }
-@media print { .demo-bar { display: none; } }
+body:has(.top[inert]) .demo-bar { visibility: hidden; }
+body .toast { z-index: 60; } /* over Go, where the call buttons answer */
+@media print { .demo-bar { display: none; } .gs-fine::before { content: "Demo: a made-up family, not a real plan. "; font-weight: 700; } }
 </style>
-<aside class="demo-bar" aria-label="About this demo"><div><p><b>Demo.</b> A made-up family. Change anything: nothing is saved.</p><a class="btn sm" href="/app?start=new">Create an account</a></div></aside>
+<aside class="demo-bar" aria-label="About this demo"><div><p><b>Demo:</b> a made-up family. Nothing is saved once you leave.</p><a class="btn sm" href="/app?start=new">Create an account</a></div></aside>
 `;
 
 function render({ head = "", core } = {}) {

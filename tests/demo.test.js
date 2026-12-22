@@ -30,7 +30,7 @@ test("the demo is the app's own page, with nothing that signs in, saves or calls
 
 test("the bar says it is a made-up family, that nothing is saved, and links to a new account", () => {
   const bar = html.match(/<aside class="demo-bar"[\s\S]*?<\/aside>/)[0];
-  assert.match(bar, /made-up family/); assert.match(bar, /nothing is saved/);
+  assert.match(bar, /made-up family/); assert.match(bar, /Nothing is saved once you leave/);
   assert.ok(bar.includes('href="/app?start=new"'));
 });
 
@@ -67,13 +67,13 @@ test("a button that needs Claude says so and goes no further; every other button
   let handler, capture; const said = [];
   vm.runInNewContext(`(${needsAccount})()`, { document: { addEventListener: (t, fn, c) => { handler = fn; capture = c; } }, window: { toast: m => said.push(m) } });
   assert.equal(capture, true, "ahead of the page's own handler");
-  const tap = act => { let stopped = 0; handler({ target: { closest: () => (act ? { dataset: { act } } : null) }, preventDefault() {}, stopPropagation() { stopped++; } }); return stopped; };
-  for (const act of ["pickPhotos", "hzCheck", "rvRun"]) {
+  const tap = act => { let stopped = 0; handler({ target: { closest: q => (act && q === "[data-act]" ? { dataset: { act } } : null) }, preventDefault() {}, stopPropagation() { stopped++; } }); return stopped; };
+  for (const act of ["pickPhotos", "readTray", "hzCheck", "rvRun"]) {
     assert.ok(page.includes(`data-act="${act}"`), `${act} is still a button of the page's`);
     assert.equal(tap(act), 1, act);
   }
-  assert.equal(said.length, 3); assert.ok(said.every(m => /your own account/.test(m)));
-  assert.equal(tap("shopAdd"), 0); assert.equal(tap(""), 0); assert.equal(said.length, 3);
+  assert.equal(said.length, 4); assert.ok(said.every(m => /your own account/.test(m)));
+  assert.equal(tap("shopAdd"), 0); assert.equal(tap(""), 0); assert.equal(said.length, 4);
 });
 
 test("in a browser it opens on the household, and taking the next step raises the score", { skip: !chrome && "no Chrome found (set CHROME)" }, () => {
@@ -91,6 +91,15 @@ test("in a browser it opens on the household, and taking the next step raises th
       out.head = document.querySelector('.top').getBoundingClientRect().left;
       S.view = "kits"; render(); document.querySelector('[data-act="pickPhotos"]').click(); await wait();
       out.toast = document.querySelector("#toast-msg").textContent;
+      const link = document.querySelector(".demo-bar a"), seen = () => getComputedStyle(link).visibility;
+      out.bar = [seen()];
+      document.querySelector("#go-open").click(); document.querySelector(".go-row").click(); out.bar.push(seen());
+      for (let n = 0; n < 40 && !document.querySelector('#go a[href="tel:911"]'); n++) document.querySelector("#go-main").click();
+      let dialled = null; addEventListener("click", e => { dialled = !e.defaultPrevented; e.preventDefault(); });
+      document.querySelector('#go a[href="tel:911"]').click(); await wait();
+      out.dialled = dialled; out.call = document.querySelector("#toast-msg").textContent;
+      const t = document.querySelector(".toast").getBoundingClientRect();
+      out.over = !!document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2)?.closest(".toast");
       document.body.dataset.out = encodeURIComponent(JSON.stringify(out));
     }, 300));</script>`;
     fs.writeFileSync(path.join(dir, "demo.html"), html.replace(/<link\b[^>]*>/g, "").replace(/<\/body><\/html>\s*$/, () => probe + "</body></html>"));
@@ -104,5 +113,8 @@ test("in a browser it opens on the household, and taking the next step raises th
     assert.ok(out.off < 1, `the next step's icon is centred in its plate, not ${out.off}px off`);
     assert.match(out.text, /CPR & airway/); assert.doesNotMatch(out.text, /cpr & airway/);
     assert.match(out.toast, /your own account/);
+    assert.deepEqual(out.bar, ["visible", "hidden"], "the bar's link can't take focus behind Go");
+    assert.equal(out.dialled, null, "the demo dials nobody"); assert.match(out.call, /dial 911 on your phone/);
+    assert.ok(out.over, "the message shows over Go");
   } finally { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); }
 });
