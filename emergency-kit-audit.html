@@ -86,16 +86,17 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .top-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 24px; min-height: 80px; }
 .brand { display: flex; align-items: center; gap: 10px; justify-self: start; }
 .brand-mark { width: 28px; height: 28px; flex: none; }
+.brand-mark svg { display: block; width: 100%; height: 100%; }
 .case { display: block; flex: none; }
 .case .ct { stroke: var(--brand-track); }
 .case .cf { stroke: var(--brand); }
 .case .cs { fill: var(--brand); }
-/* The wordmark (founder's pick E, PR #91): the case stands in for the space, so "Go [case] Bag" is one lockup.
+/* The wordmark (founder's pick E, PR #91): the logo stands in for the space, so "Go [logo] Bag" is one lockup.
    Real spaces in the markup keep the heading's name "Go Bag"; the flex row lays out without them. */
 .brand h1 { font-family: var(--f-mark); display: flex; align-items: center; gap: .22em; font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
 .brand h1 .go { color: var(--brand); }
 .brand h1 .brand-mark { margin-top: -.12em; }
-.brand h1 .brand-mark, .brand h1 .brand-mark .case { width: 34px; height: 34px; }
+.brand h1 .brand-mark { width: 34px; height: 34px; }
 .hdr-end { display: flex; align-items: center; justify-content: flex-end; gap: 10px; justify-self: end; }
 .hdr-score { font-size: .8rem; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px; background: var(--paper); border-radius: 999px; padding: 4px 14px; white-space: nowrap; }
 .hdr-score:empty { display: none; }
@@ -152,7 +153,7 @@ nav.tabs button[aria-current="page"] .art { transform: none; }
 @media (min-width: 641px) and (max-width: 1000px) {
   .top-in { gap: 16px; }
   .brand h1 { font-size: 1.15rem; }
-  .brand h1 .brand-mark, .brand h1 .brand-mark .case { width: 30px; height: 30px; }
+  .brand h1 .brand-mark { width: 30px; height: 30px; }
   nav.tabs { gap: 20px; }
   nav.tabs button { gap: 6px; font-size: .92rem; }
   nav.tabs .art { width: 32px; height: 32px; }
@@ -167,7 +168,7 @@ nav.tabs button[aria-current="page"] .art { transform: none; }
   .top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 0; padding-block: 10px; }
   .brand { min-width: 0; }
   .brand h1 { font-size: 1rem; }
-  .brand h1 .brand-mark, .brand h1 .brand-mark .case { width: 28px; height: 28px; }
+  .brand h1 .brand-mark { width: 28px; height: 28px; }
   .hdr-score { flex: none; padding: 3px 12px; }
   .sum-score .ring { view-timeline-inset: calc(56px + env(safe-area-inset-top, 0px)) 0; }
   .hdr-score .eyebrow:first-child { display: none; }
@@ -1149,7 +1150,7 @@ function fitStrips() {
       more.setAttribute("aria-label", `${f.more} more: ${plates.slice(f.gaps, g).map(x => x.getAttribute("aria-label")).join(", ")}`); }
   }
 }
-/* The brand mark (#49): a supply case whose outline is the gauge. Two halves run from the bottom centre up
+/* A kit's readiness gauge (#49), beside its score on each kit card: a supply case whose outline fills. Two halves run from the bottom centre up
    each side and meet under the handle, filled to the score; handle, seam, latches and cross stay solid. */
 const caseScore = s => Math.round(Math.min(100, Math.max(0, Number(s) || 0)));
 function caseParts(score, size) {
@@ -1161,9 +1162,11 @@ function caseParts(score, size) {
     + `<path class="cs" d="M29.7 35H34.3V39.2H38.5V43.8H34.3V48H29.7V43.8H25.5V39.2H29.7Z"/>`;
 }
 const caseMark = (score, size) => `<svg class="case" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${caseParts(score, size)}</svg>`;
-// The browser tab icon: the case in white on a rounded Cobalt tile, with the small-size strokes.
-const tabIconHref = score => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -5.5 80 80">`
-  + `<style>.ct{stroke:#fff;stroke-opacity:.4}.cf{stroke:#fff}.cs{fill:#fff}</style><rect x="-8" y="-5.5" width="80" height="80" rx="18" fill="#2B59D9"/>${caseParts(score, 16)}</svg>`);
+/* The logo: a go bag running out of an open exit door, on exit-sign green. Its colours are fixed, like a sign's, so they
+   are the same in light and dark. This is the drawing for 48px and under; web/logo.svg is the full one, for the
+   home-screen icon. The cross is white on orange because a red cross on white is a protected emblem. */
+const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#00965A"/><path fill="#fff" d="M51 9H79V91H51Z"/><path fill="#0B2E23" d="M79 9L90 5.5V94.5L79 91Z"/><g transform="translate(-9 1.5) rotate(7 50 50) translate(0 0) scale(1)" stroke-linecap="round" stroke-linejoin="round"><g fill="#00965A" stroke="#00965A"><path d="M56 62L66 74L64 87H73M44 62L38 76L24 80L21 73" fill="none" stroke-width="15"/><path d="M40 20V15C40 5 60 5 60 15V20Z" stroke-width="12.5"/><path d="M41 18H59C70 18 76 24 76 31C76 32.5 75 33 74 33H26C25 33 24 32.5 24 31C24 24 30 18 41 18ZM24 30H76V45H24ZM24 37H76V56C76 64 71 68 64 68H36C29 68 24 64 24 56Z" stroke-width="5"/></g><g fill="none" stroke="#0B2E23"><path d="M56 62L66 74L64 87H73M44 62L38 76L24 80L21 73" stroke-width="10"/><path d="M40 19V15C40 5 60 5 60 15V19" stroke-width="7.5"/></g><path fill="#0B2E23" d="M41 18H59C70 18 76 24 76 31C76 32.5 75 33 74 33H26C25 33 24 32.5 24 31C24 24 30 18 41 18Z"/><path fill="#FF6B2C" d="M24 37H76V56C76 64 71 68 64 68H36C29 68 24 64 24 56Z"/><path fill="#fff" stroke="#fff" stroke-width="1.6" d="M45.116 39.1h9.768v8.316h8.316v9.768h-8.316v8.316h-9.768v-8.316h-8.316v-9.768h8.316Z"/></g></svg>';
+const tabIconHref = "data:image/svg+xml," + encodeURIComponent(LOGO);
 const KIT_ICON = { go: "bag", home: "home", car: "car" };
 /* The tabs' illustrated icons (#154): small objects with depth, in fixed colours that read on light and dark,
    a ground shadow under each, and gradient ids of their own (each icon is drawn once, in the nav). */
@@ -2180,7 +2183,7 @@ function formatReview(t) {
 }
 
 /* ---------- render ---------- */
-let tabIcon = null;
+let branded = false;
 /* A field saves on blur, and saving redraws. A redraw while a press is down, or while focus is leaving a field, would
    replace what the tap or Tab is moving to, losing the tap and dropping focus. So it waits for the click, or the next task. */
 const hold = { press: 0, blur: 0, owed: 0 };
@@ -2210,16 +2213,15 @@ function render() {
   if (!S.openKit && S.kits.length) S.openKit = [...S.kits].sort((x, y) => (x.createdAt || 0) - (y.createdAt || 0))[0].id;
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-current", b.dataset.v === S.view ? "page" : "false"));
   $("#hdr-score").innerHTML = M.overall == null ? "" : `<span class="eyebrow">Readiness</span><b>${M.overall}</b><span class="eyebrow">/ 100</span>`;
-  $(".brand-mark").innerHTML = caseMark(M.overall, 28);
-  // The tab icon shows the 75 form until the household's data has loaded, and is rewritten only when its score moves.
-  // claude.ai wraps the page's markup in <body>, where browsers ignore icon links, so the first write moves it to <head>.
-  // On Vercel the head already has one, to /favicon.svg: that one is redrawn, and the page's own empty one is dropped.
-  const tab = caseScore(S.loaded && M.overall != null ? M.overall : 75);
-  if (tab !== tabIcon) {
-    tabIcon = tab; const l = $('link[rel="icon"]');
+  if (!branded) {
+    // The logo never changes, so it is drawn once: in the header, and as the tab icon.
+    // claude.ai wraps the page's markup in <body>, where browsers ignore icon links, so the link moves to <head>.
+    // On Vercel the head already has one, to /favicon.svg: that one is kept, and the page's own empty one is dropped.
+    branded = true; $(".brand-mark").innerHTML = LOGO;
+    const l = $('link[rel="icon"]');
     if (l) {
       if (document.head && l.parentNode !== document.head) document.head.appendChild(l);
-      l.href = tabIconHref(tab);
+      l.href = tabIconHref;
       for (const x of document.querySelectorAll('link[rel="icon"]')) if (x !== l) x.remove();
     }
   }

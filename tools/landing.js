@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The public landing page at / (issue #77). web/landing.html is the page; render() fills in what it
 // shares with the app, so nothing is written twice: the three :root token blocks are copied from
-// emergency-kit-audit.html at render time, and the deletion address comes from the caller
+// emergency-kit-audit.html at render time, as is the logo, and the deletion address comes from the caller
 // (the Vercel build passes CONTACT_EMAIL). It returns the whole page as a string.
 //   node tools/landing.js [contactEmail] > index.html
 const fs = require("node:fs");
@@ -57,6 +57,13 @@ function tokens(page = fs.readFileSync(PAGE, "utf8")) {
   return blocks.map(([, s, e]) => css.slice(s, e)).join("\n");
 }
 
+// The page's logo: its LOGO constant, one line of SVG in single quotes, less the namespace that markup in a page doesn't need.
+function logo(page = fs.readFileSync(PAGE, "utf8")) {
+  const m = page.match(/^const LOGO = '(<svg [^'\n]*<\/svg>)';$/m);
+  if (!m) throw new Error("landing: the page's LOGO wasn't found; update tools/landing.js");
+  return m[1].replace(' xmlns="http://www.w3.org/2000/svg"', "");
+}
+
 function fill(template, marker, value) {
   if (template.split(marker).length !== 2) throw new Error(`landing: web/landing.html must hold ${marker} exactly once`);
   return template.replace(marker, () => value);
@@ -66,6 +73,7 @@ function render({ contactEmail } = {}) {
   const a = address(contactEmail);
   let html = fs.readFileSync(TEMPLATE, "utf8");
   html = fill(html, "/*@tokens*/", tokens());
+  html = fill(html, "<!--@logo-->", logo());
   html = fill(html, "<!--@delete-->", a ? ` To have everything deleted, email <a href="mailto:${esc(a)}">${esc(a)}</a>.` : "");
   return html;
 }
@@ -74,4 +82,4 @@ if (require.main === module) {
   try { process.stdout.write(render({ contactEmail: process.argv[2] })); }
   catch (e) { console.error(e.message); process.exit(1); }
 }
-module.exports = { render, tokens };
+module.exports = { render, tokens, logo };

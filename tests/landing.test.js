@@ -8,7 +8,7 @@ const os = require("node:os");
 const path = require("node:path");
 const vm = require("node:vm");
 const { execFileSync } = require("node:child_process");
-const { render } = require("../tools/landing");
+const { render, logo } = require("../tools/landing");
 const { load, PAGE, ROOT } = require("./load");
 const { chrome, dumpDom } = require("./phone");
 
@@ -81,14 +81,14 @@ test("the design tokens are the page's own, byte for byte, and the landing write
   const used = [...out.matchAll(/var\((--[\w-]+)/g)].map(m => m[1]);
   assert.ok(used.length > 10, "the landing styles itself with the tokens");
   for (const v of used) assert.ok(declared.has(v), `${v} is a token of the page's`);
-  const markup = out.replace(/<style>[\s\S]*?<\/style>/, "");
-  assert.ok(!/(?<!&)#[0-9a-f]{3,8}\b/i.test(markup), "no hex colour in the markup either");
+  const markup = out.replace(/<style>[\s\S]*?<\/style>/, "").replace(logo(), "");
+  assert.ok(!/(?<!&)#[0-9a-f]{3,8}\b/i.test(markup), "no hex colour in the markup either, bar the logo, whose colours are fixed");
 });
 
-test("the case mark is the page's at 75, the font links are the page's own, and the icon is the site's", () => {
-  const app = load();
-  const mark = app.run("caseMark(75, 28)");
-  assert.ok(out.includes(mark), "the top bar's case mark is caseMark(75, 28)");
+test("the logo is the page's, the font links are the page's own, and the icon is the site's", () => {
+  const mark = logo();
+  assert.equal(mark, load().run("LOGO").replace(' xmlns="http://www.w3.org/2000/svg"', ""));
+  assert.ok(out.includes(`<div class="brand"><span class="go">Go</span> <span class="logo" aria-hidden="true">${mark}</span> <span>Bag</span></div>`), "the page's logo stands between the words");
   const pageLinks = new Set(page.match(/<link\b[^>]*>/g));
   const links = out.match(/<link\b[^>]*>/g) || [];
   assert.ok(links.some(l => /fonts\.googleapis\.com\/css2\?family=Figtree.*family=Fraunces.*family=Inter:wght@700&/.test(l)), "the Figtree, Fraunces and Inter (wordmark) stylesheet");
