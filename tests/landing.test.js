@@ -122,6 +122,20 @@ test("it shows the made-up household's real numbers and names no one", () => {
   for (const n of names) assert.ok(!new RegExp(`\\b${n.replace(/\W/g, "\\$&")}\\b`, "i").test(t), `${n} is not named`);
 });
 
+test("the drawn numbers are what the app scores for the standard household today", () => {
+  const app = load({ fixture: "tests/household" }), t = text(out);
+  const r = app.json(`(() => { const M = model(), g = c => M.gaps.find(x => x.cat === c); return { now: M.overall, cpr: gapGain(M, g("cpr")), co: gapGain(M, g("co_alarm")), more: M.gaps.length - 1, kits: S.kits.map(k => [k.name, M.kitRes[k.id].score]) }; })()`);
+  assert.ok(t.includes(`Adding one supply takes them from ${r.now} to ${r.now + r.cpr}.`), "the caption");
+  assert.ok(t.includes(`Adding the supply below takes readiness from ${r.now} to ${r.now + r.cpr}.`), "the still");
+  for (const s of [`+${r.cpr} `, `+${r.co} `, `${r.more} more gaps after these.`]) assert.ok(t.includes(s), s);
+  for (const [name, score] of r.kits) assert.match(t, new RegExp(`${name} [^%]*?\\b${score}%`), name);
+});
+
+test("the demo is one tap from the top, and the words beside it say it needs no account", () => {
+  assert.match(out, /<a class="btn ghost" href="\/demo">Try the demo<\/a>/);
+  assert.ok(text(out).includes("The demo needs no account."));
+});
+
 // The one script, run against a stand-in localStorage the way a browser runs it.
 function visit(entries, { storageThrows = false } = {}) {
   const script = out.match(/<script>([\s\S]*?)<\/script>/)[1];

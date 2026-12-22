@@ -1,0 +1,80 @@
+{
+  "about": "The made-up household the public demo at /demo opens with (tools/demo.js). Nobody real: a family of four and a dog, partway ready, in a town where wildfire and earthquakes matter. Dates are written relative to the visit (expiresIn months, checkedAgo and assessedAgo days), so the demo never goes stale.",
+  "profile": {
+    "location": "Santa Rosa, CA",
+    "members": [
+      { "label": "Maya", "years": 38 },
+      { "label": "Ben", "years": 41, "conditions": ["meds"] },
+      { "label": "Theo", "years": 9, "conditions": ["allergy"] },
+      { "label": "Nora", "years": 5 }
+    ],
+    "pets": [{ "kind": "Dog", "count": 1 }],
+    "vehicles": 1,
+    "home": "House"
+  },
+  "hazards": {
+    "location": "Santa Rosa, CA",
+    "assessedAgo": 12,
+    "levels": { "wildfire": "high", "earthquake": "high", "outage": "high", "evacuation": "high", "housefire": "moderate", "stranded": "low", "flood": "moderate", "heat": "moderate", "winter": "none", "hurricane": "none", "tornado": "none", "tsunami": "none", "chemical": "low", "pandemic": "low" },
+    "reasons": {
+      "wildfire": "Wooded hills on the edge of town, and dry, windy autumns.",
+      "earthquake": "The Rodgers Creek fault runs through the city.",
+      "outage": "Power is sometimes shut off on purpose during fire weather.",
+      "evacuation": "A fast-moving wildfire can leave minutes to go.",
+      "flood": "Creeks through town can rise in winter storms."
+    },
+    "importance": { "wildfire": "more" }
+  },
+  "plan": {
+    "meetNear": "The big oak across the street",
+    "meetFar": "Library steps",
+    "contactName": "Aunt Priya, in Denver",
+    "contactPhone": "303-555-0142",
+    "shutWater": "Front yard box, by the driveway",
+    "shutGas": "Meter on the east wall, wrench tied beside it",
+    "meds": [{ "who": "Theo", "name": "Epinephrine auto-injector", "refill": "" }]
+  },
+  "kits": [
+    { "id": "go", "name": "Hall closet go-bag", "type": "go", "where": "Hall closet", "createdAt": 1, "checkedAgo": 20 },
+    { "id": "home", "name": "Garage shelf", "type": "home", "where": "Garage", "createdAt": 2, "checkedAgo": 45 },
+    { "id": "car", "name": "Trunk bag", "type": "car", "where": "Car trunk", "createdAt": 3, "checkedAgo": 70 }
+  ],
+  "items": [
+    { "id": "g1", "kitId": "go", "name": "Water pouches", "category": "water", "qty": 24, "liters": 3, "expiresIn": 38 },
+    { "id": "g2", "kitId": "go", "name": "Ration bars", "category": "food", "qty": 4, "kcal": 14400, "expiresIn": 41 },
+    { "id": "g3", "kitId": "go", "name": "First-aid kit", "category": "first_aid", "qty": 1 },
+    { "id": "g4", "kitId": "go", "name": "Headlamps", "category": "light", "qty": 2 },
+    { "id": "g5", "kitId": "go", "name": "Power bank and cables", "category": "power", "qty": 1 },
+    { "id": "g6", "kitId": "go", "name": "Hand-crank radio", "category": "communication", "qty": 1, "essential": "radio" },
+    { "id": "g7", "kitId": "go", "name": "Whistle", "category": "communication", "qty": 2, "essential": "whistle" },
+    { "id": "g8", "kitId": "go", "name": "Copies of IDs", "category": "documents", "qty": 1, "essential": "id_copies" },
+    { "id": "g9", "kitId": "go", "name": "Envelope of small bills", "category": "documents", "qty": 1, "essential": "cash" },
+    { "id": "g10", "kitId": "go", "name": "Children's ibuprofen", "category": "medications", "qty": 1, "essential": "pain_reliever", "expiresIn": 1 },
+    { "id": "g11", "kitId": "go", "name": "N95 masks", "category": "masks", "qty": 10 },
+    { "id": "g12", "kitId": "go", "name": "Change of clothes", "category": "clothing", "qty": 3 },
+    { "id": "g13", "kitId": "go", "name": "Emergency blankets", "category": "shelter", "qty": 4 },
+    { "id": "g14", "kitId": "go", "name": "Multi-tool", "category": "tools", "qty": 1, "essential": "multitool" },
+    { "id": "g15", "kitId": "go", "name": "Card games", "category": "kids", "qty": 2 },
+    { "id": "g16", "kitId": "go", "name": "Epinephrine auto-injectors", "category": "allergy", "qty": 2, "expiresIn": 7 },
+    { "id": "h1", "kitId": "home", "name": "7-gallon water jugs", "category": "water", "qty": 4, "liters": 106 },
+    { "id": "h2", "kitId": "home", "name": "Canned chili and beans", "category": "food", "qty": 48, "kcal": 21600, "expiresIn": 16 },
+    { "id": "h3", "kitId": "home", "name": "Fire extinguisher", "category": "fire_safety", "qty": 1, "essential": "extinguisher" },
+    { "id": "h4", "kitId": "home", "name": "Lanterns", "category": "light", "qty": 2 },
+    { "id": "h5", "kitId": "home", "name": "AA and D batteries", "category": "power", "qty": 1, "expiresIn": 50 },
+    { "id": "h6", "kitId": "home", "name": "Gas shut-off wrench", "category": "tools", "qty": 1, "essential": "shutoff_wrench" },
+    { "id": "h7", "kitId": "home", "name": "Duct tape", "category": "tools", "qty": 2, "essential": "duct_tape" },
+    { "id": "h8", "kitId": "home", "name": "Heavy trash bags", "category": "sanitation", "qty": 1 },
+    { "id": "h9", "kitId": "home", "name": "Soap and wipes", "category": "hygiene", "qty": 1 },
+    { "id": "h10", "kitId": "home", "name": "Dog food", "category": "pets", "qty": 1, "expiresIn": 9 },
+    { "id": "h11", "kitId": "home", "name": "Thermometer", "category": "diagnostics", "qty": 1 },
+    { "id": "h12", "kitId": "home", "name": "Allergy tablets", "category": "medications", "qty": 1, "essential": "allergy_med", "expiresIn": -3 },
+    { "id": "h13", "kitId": "home", "name": "Bandages and saline", "category": "wound", "qty": 1, "expiresIn": 20 },
+    { "id": "c1", "kitId": "car", "name": "Jumper cables", "category": "car", "qty": 1 },
+    { "id": "c2", "kitId": "car", "name": "Tire inflator", "category": "car", "qty": 1 },
+    { "id": "c3", "kitId": "car", "name": "Water bottles", "category": "water", "qty": 12, "liters": 6, "expiresIn": 10 },
+    { "id": "c4", "kitId": "car", "name": "Flashlight", "category": "light", "qty": 1 },
+    { "id": "c5", "kitId": "car", "name": "First-aid pouch", "category": "first_aid", "qty": 1 },
+    { "id": "c6", "kitId": "car", "name": "Wool blankets", "category": "shelter", "qty": 2 },
+    { "id": "c7", "kitId": "car", "name": "Granola bars", "category": "food", "qty": 12, "kcal": 2400, "expiresIn": 4 }
+  ]
+}

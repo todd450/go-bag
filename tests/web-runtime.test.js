@@ -984,7 +984,7 @@ test("the build needs Supabase's address and key", () => {
 
 test("the build puts the landing at / and the page, wrapped byte for byte, at /app", () => {
   withBuild({ ...BASE, SUPABASE_PUBLISHABLE_KEY: "pk</script><script>alert(1)</script>", CONTACT_EMAIL: "hello@go-bag.example" }, ({ dist, read, render }) => {
-    assert.deepEqual(walk(dist).sort(), ["app/index.html", "apple-touch-icon.png", "core.js", "favicon.ico", "favicon.svg", "index.html", "runtime.js", "signin.js", "supabase.js"]);
+    assert.deepEqual(walk(dist).sort(), ["app/index.html", "apple-touch-icon.png", "core.js", "demo/index.html", "favicon.ico", "favicon.svg", "index.html", "runtime.js", "signin.js", "supabase.js"]);
 
     const html = read("app/index.html");
     const page = fs.readFileSync(path.join(ROOT, "emergency-kit-audit.html"), "utf8");
@@ -1046,7 +1046,7 @@ test("vercel.json serves / and /app fresh, the scripts forever, and photos throu
   const v = JSON.parse(fs.readFileSync(path.join(ROOT, "vercel.json"), "utf8"));
   assert.equal(v.outputDirectory, "dist");
   const headerFor = (source, key) => (v.headers.find(h => h.source === source)?.headers || []).find(h => h.key === key)?.value;
-  for (const p of ["/", "/app", "/app/"]) assert.equal(headerFor(p, "Cache-Control"), "no-cache", p);
+  for (const p of ["/", "/app", "/app/", "/demo", "/demo/"]) assert.equal(headerFor(p, "Cache-Control"), "no-cache", p);
   // Every script the app page loads is kept for a year: each one's address carries a hash of its content (the build test above).
   assert.equal(headerFor("/(supabase|signin|runtime|core).js", "Cache-Control"), "public, max-age=31536000, immutable");
   assert.equal(headerFor("/(.*)", "X-Content-Type-Options"), "nosniff");
@@ -1054,6 +1054,7 @@ test("vercel.json serves / and /app fresh, the scripts forever, and photos throu
   assert.equal(headerFor("/(.*)", "X-Frame-Options"), "DENY");
   assert.deepEqual(v.rewrites.find(r => r.source === "/_blob/:id"), { source: "/_blob/:id", destination: "/api/blob?id=:id" });
   for (const p of ["/app", "/app/"]) assert.equal(v.rewrites.find(r => r.source === p)?.destination, "/app/index.html", `${p} is served, not redirected`);
+  for (const p of ["/demo", "/demo/"]) assert.equal(v.rewrites.find(r => r.source === p)?.destination, "/demo/index.html", `${p} is served, not redirected`);
   assert.ok(!("trailingSlash" in v) && !("cleanUrls" in v), "no setting that redirects /app and /app/ into each other");
   assert.ok(!(v.redirects || []).some(r => /^\/app/.test(r.source)), "no redirect on /app");
   assert.ok((v.redirects || []).every(r => r.has?.some(h => h.type === "host")), "every redirect is for another host, so the live address redirects nothing");

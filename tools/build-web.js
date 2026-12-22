@@ -3,13 +3,15 @@
 // /app the page wrapped the way tools/page.js wraps it for previews, plus supabase-js, web/signin.js
 // and web/runtime.js, which stand in for claude.ai's window.claude, core.js, which the page's script
 // needs to have run first (#113), and the site's icon files. The page itself is copied byte
-// for byte. Vercel runs this as `npm run build`.
+// for byte. /demo is the same page on a made-up household, with no sign-in and no runtime (tools/demo.js).
+// Vercel runs this as `npm run build`.
 //   SUPABASE_URL=... SUPABASE_PUBLISHABLE_KEY=... [CONTACT_EMAIL=...] [SENDER_EMAIL=...] node tools/build-web.js [outDir]
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { wrap, ROOT } = require("./page");
 const landing = require("./landing");
+const demo = require("./demo");
 
 const ICONS = ["favicon.ico", "favicon.svg", "apple-touch-icon.png"];
 const ICON_LINKS = '<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">';
@@ -43,6 +45,8 @@ function build(out = path.join(ROOT, "dist"), env = process.env, supabaseJs = re
   files["index.html"] = landing.render({ contactEmail });
   // The core is served as its own file, after the runtime (issue #113), where previews carry it inline.
   files["app/index.html"] = wrap(undefined, undefined, head, tag("core.js"));
+
+  files["demo/index.html"] = demo.render({ head: ICON_LINKS, core: tag("core.js") });
 
   fs.rmSync(out, { recursive: true, force: true });
   for (const [name, body] of Object.entries(files)) {
