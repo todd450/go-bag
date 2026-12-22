@@ -1,5 +1,5 @@
-// The brand mark (#49, #50): a supply case whose outline fills to a score, in the header at the
-// household's score, on each kit card at that kit's, and in the browser tab icon.
+// The logo (a go bag running out of an exit door) in the header, the browser tab and the icon files, and
+// the case (#49, #50): the gauge on each kit card, whose outline fills to that kit's score.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -81,13 +81,12 @@ test("strokes thicken at 32px and below, with round caps", () => {
   assert.match(run("caseMark(62, 24)"), /width="24"[^>]*height="24"|height="24"[^>]*width="24"/);
 });
 
-test("the header mark shows the household's score, and each kit card its kit's", () => {
+test("each kit card's case shows its kit's score", () => {
   const app = load({ fixture: "tests/household" });
   keepElements(app);
   app.run("S.loaded = true; render()");
   const M = app.json("(() => { const M = model(); return { overall: M.overall, kits: Object.fromEntries(Object.entries(M.kitRes).map(([k, r]) => [k, r.score])) }; })()");
   assert.ok(M.overall > 0 && M.overall < 100, "the standard household is partway");
-  assert.equal(fillOf(app.run(`__els[".brand-mark"].innerHTML`)), M.overall);
 
   const kits = app.run("viewKits(model())");
   const cards = kits.match(/<button class="tag"[\s\S]*?<\/button>/g) || [];
@@ -101,15 +100,19 @@ test("the header mark shows the household's score, and each kit card its kit's",
   }
 });
 
-test("the header mark follows the score when an item changes it", () => {
+test("the header and the tab show the logo, drawn once, whatever the score", () => {
   const app = load({ fixture: "tests/household" });
   keepElements(app);
+  app.run("render()");
+  const logo = app.run("LOGO"), header = () => app.run(`__els[".brand-mark"].innerHTML`);
+  assert.equal(header(), logo, "before data loads");
+  assert.equal(iconSvg(app.run("__icon.href")), logo);
   app.run("S.loaded = true; render()");
   const before = app.run("model().overall");
   app.run(`S.items.push({ id: "x-water", kitId: S.kits[0].id, name: "Water", category: "water", qty: 40, liters: 4 }); render()`);
-  const after = app.run("model().overall");
-  assert.notEqual(after, before, "the new item moves the score");
-  assert.equal(fillOf(app.run(`__els[".brand-mark"].innerHTML`)), after);
+  assert.notEqual(app.run("model().overall"), before, "the new item moves the score");
+  assert.equal(header(), logo);
+  assert.equal(app.run("__icon.writes.length"), 1, "the tab icon is written once");
 });
 
 test("the page has one tab icon", () => {
@@ -117,36 +120,14 @@ test("the page has one tab icon", () => {
   assert.equal((html.match(/<script/g) || []).length, 1, "the icon is drawn by the page's one script");
 });
 
-test("the tab icon shows 75 before data loads, then the live household score, rewritten only when it moves", () => {
-  const app = load({ fixture: "tests/household" });
-  keepElements(app);
-  app.run("render()");
-  assert.equal(app.run("S.loaded"), false);
-  let svg = iconSvg(app.run("__icon.href"));
-  assert.equal(fillOf(svg), 75, "the 75 form before data loads");
-  assert.match(svg, /^<svg[^>]*xmlns="http:\/\/www\.w3\.org\/2000\/svg"/, "a standalone SVG");
-  assert.match(svg, /<rect[^>]*(fill="#2B59D9"|class=)/i, "on a Cobalt tile");
-  assert.match(svg, /stroke-width="6\.5"/, "with the small-size strokes");
-
-  app.run("S.loaded = true; render()");
-  const overall = app.run("model().overall");
-  assert.equal(fillOf(iconSvg(app.run("__icon.href"))), overall);
-  const writes = app.run("__icon.writes.length");
-
-  app.run("render(); render()");
-  assert.equal(app.run("__icon.writes.length"), writes, "a re-render at the same score leaves it alone");
-
-  app.run(`S.items.push({ id: "x-water", kitId: S.kits[0].id, name: "Water", category: "water", qty: 40, liters: 4 }); render()`);
-  const moved = app.run("model().overall");
-  assert.notEqual(moved, overall);
-  assert.equal(fillOf(iconSvg(app.run("__icon.href"))), moved);
-  assert.equal(app.run("__icon.writes.length"), writes + 1);
-});
-
-test("the site's icon files are the page's own tab icon at 75", () => {
-  const web = f => fs.readFileSync(path.join(ROOT, "web", f));
-  assert.equal(web("favicon.svg").toString(), require("../tools/icons").svg() + "\n", "web/favicon.svg is out of date: run node tools/icons.js");
-  assert.equal(fillOf(web("favicon.svg").toString()), 75);
+test("the site's icon files are the page's own logo", () => {
+  const web = f => fs.readFileSync(path.join(ROOT, "web", f)), small = require("../tools/icons").svg();
+  assert.equal(web("favicon.svg").toString(), small + "\n", "web/favicon.svg is out of date: run node tools/icons.js");
+  // Both drawings are the same picture in the same colours. The cross is white on orange: a red cross on white is a protected emblem.
+  const colours = svg => [...new Set(svg.match(/#[0-9a-f]{3,6}\b/gi).map(c => c.toUpperCase()))].sort();
+  assert.deepEqual(colours(small), ["#00965A", "#0B2E23", "#FF6B2C", "#FFF"]);
+  assert.deepEqual(colours(web("logo.svg").toString()), colours(small));
+  for (const svg of [small, web("logo.svg").toString()]) assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#00965A"\/>/, "a standalone SVG on a green tile");
   // The drawn copies can't be compared without Chrome; check they are what their names say.
   const ico = web("favicon.ico"), png = web("apple-touch-icon.png"), PNG = "89504e470d0a1a0a";
   assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2), ico.readUInt16LE(4)], [0, 1, 2], "an .ico with two pictures");
@@ -156,16 +137,7 @@ test("the site's icon files are the page's own tab icon at 75", () => {
   assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [180, 180]);
 });
 
-test("the tab icon at 0 and 100 still draws a case", () => {
-  const { run } = load();
-  for (const [s, fill] of [[0, null], [100, 100]]) {
-    const svg = iconSvg(run(`tabIconHref(${s})`));
-    assert.equal(fillOf(svg), fill);
-    assert.equal(solidParts(svg).rects, 3, "the tile and two latches");
-  }
-});
-
-test("every fixture renders the header mark at its own score", () => {
+test("every fixture renders every tab with the logo in the header", () => {
   const scenarios = fs.readdirSync(path.join(ROOT, "fixtures"), { recursive: true })
     .filter(f => f.endsWith(".json")).map(f => path.join("fixtures", f.slice(0, -5)));
   for (const name of ["tests/household", ...scenarios]) {
@@ -173,11 +145,7 @@ test("every fixture renders the header mark at its own score", () => {
     keepElements(app);
     app.run("syncDraft(); S.loaded = true");
     for (const v of app.json("VIEWS")) assert.doesNotThrow(() => app.run(`S.view = "${v}"; render()`), `${name} ${v}`);
-    const overall = app.run("model().overall");
-    const drawn = s => s ? s : null;
-    assert.equal(fillOf(app.run(`__els[".brand-mark"].innerHTML`)), drawn(overall ?? 0), name);
-    // With no score at all (nothing to weigh), the tab keeps the 75 form.
-    assert.equal(fillOf(iconSvg(app.run("__icon.href"))), drawn(overall ?? 75), `${name} tab icon`);
+    assert.equal(app.run(`__els[".brand-mark"].innerHTML`), app.run("LOGO"), name);
   }
 });
 
@@ -195,13 +163,13 @@ test("the brand is Cobalt, and Partway's orange stays the meter's", () => {
   }
 });
 
-// The wordmark (PR #91, the founder's pick E): "Go [case] Bag", with the case between the words. The
-// heading still reads "Go Bag" to a screen reader, and the case in it is the one that fills to the score.
-test("the header reads Go Bag with the case between the words", () => {
+// The wordmark (PR #91, the founder's pick E): "Go [logo] Bag", with the logo between the words. The
+// heading still reads "Go Bag" to a screen reader.
+test("the header reads Go Bag with the logo between the words", () => {
   const h1 = html.match(/<div class="brand"><h1>([\s\S]*?)<\/h1><\/div>/);
   assert.ok(h1, "the brand holds one h1");
   const parts = h1[1].match(/<span[^>]*>[^<]*<\/span>/g);
-  assert.deepEqual(parts, ['<span class="go">Go</span>', '<span class="brand-mark" aria-hidden="true"></span>', "<span>Bag</span>"], "Go, the case, Bag");
+  assert.deepEqual(parts, ['<span class="go">Go</span>', '<span class="brand-mark" aria-hidden="true"></span>', "<span>Bag</span>"], "Go, the logo, Bag");
   assert.equal(h1[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(), "Go Bag", "the heading's text is Go Bag");
   assert.match(html.match(/<title>([^<]*)<\/title>/)[1], /^Go Bag$/);
 });
@@ -240,22 +208,22 @@ function inChrome(fixture, width, probe, extraHead) {
   } finally { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }); }
 }
 
-test("in Chrome, the tab icon link sits in <head>, where browsers read it, at the household's score", needsChrome, () => {
+test("in Chrome, the tab icon link sits in <head>, where browsers read it, and is the logo", needsChrome, () => {
   const got = inChrome("tests/household", 1440, () => {
     const links = [...document.querySelectorAll('link[rel~="icon"]')];
-    return { inHead: links.map(l => l.parentNode === document.head), href: links[0] && links[0].getAttribute("href"), overall: model().overall };
+    return { inHead: links.map(l => l.parentNode === document.head), href: links[0] && links[0].getAttribute("href") };
   });
   assert.deepEqual(got.inHead, [true], "one icon link, in <head>");
-  assert.equal(fillOf(iconSvg(got.href)), got.overall || null);
+  assert.equal(iconSvg(got.href), load().run("LOGO"));
 });
 
-test("in Chrome, with the Vercel build's icon link already in <head>, that one is redrawn and it is the only one", needsChrome, () => {
+test("in Chrome, with the Vercel build's icon link already in <head>, that one is kept and it is the only one", needsChrome, () => {
   const got = inChrome("tests/household", 1440, () => {
     const links = [...document.querySelectorAll('link[rel~="icon"]')];
-    return { inHead: links.map(l => l.parentNode === document.head), href: links[0] && links[0].getAttribute("href"), touch: !!document.querySelector('head > link[rel="apple-touch-icon"]'), overall: model().overall };
+    return { inHead: links.map(l => l.parentNode === document.head), href: links[0] && links[0].getAttribute("href"), touch: !!document.querySelector('head > link[rel="apple-touch-icon"]') };
   }, require("../tools/build-web").ICON_LINKS);
   assert.deepEqual(got.inHead, [true], "one icon link, in <head>: the page's own empty one is gone");
-  assert.equal(fillOf(iconSvg(got.href)), got.overall || null);
+  assert.equal(iconSvg(got.href), load().run("LOGO"));
   assert.ok(got.touch, "the home-screen icon is left alone");
 });
 

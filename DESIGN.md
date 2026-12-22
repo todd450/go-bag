@@ -42,8 +42,8 @@ signal on screen waits on the founder.
   and at most one headline per screen. Nothing else: never labels, list rows, prices or buttons.
 - **Data:** Figtree with `font-variant-numeric: tabular-nums` for prices, percentages in rows,
   weights and dates. Small numbers stay sans.
-- **Wordmark:** frozen as it shipped on 24 Nov 2026: Inter 700, "Go" in cobalt, the case standing
-  in for the space. Changing `--f-display` must not redraw it; load Inter 700 for it alone, or
+- **Wordmark:** frozen as it shipped on 24 Nov 2026: Inter 700, "Go" in cobalt, with the logo
+  standing in for the space (the case until 22 Dec 2026). Changing `--f-display` must not redraw it; load Inter 700 for it alone, or
   convert the two words to outlines.
 - **Loading:** Google Fonts, the same late-loading `<link>` the page uses today:
   `family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@700&display=swap`.
@@ -80,7 +80,7 @@ signal on screen waits on the founder.
   | `--rule` | `#E3DED3` | `#2E3238` | Hairlines, card borders, the ring's track. |
   | `--rule-2` | `#C4BEB1` | `#4A4F57` | Dashed and stronger borders. |
   | `--accent` / `--accent-ink` | `#1E2126` / `#FFFFFF` | `#F1EDE4` / `#15171A` | Primary pill buttons. |
-  | `--brand` | `#2B59D9` | `#8AA8FF` | Wordmark, case mark, "matters more to you" star, counts, the next-step plate's edge. |
+  | `--brand` | `#2B59D9` | `#8AA8FF` | Wordmark, the kit gauge (case), "matters more to you" star, counts, the next-step plate's edge. |
   | `--brand-deep`, `--brand-tint`, `--brand-track` | `#1E43AE`, `#E8EEFC`, `#CCD8F6` | track `#28385F` | Brand states. Unchanged. |
   | `--meter` | `#DB5A26` | `#F07A45` | Partway progress only: the ring's arc and bars. |
   | `--good` | `#2F7D5B` | `#5BC489` | Ready, covered, points gained. |
@@ -97,6 +97,21 @@ signal on screen waits on the founder.
   Check any new text color against both.
 - **Dark mode:** the same roles on redesigned surfaces, as in the table. Follows
   `prefers-color-scheme` unless `data-theme` is set, as today.
+
+### Logo
+
+A go bag running out of an open exit door. It borrows the one sign everybody knows for "leave now", and
+puts the bag in the runner's place. The founder chose it on 22 Dec 2026.
+
+- **Colors are fixed**, like a sign's, and the same in light and dark: exit green `#00965A`, deep
+  green `#0B2E23`, bag orange `#FF6B2C`, white. They belong to the logo alone and are not tokens:
+  its green is not `--good`, and its orange is not `--meter`.
+- **The cross is white on orange.** Never red on white, which is a protected emblem.
+- **Two drawings:** `LOGO` in `emergency-kit-audit.html` for 48px and under (bigger bag, no
+  doorknob), and `web/logo.svg` for anything bigger. `node tools/icons.js` writes the icon files.
+- Always keep the green tile. Don't recolor it, mirror it (the bag leaves to the right, as on the
+  sign), animate it, or fill it to a score.
+- **The case is a gauge now, not the logo:** on each kit card its outline fills to that kit's score.
 
 ### Status plates
 
@@ -263,3 +278,4 @@ that Go leaves out the header, tabs and score.
 | 9 Dec 2026 | Plates and Go exist only as mock-ups. | Not yet seen by the founder in the real app. Approve each from a before/after of the real app, as on 24 Nov. |
 | 10 Dec 2026 | Status plates built (#195), approved from a before/after of the real app. | Two choices the spec left open: a kit row keeps its "Missing…" sentence under the strip, since an icon alone doesn't say which essential is missing; and a flat-lay item with no picture puts its "×N" under its 48px plate, so a big number never covers it. |
 | 9 Dec 2026 | The go sheet's steps are a fixed list for each emergency, written from public US guidance and kept in `core.js` (#192, option B). | The app stored no steps. A fixed list adds no saved data, every household gets the same reviewed wording, and it changes only through a pull request. Claude writing each household's steps, or the household writing its own, were not chosen. |
+| 22 Dec 2026 | The logo is a go bag running out of an exit door. The case stays only as each kit card's gauge. | The founder did not love the case. The new one says bag and emergency at a glance. The header and tab no longer fill to the score: the header prints it, in figures, beside the tabs. The palette is unchanged. |

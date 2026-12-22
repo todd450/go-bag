@@ -38,7 +38,7 @@ function build(out = path.join(ROOT, "dist"), env = process.env, supabaseJs = re
   const tag = name => `<script src="/${name}?v=${v(name)}"></script>`;
   const js = s => s.replace(/</g, "\\u003c");
   // The page's own icon link is in <body> and empty until its script runs; this one is there from the first byte,
-  // sign-in card included, and is the one the page's script then redraws at the household's score.
+  // sign-in card included, and is the one the page's script keeps.
   const head = ICON_LINKS +
     `<script>window.GO_BAG_CONFIG = ${js(JSON.stringify(config))};</script>` +
     ["supabase.js", "signin.js", "runtime.js"].map(tag).join("");

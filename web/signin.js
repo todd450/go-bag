@@ -56,9 +56,6 @@
   // A whole address: something, @, then a domain with a dot. A quoted local part may hold spaces.
   const EMAIL = /^(?:[^\s@"]+|"[^"\r\n]*")@[^\s@."]+(?:\.[^\s@."]+)+$/;
 
-  // The page's caseMark(75, 40), copied as markup, with its classes renamed into the card's own.
-  const MARK = '<svg class="gb-auth-case" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path class="gb-auth-cf" d="M25 21V17A2 2 0 0 1 27 15H37A2 2 0 0 1 39 17V21"/><path class="gb-auth-ct" d="M32 54H13A5 5 0 0 1 8 49V26A5 5 0 0 1 13 21H32"/><path class="gb-auth-ct" d="M32 54H51A5 5 0 0 0 56 49V26A5 5 0 0 0 51 21H32"/><path class="gb-auth-cf" d="M32 54H13A5 5 0 0 1 8 49V26A5 5 0 0 1 13 21H32" pathLength="100" style="stroke-dasharray:75 100"/><path class="gb-auth-cf" d="M32 54H51A5 5 0 0 0 56 49V26A5 5 0 0 0 51 21H32" pathLength="100" style="stroke-dasharray:75 100"/><path class="gb-auth-cf" d="M10.5 29H53.5"/></g><rect class="gb-auth-cs" x="15" y="25.5" width="6" height="7" rx="1.5"/><rect class="gb-auth-cs" x="43" y="25.5" width="6" height="7" rx="1.5"/><path class="gb-auth-cs" d="M29.7 35H34.3V39.2H38.5V43.8H34.3V48H29.7V43.8H25.5V39.2H29.7Z"/></svg>';
-
   // Google's own "G", in Google's colours as its sign-in branding asks: the one thing on the card
   // that isn't drawn in the page's tokens.
   const G = '<svg class="gb-auth-g" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z"/><path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"/><path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z"/></svg>';
@@ -72,10 +69,7 @@
 .gb-auth-card{margin:auto;width:100%;max-width:380px;min-width:0;display:grid;gap:14px;background:var(--card);
   border:1px solid var(--rule);border-radius:16px;padding:20px 24px}
 @media (max-width:560px){.gb-auth-card{padding:16px;border-radius:14px}}
-.gb-auth-case{display:block}
-.gb-auth-ct{stroke:var(--brand-track)}
-.gb-auth-cf{stroke:var(--brand)}
-.gb-auth-cs{fill:var(--brand)}
+.gb-auth-logo{width:40px;height:40px;background:url("/favicon.svg") center/contain no-repeat}
 .gb-auth-h{margin:0;font-size:1.4rem;font-weight:600;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
 .gb-auth-h:focus{outline:none}
 .gb-auth-muted{color:var(--ink-2)}
@@ -117,7 +111,7 @@
     return el;
   };
   const text = (tag, attrs, s) => { const el = h(tag, attrs); el.textContent = s; return el; };
-  const mark = () => { const el = h("div"); el.innerHTML = MARK; return el; };
+  const mark = () => h("div", { class: "gb-auth-logo" }); // the site's own icon file
   const heading = s => text("h2", { class: "gb-auth-h", id: "gb-auth-h", tabindex: "-1" }, s);
   const bad = (s, id) => text("p", { class: "gb-auth-bad", id, role: "alert" }, s);
 

@@ -1,13 +1,12 @@
 #!/usr/bin/env node
 // Writes the site's icon files into web/, which tools/build-web.js copies to the site's root. The page
-// draws its own tab icon from its script, but only once it is running in a browser that takes an SVG
-// from a data: address; these files are what the landing, the sign-in card, Safari, a bookmark and a
-// phone's home screen get. All three are the page's own icon at 75, the form it shows before a
-// household has loaded, so run this again whenever the case or its tile changes
-// (tests/brand-mark.test.js fails until you do).
-//   web/favicon.svg            the icon as the page draws it
+// draws its own logo from its script; these files are what the landing, the sign-in card, Safari, a
+// bookmark and a phone's home screen get. The logo has two drawings: LOGO in emergency-kit-audit.html
+// for 48px and under, and web/logo.svg for anything bigger. Run this again whenever either changes
+// (tests/brand-mark.test.js catches a stale favicon.svg, but not a stale home-screen icon).
+//   web/favicon.svg            the small drawing, as the page has it
 //   web/favicon.ico            the same at 32 and 48px, for browsers that ask for /favicon.ico
-//   web/apple-touch-icon.png   180px with square corners: iOS rounds them itself
+//   web/apple-touch-icon.png   the full drawing at 180px with square corners: iOS rounds them itself
 // Needs Google Chrome or Chromium, as tools/screenshots.js does.
 //   node tools/icons.js
 const fs = require("node:fs");
@@ -17,11 +16,9 @@ const { findChrome, openChrome } = require("./screenshots");
 
 const WEB = path.join(ROOT, "web");
 
-// The page's tab icon at a score, as SVG.
-function svg(score = 75) {
-  const href = load().run(`tabIconHref(caseScore(${score}))`);
-  return decodeURIComponent(href.slice(href.indexOf(",") + 1));
-}
+// The page's small drawing, and the full one.
+const svg = () => load().run("LOGO");
+const full = () => fs.readFileSync(path.join(WEB, "logo.svg"), "utf8").trim();
 
 // An .ico file holding these PNGs, each [size, bytes]. Every browser since IE 11 reads PNG entries.
 function ico(pngs) {
@@ -51,8 +48,8 @@ async function png(page, image, size) {
 
 async function main() {
   const image = svg();
-  const square = image.replace(' rx="18"', "");
-  if (square === image) throw new Error("icons: the tile's rounded corners weren't found; update tools/icons.js");
+  const big = full(), square = big.replace(' rx="22"', "");
+  if (square === big) throw new Error("icons: the tile's rounded corners weren't found; update tools/icons.js");
   const page = await openChrome(findChrome());
   try {
     fs.writeFileSync(path.join(WEB, "favicon.svg"), image + "\n");
