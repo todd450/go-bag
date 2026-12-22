@@ -1,4 +1,4 @@
-// Preview only, never published: a stand-in for claude.ai's window.claude whose `db` serves a
+// For previews, screenshots and the public demo (tools/demo.js), never the signed-in app: a stand-in for claude.ai's window.claude whose `db` serves a
 // fixture household from memory, so the page boots the way it does on claude.ai, with data in it.
 // tools/page.js sets window.GO_BAG_FIXTURE just before this runs. Writes change the memory copy
 // only, and every other capability resolves null, as it does when one is missing on claude.ai.

@@ -47,6 +47,8 @@ rule that must hold becomes a test in `check.sh`, a lint rule or a hook, and its
   `allowed_emails` table names the addresses that, once confirmed, join the family household instead
   of getting a new one (`my_household()` in `0002_households.sql`). `tests/web-runtime.test.js`
   covers it.
+  - **Public demo at `/demo`** (`tools/demo.js`, household in `web/demo.json`): the same page on a made-up family
+    held in the visitor's tab. No sign-in, no saving, no Claude calls (`tests/demo.test.js`).
   - **Keys are in Doppler**, project `go-bag`, and set or rotated nowhere else: `dev` for this
     machine (`doppler run -- npm run build`, from `doppler.yaml`), `prd` for Vercel production
     through Doppler's Vercel integration. `ANTHROPIC_API_KEY` is in `prd` only and the founder

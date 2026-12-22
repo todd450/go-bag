@@ -35,6 +35,8 @@ async function onPage(fixture, width, hash, steps) {
     await loaded;
     for (let i = 0; i < 50 && !await ev("S.loaded"); i++) await sleep(50);
     assert.ok(await ev("S.loaded"), `${fixture} never loaded at ${width}px`);
+    // The web fonts can arrive after the first drawing and rewrap a line, which would move the page between two measurements
+    await ev("new Promise(ok => requestAnimationFrame(() => requestAnimationFrame(() => document.fonts.ready.then(() => ok(1)))))");
     return await steps(ev);
   } finally {
     await page.close();
