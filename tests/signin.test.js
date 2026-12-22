@@ -443,12 +443,13 @@ test("every string the card shows comes from TEXT", async t => {
   for (const s of ["sentHeading", "tooMany", "sendFailed", "invalid", "expiredHeading", "linkFailed", "unavailableHeading", "resend", "google", "googleOpening", "googleFailed", "or"]) assert.ok(shown.includes(TEXT[s]), `${s} was seen`);
 });
 
-test("the preview writes one page, with the card and a stand-in client that answers per ?result", async () => {
+test("the preview writes one page and its logo, with the card and a stand-in client that answers per ?result", async () => {
   const { write, previewClient } = require("../tools/signin-preview");
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "go-bag-signin-"));
   try {
     write(dir);
-    assert.deepEqual(fs.readdirSync(dir), ["index.html"]);
+    assert.deepEqual(fs.readdirSync(dir).sort(), ["favicon.svg", "index.html"]);
+    assert.match(SIGNIN, /\.gb-auth-logo\{[^}]*url\("\/favicon\.svg"\)/, "the card's logo is that file");
     const html = fs.readFileSync(path.join(dir, "index.html"), "utf8");
     assert.ok(html.includes(`<body>${PAGE}</body>`), "the page, unchanged");
     assert.ok(html.includes(SIGNIN.trim()), "the card's script, inline");

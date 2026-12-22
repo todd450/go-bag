@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// A preview of the sign-in card (web/signin.js, issue #76) for reviewers: writes <dir>/index.html,
+// A preview of the sign-in card (web/signin.js, issue #76) for reviewers: writes <dir>/index.html
+// (and the logo it asks for, favicon.svg),
 // the page wrapped by tools/page.js with the card over it and a stand-in supabase-js client, so no
 // link is ever really sent. Its signInWithOtp answers per the address's ?result:
 //   ok (or none)  the link "went"      429  too many links      fail  the send failed
@@ -44,6 +45,7 @@ function write(dir) {
   fs.mkdirSync(dir, { recursive: true });
   const out = path.join(dir, "index.html");
   fs.writeFileSync(out, wrap(undefined, undefined, head));
+  fs.copyFileSync(path.join(ROOT, "web", "favicon.svg"), path.join(dir, "favicon.svg"));
   return out;
 }
 

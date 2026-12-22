@@ -3,7 +3,7 @@
 // draws its own logo from its script; these files are what the landing, the sign-in card, Safari, a
 // bookmark and a phone's home screen get. The logo has two drawings: LOGO in emergency-kit-audit.html
 // for 48px and under, and web/logo.svg for anything bigger. Run this again whenever either changes
-// (tests/brand-mark.test.js fails until you do).
+// (tests/brand-mark.test.js catches a stale favicon.svg, but not a stale home-screen icon).
 //   web/favicon.svg            the small drawing, as the page has it
 //   web/favicon.ico            the same at 32 and 48px, for browsers that ask for /favicon.ico
 //   web/apple-touch-icon.png   the full drawing at 180px with square corners: iOS rounds them itself
