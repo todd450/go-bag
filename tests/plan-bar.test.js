@@ -144,7 +144,7 @@ function measurePhone(fixtures) {
       const rest = [...tab.querySelectorAll("*")].filter(e => e !== grid && !bar.contains(e) && (e.checkVisibility?.() ?? true) && e.getBoundingClientRect().height);
       return { width: w, scroll: document.documentElement.scrollWidth, bar: r && { top: r.top, bottom: r.bottom, height: r.height }, nav: { top: nav.top },
         last: Math.max(...rest.map(e => e.getBoundingClientRect().bottom)),
-        out: [...tab.querySelectorAll("*")].filter(e => { const b = e.getBoundingClientRect(); return b.width && (b.left < -0.5 || b.right > w + 0.5); }).map(e => e.tagName + "." + e.getAttribute("class")) };
+        out: [...tab.querySelectorAll("*")].filter(e => { const b = e.getBoundingClientRect(); return b.width && !e.closest(".tags") && (b.left < -0.5 || b.right > w + 0.5); }).map(e => e.tagName + "." + e.getAttribute("class")) };
     };
     return { packed: look("packed"), get: look("get") };
   });

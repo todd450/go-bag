@@ -15,7 +15,7 @@ const segs = html => [...html.matchAll(/<i class="(\w*)"><\/i>/g)].map(m => m[1]
 test("the way in is in the header, on every tab, an everyday button that saves nothing", () => {
   const html = fs.readFileSync(PAGE, "utf8");
   const header = html.match(/<header class="top">[\s\S]*?<\/header>/)[0];
-  assert.match(header, /<button type="button" class="btn sm go-open" id="go-open" data-act="goOpen" aria-label="Go: an emergency, one step at a time">/);
+  assert.match(header, /<button type="button" class="btn ghost go-open" id="go-open" data-act="goOpen" aria-label="Leaving now: an emergency, one step at a time">Leaving now</);
   const app = load({ fixture: "tests/household" }), before = app.run("JSON.stringify([S.kits, S.items, S.plan, S.profile])");
   app.run(`ACT.goOpen(); ACT.goPick({ dataset: { id: "housefire" } }); ACT.goNext(); ACT.goSkip(); ACT.goClose()`);
   assert.equal(app.run("JSON.stringify([S.kits, S.items, S.plan, S.profile])"), before);

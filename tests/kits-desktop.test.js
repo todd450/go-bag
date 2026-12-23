@@ -42,7 +42,7 @@ async function measure(fixture, width, expr) {
 
 // The kit cards before and after the form opens, the form, and the empty state's sentence
 const ADD_FORM = `S.addKit = false; render();
-  const cards = () => [...document.querySelectorAll(".kits-list .tag")].map(box);
+  const cards = () => [...document.querySelectorAll(".kits-list .tag[data-id]")].map(box);
   const before = cards();
   S.addKit = true; render();
   const form = document.querySelector(".kits-list > form"), none = document.querySelector(".kits-list p");

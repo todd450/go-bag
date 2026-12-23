@@ -46,7 +46,7 @@ async function onPage(fixture, width, hash, steps) {
 
 // The header score's opacity, and where the ring and the header end, after scrolling to y and letting a frame draw
 const SCORE = y => `new Promise(ok => { scrollTo(0, ${y}); requestAnimationFrame(() => requestAnimationFrame(() => {
-  const s = document.querySelector("#hdr-score"), ring = document.querySelector(".sum-score .ring"), top = document.querySelector(".top").getBoundingClientRect();
+  const s = document.querySelector("#hdr-score"), ring = document.querySelector(".sum-score .score"), top = document.querySelector(".top").getBoundingClientRect();
   const r = ring.getBoundingClientRect();
   ok({ opacity: +getComputedStyle(s).opacity, text: s.textContent, ringTop: r.top, ring: r.bottom, header: top.bottom, tall: top.height, y: scrollY });
 })); })`;
@@ -139,7 +139,7 @@ for (const fixture of ["tests/household", "fixtures/empty-and-one/big-household"
       assert.ok(r.rows.length, "there are cards");
       r.rows.forEach((row, i) => {
         assert.ok(row.length <= 2, `row ${i + 1} holds ${row.length} cards`);
-        const wide = row.reduce((a, c) => a + c.w, 0) + (row.length - 1) * 10;
+        const wide = row.reduce((a, c) => a + c.w, 0) + (row.length - 1) * 20;
         assert.ok(Math.abs(wide - r.width) <= 1, `row ${i + 1}: its ${row.length} card(s) span ${wide}px of the row's ${r.width}px`);
         if (row.length === 2) {
           assert.ok(Math.abs(row[0].w - row[1].w) <= 1, `row ${i + 1}: both cards are equally wide (${row[0].w}, ${row[1].w})`);
@@ -252,43 +252,5 @@ test("on a phone an emergency's cost shows just the amount, with the words kept 
       } else assert.ok(r.w > 40 && r.past > 40, `${width}px: the words show after the amount (${r.w}px wide, ${r.past}px past it)`);
     }
     assert.ok(await ev(`document.documentElement.scrollWidth <= innerWidth`), `${width}px: the page doesn't scroll sideways`);
-  });
-});
-
-// Photos as the hero (the founder, 11 Nov 2026): a kit with a photo leads its card with it, an item's own picture
-// fills the top of its tile, and the photo prompt sits above Contents.
-test("a kit's photo runs across the top of its card, clear of its name and score, and an item's picture is wider than an icon", { skip }, async () => {
-  for (const width of [390, 1440]) await onPage("tests/household", width, "kits", async ev => {
-    await ev(`(() => { const k = S.kits.find(k => k.id === "go"); k.photos = ["p1"]; S.openKit = "go"; S.items.find(i => i.kitId === "go").thumb = "t1"; render();
-      // The test page has no photo store, so give each picture something that loads before the missing one fails
-      document.querySelectorAll('img[src^="/_blob/"]').forEach(i => { i.src = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="; }); })()`);
-    const c = JSON.parse(await ev(`JSON.stringify((() => { const b = e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width, h: r.height }; };
-      const card = document.querySelector(".tag.ph"), plain = document.querySelector(".tag:not(.ph)");
-      return { card: b(card), img: b(card.querySelector(".tag-img")), name: b((r => (r.selectNodeContents(card.querySelector("b")), r))(document.createRange())), pct: b(card.querySelector(".tag-pct")),
-        plainImg: b(plain.querySelector(".tag-img")), pic: b(document.querySelector(".fl-pic")), icon: b(document.querySelector(".fl-tile .ic")), tile: b(document.querySelector(".fl-pic").closest(".fl-tile")),
-        prompt: b(document.querySelector('[data-drop="photos"]')), zone: b(document.querySelector(".fl-zone")), wide: document.documentElement.scrollWidth <= innerWidth }; })())`));
-    assert.ok(Math.abs(c.img.w - c.card.w) <= 3 && c.img.t - c.card.t <= 2, `${width}px: the photo spans the card's top (${c.img.w} of ${c.card.w})`);
-    assert.ok(c.img.h >= 80, `${width}px: the photo is ${c.img.h}px tall`);
-    assert.ok(c.name.t >= c.img.b && c.pct.t >= c.img.b && c.pct.b <= c.card.b, `${width}px: the name and score sit under the photo, inside the card`);
-    assert.ok(c.name.r <= c.pct.l, `${width}px: the name stops before the score`);
-    assert.equal(c.plainImg.w, 48, `${width}px: a kit with no photo keeps its small icon`);
-    assert.ok(c.pic.w > c.icon.w * 2 && c.pic.r <= c.tile.r && c.pic.l >= c.tile.l, `${width}px: an item's picture is ${c.pic.w}px wide, inside its tile`);
-    assert.ok(c.prompt.b <= c.zone.t, `${width}px: the photo prompt is above the contents`);
-    assert.ok(c.wide, `${width}px: the page doesn't scroll sideways`);
-  });
-});
-
-test("a kit's photo that won't load gives way to the kit's icon card, not an empty band", { skip }, async () => {
-  await onPage("tests/household", 390, "kits", async ev => {
-    // No photo store on the test page, so this photo really does fail to load
-    await ev(`(() => { S.kits.find(k => k.id === "go").photos = ["p1"]; render(); })()`);
-    let c;
-    for (let n = 0; n < 40; n++) {
-      c = JSON.parse(await ev(`JSON.stringify({ ph: document.querySelectorAll(".tag.ph").length, imgs: document.querySelectorAll(".tag-img img").length,
-        w: document.querySelector('.tag[data-id="go"] .tag-img').getBoundingClientRect().width, icon: !!document.querySelector('.tag[data-id="go"] .tag-img svg'), bad: [...S.badPics] })`));
-      if (!c.ph) break;
-      await new Promise(r => setTimeout(r, 50));
-    }
-    assert.deepEqual(c, { ph: 0, imgs: 0, w: 48, icon: true, bad: ["p1"] });
   });
 });

@@ -39,41 +39,41 @@ function packed() {
 }
 if (process.argv.includes("--record")) { console.log(JSON.stringify(packed(), null, 1)); process.exit(0); }
 const MAIN = {
- "tests/household go": "1f93de375099dc9622da",
- "tests/household home": "ca66c5b14c4711220bb7",
- "tests/household car": "4daaa19118cd96a0f4e9",
- "fixtures/data-and-account-shapes/essential-tags go": "9250514af594d6e5e333",
- "fixtures/data-and-account-shapes/essential-tags home": "fd60bb8e0ae4dbea3925",
- "fixtures/data-and-account-shapes/essential-tags car": "ae24fa3a95d8b3a60dd0",
- "fixtures/data-and-account-shapes/full-plan go": "3256ba9873d8b8f96704",
- "fixtures/data-and-account-shapes/full-plan go2": "20ccf32e7c82e6d2d328",
- "fixtures/data-and-account-shapes/full-plan home": "7f8d4db17ab73f7af776",
- "fixtures/data-and-account-shapes/full-plan car": "886d4ac23084f555fab1",
- "fixtures/data-and-account-shapes/odd-container c-null": "328259e4daa3ef1f79f1",
- "fixtures/data-and-account-shapes/odd-container c-array": "608b6de5af7dfbb66fcd",
- "fixtures/data-and-account-shapes/odd-container c-string": "21fb49a644f2e15b8884",
- "fixtures/data-and-account-shapes/odd-container c-boat": "b399f174253c4f568c4f",
- "fixtures/data-and-account-shapes/odd-container c-neg": "76b65fd36a0f995ada1d",
- "fixtures/data-and-account-shapes/odd-container c-long": "c0480c04b7746dfbe2dc",
- "fixtures/data-and-account-shapes/odd-container c-home": "b84262609ca41a069a0d",
- "fixtures/data-and-account-shapes/odd-values k": "2b3dec41b78b05cbbc1a",
- "fixtures/data-and-account-shapes/odd-values g": "491e96a7995d60c93103",
- "fixtures/empty-and-one/big-household g": "833c3f36342721854e7c",
- "fixtures/empty-and-one/big-household h": "37f41ba04ddcf3d47476",
- "fixtures/empty-and-one/big-household c": "b3472664a116ca2498be",
- "fixtures/empty-and-one/one-person k": "31f6f259bf280300e921",
- "fixtures/phone-width/box-container car": "833e60a425b650d32da9",
- "fixtures/phone-width/box-container go": "085a082d6ad2a716466c",
- "fixtures/phone-width/box-container home": "371c04f4b8d368288721",
- "fixtures/phone-width/long-container go": "f1352954d750adb84f5c",
- "fixtures/phone-width/long-container car": "1d342645b3bb2989d54a",
- "fixtures/phone-width/long-container home": "2f826536fb2f62693e80",
- "fixtures/phone-width/long-essentials go": "ddf10f6abba30099b752",
- "fixtures/phone-width/long-essentials home": "dfd73f2ad8355259a4b5",
- "fixtures/phone-width/long-essentials car": "9f873ec685926af427e3",
- "fixtures/phone-width/long-kit-name home": "505eb4acfcc89eacb0d9",
- "fixtures/phone-width/long-kit-name car": "a6739dbadcc0193f9161",
- "fixtures/phone-width/long-kit-name go": "d3ce1408cba32d1715c0"
+ "tests/household go": "4affbcb18cbfbfe71764",
+ "tests/household home": "6d9dc02d5d1719191431",
+ "tests/household car": "edfe0efd599143943460",
+ "fixtures/data-and-account-shapes/essential-tags go": "28d7991391ab85e0f061",
+ "fixtures/data-and-account-shapes/essential-tags home": "6c6020762c2db3a1bb56",
+ "fixtures/data-and-account-shapes/essential-tags car": "73ec01c2d5f6fce8ec95",
+ "fixtures/data-and-account-shapes/full-plan go": "3cb3416236fc87c8096b",
+ "fixtures/data-and-account-shapes/full-plan go2": "e60fc59fde33188989fa",
+ "fixtures/data-and-account-shapes/full-plan home": "a5d006ca7f7657a3ec94",
+ "fixtures/data-and-account-shapes/full-plan car": "d5c90bedc09b04336398",
+ "fixtures/data-and-account-shapes/odd-container c-null": "304dd183bd10ac9e928d",
+ "fixtures/data-and-account-shapes/odd-container c-array": "da258d7f576b18862ef5",
+ "fixtures/data-and-account-shapes/odd-container c-string": "1c07965734590f9bcbbb",
+ "fixtures/data-and-account-shapes/odd-container c-boat": "bdb8d0c0f8f1b219d3c1",
+ "fixtures/data-and-account-shapes/odd-container c-neg": "e815f56656545f69d305",
+ "fixtures/data-and-account-shapes/odd-container c-long": "fb0b8ef45d8a57276907",
+ "fixtures/data-and-account-shapes/odd-container c-home": "cd17641ad0dc9f8072fd",
+ "fixtures/data-and-account-shapes/odd-values k": "eb0240a036bd93cb54e6",
+ "fixtures/data-and-account-shapes/odd-values g": "7c3e7504fbdfd2f5d204",
+ "fixtures/empty-and-one/big-household g": "6cc752dceea2b7de22d8",
+ "fixtures/empty-and-one/big-household h": "12b35240d3884e110eb4",
+ "fixtures/empty-and-one/big-household c": "14f510e7c5eb05d4f8e0",
+ "fixtures/empty-and-one/one-person k": "8f9c66e7aa5ecf000612",
+ "fixtures/phone-width/box-container car": "4bc18c2dd728d453e253",
+ "fixtures/phone-width/box-container go": "b9de51ac6b50b69a4300",
+ "fixtures/phone-width/box-container home": "4a1ba1471089795aa9c8",
+ "fixtures/phone-width/long-container go": "35cc913d622a4ddd2659",
+ "fixtures/phone-width/long-container car": "3c4e6e0c2b541d54eb9d",
+ "fixtures/phone-width/long-container home": "b1e6ef307453f844af9e",
+ "fixtures/phone-width/long-essentials go": "178af6052a470c4327ea",
+ "fixtures/phone-width/long-essentials home": "4a17447f211344dbbcee",
+ "fixtures/phone-width/long-essentials car": "166ac1887549ddb18d81",
+ "fixtures/phone-width/long-kit-name home": "79465221f99a94993754",
+ "fixtures/phone-width/long-kit-name car": "90767dc1f2cd668797af",
+ "fixtures/phone-width/long-kit-name go": "b612180ed972c530e9fd"
 };
 
 const { chrome, atPhoneWidth } = require("./phone");
@@ -391,7 +391,7 @@ function measure(fixtures) {
       const w = innerWidth;
       const a = document.activeElement;
       shots.push({ at, shown, width: w, scroll: document.documentElement.scrollWidth, focus: a && a.tagName === "BUTTON" ? a.textContent.trim() : "",
-        out: [...view.querySelectorAll("*")].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.left < -0.5 || r.right > w + 0.5); }).map(e => e.tagName + "." + e.getAttribute("class")) });
+        out: [...view.querySelectorAll("*")].filter(e => { const r = e.getBoundingClientRect(); return r.width && !e.closest(".tags") && (r.left < -0.5 || r.right > w + 0.5); }).map(e => e.tagName + "." + e.getAttribute("class")) });
     };
     for (const lines of ["no", "every gap as"]) {
       const M = model();

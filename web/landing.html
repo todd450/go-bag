@@ -13,7 +13,7 @@
 try { document.addEventListener("DOMContentLoaded", function () { var f = document.querySelector('link[rel="stylesheet"][media="print"]'); if (f) { var on = function () { f.media = "all"; }; if (f.sheet) on(); else f.addEventListener("load", on); } }); } catch (e) {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@700&display=swap" media="print">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" media="print">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
@@ -22,7 +22,7 @@ try { document.addEventListener("DOMContentLoaded", function () { var f = docume
 /*@tokens*/
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
 h2 { font-size: 1.2rem; letter-spacing: -.015em; }
 h3 { font-size: 1.05rem; }
 p { margin: 0; }
@@ -35,77 +35,63 @@ a { color: var(--ink); text-underline-offset: 2px; overflow-wrap: anywhere; }
 .eyebrow { font-size: .8rem; font-weight: 500; color: var(--ink-2); }
 .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 20px 24px; min-width: 0; }
+.panel { border-top: 1px solid var(--rule); padding: 24px 0 0; min-width: 0; }
 .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; max-width: 100%; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: .9rem; text-align: center; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; transition: background-color .15s, border-color .15s; }
 .btn:hover { background: color-mix(in srgb, var(--accent) 86%, var(--paper)); }
-.btn.ghost { background: var(--card); color: var(--ink); border-color: var(--rule-2); }
-.btn.ghost:hover { border-color: var(--ink); background: var(--card); }
+.btn.ghost { background: none; color: var(--ink); border-color: var(--rule-2); }
+.btn.ghost:hover { border-color: var(--ink); background: none; }
 .btn.sm { min-height: 32px; padding: 4px 14px; font-size: .82rem; }
 
 /* Top bar, like the app's */
-.top { background: var(--card); border-bottom: 1px solid var(--rule); }
+.top { background: var(--paper); border-bottom: 1px solid var(--rule); }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
 /* The wordmark, as in the app: "Go [logo] Bag" */
-.brand { font-family: var(--f-mark); display: flex; align-items: center; gap: .22em; min-width: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
-.brand .go { color: var(--brand); }
+.brand { display: flex; align-items: center; gap: .22em; min-width: 0; font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
 .brand .logo { width: 28px; height: 28px; flex: none; margin-top: -.12em; }
 .brand .logo svg { display: block; width: 100%; height: 100%; }
 .top-in .btn { flex: none; }
 
-/* Hero: text, then the Readiness still */
+/* Hero: text, then the app's walk to the door */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 48px; align-items: center; padding-block: 56px 48px; }
 .hero-t { display: grid; gap: 18px; max-width: 34rem; min-width: 0; }
-.hero-t h1 { font-size: 2rem; }
+.hero-t h1 { font-size: 2.6rem; line-height: 1.12; letter-spacing: -.02em; }
 .hero-t .lead { color: var(--ink-2); max-width: 46ch; }
 
-/* The still: the app's Readiness panel, drawn. Nothing in it can be pressed. */
-.still { margin: 0; display: grid; gap: 10px; min-width: 0; container-type: inline-size; }
-.still .panel { pointer-events: none; user-select: none; }
-.nx { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px 28px; }
-.nx-score { display: grid; gap: 8px; align-content: start; justify-items: start; border-right: 1px solid var(--rule); padding-right: 24px; }
-.nx-steps { display: grid; gap: 4px; align-content: start; min-width: 0; }
-.nx-steps .acts { margin-top: 10px; }
-.ring { position: relative; width: 132px; height: 132px; }
-.ring svg { display: block; width: 100%; height: 100%; transform: rotate(-90deg); }
-.ring circle { fill: none; stroke-width: 11; }
-.ring .trk { stroke: var(--rule); }
-.ring .val { stroke: var(--meter); stroke-linecap: round; }
-.score { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.score .num { font-family: var(--f-display); font-size: 2.6rem; font-weight: 600; font-variation-settings: "SOFT" 60; font-variant-numeric: lining-nums; line-height: .9; letter-spacing: -.02em; }
-.score .of { font-size: .78rem; color: var(--ink-2); }
-.band { display: inline-flex; align-items: center; justify-self: start; font-size: .78rem; font-weight: 600; white-space: nowrap; background: var(--paper); border-radius: 999px; padding: 2px 10px; }
-.acts { display: grid; }
-.act { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 6px 14px; align-items: start; padding: 14px 0; border-top: 1px solid var(--rule); }
-.act-n { width: 40px; height: 40px; border-radius: 12px; background: var(--paper); color: var(--ink); display: grid; place-items: center; }
-.act-n .ic { width: 20px; height: 20px; }
-.act-b { display: grid; gap: 2px; min-width: 0; }
-.act-b b { font-size: 1rem; font-weight: 600; }
-.act-do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 2px; }
+/* The still: the app's Ready tab, drawn. Nothing in it can be pressed. */
+.still { margin: 0; display: grid; gap: 22px; min-width: 0; }
+.scene { position: relative; height: 386px; overflow: hidden; border-radius: 20px; background: linear-gradient(var(--wall) calc(100% - 68px), var(--floor) 0); }
+.scene::before { content: ""; position: absolute; inset: 0 0 68px; background: radial-gradient(circle 230px at calc(100% - 98px) calc(100% - 99px), color-mix(in srgb, var(--light) calc(var(--glow) * 100%), transparent), transparent); }
+.score { position: absolute; left: 28px; top: 20px; z-index: 1; display: flex; align-items: baseline; gap: 10px; }
+.score .num { font-size: 5.2rem; font-weight: 300; line-height: 1; letter-spacing: -.05em; }
+.score .of { font-size: 1.15rem; color: var(--ink-2); }
+.walk-door { position: absolute; right: 40px; bottom: 0; width: 390px; height: 386px; }
+.walk-door .lt { fill: var(--light); } .walk-door .kn { fill: var(--knob); }
+.walk-door .b0 { stop-color: var(--light); stop-opacity: var(--beam); } .walk-door .b1 { stop-color: var(--light); stop-opacity: 0; }
+.walk-door .d0 { stop-color: var(--door); } .walk-door .d1 { stop-color: var(--door-2); }
+.walk-bag { position: absolute; bottom: 67px; width: 66px; height: 94px; margin-left: -33px; stroke-linecap: round; stroke-linejoin: round; }
+.walk-bag .ln { fill: none; stroke: var(--flap); } .walk-bag .fl { fill: var(--flap); } .walk-bag .bd { fill: var(--meter); } .walk-bag .cr { fill: var(--cross); stroke: var(--cross); }
+.walk-bag.ghost { opacity: .13; } .walk-bag.ghost .bd { fill: var(--flap); } .walk-bag.ghost .cr { display: none; }
+.nx { display: grid; gap: 4px; }
+.nx h2 { font-size: 1.6rem; }
+.nx .btn { justify-self: start; margin-top: 12px; pointer-events: none; }
 .gain { color: var(--good); font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-@container (max-width: 680px) {
-  .act { grid-template-columns: 40px minmax(0, 1fr); }
-  .act-do { grid-column: 2; }
-}
-@container (max-width: 520px) {
-  .nx { grid-template-columns: minmax(0, 1fr); }
-  .nx-score { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 16px; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 4px 20px; }
-  .nx-score > .eyebrow { grid-column: 1 / -1; }
-  .nx-score .ring { grid-column: 1; grid-row: 2 / span 2; width: 112px; height: 112px; }
-  .nx-score .band { grid-column: 2; align-self: end; }
-  .nx-score > .small { grid-column: 2; align-self: start; }
-}
+.act { display: grid; gap: 6px 14px; align-items: start; border-top: 1px solid var(--rule); }
+.act-n { color: var(--ink); display: grid; place-items: center; }
+.act-b { display: grid; gap: 2px; min-width: 0; }
+.act-b b { font-weight: 500; }
+.act-do { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 2px; }
 
 /* Three steps */
 .sec { padding-block: 40px; display: grid; gap: 20px; }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.step { display: grid; gap: 12px; grid-template-rows: 1fr auto auto; }
-.pic { border: 1px solid var(--rule); border-radius: 12px; padding: 12px; min-height: 196px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.step { display: grid; gap: 12px; grid-row: span 3; grid-template-rows: subgrid; }
+.pic { border-radius: 16px; background: var(--wash); padding: 16px; min-height: 212px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .step h3 { display: flex; gap: 10px; align-items: baseline; }
-.step h3 .n { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: var(--ink); color: var(--card); font-size: .82rem; flex: none; transform: translateY(-1px); }
+.step h3 .n { color: var(--ink-2); font-weight: 400; flex: none; }
 .fl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.fl-tile { display: flex; flex-direction: column; gap: 1px; min-width: 0; min-height: 76px; padding: 8px 5px 6px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); font-size: .72rem; line-height: 1.25; }
+.fl-tile { display: flex; flex-direction: column; gap: 1px; min-width: 0; min-height: 76px; padding: 8px 5px 6px; border: 1px solid transparent; border-radius: 12px; background: var(--card); font-size: .72rem; line-height: 1.25; }
 .fl-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 4px; margin-bottom: 3px; }
 .fl-tile .ic { width: 22px; height: 22px; color: var(--ink-2); }
 .fl-name { overflow-wrap: anywhere; font-weight: 500; }
@@ -118,14 +104,14 @@ a { color: var(--ink); text-underline-offset: 2px; overflow-wrap: anywhere; }
 .kit-row:last-child { border-bottom: 0; }
 .kr-n { display: flex; gap: 10px; align-items: center; min-width: 0; }
 .kr-n > span { display: grid; min-width: 0; }
-.kr-n b { font-weight: 600; overflow-wrap: anywhere; }
+.kr-n b { font-weight: 500; overflow-wrap: anywhere; }
 .kr-n .ic { color: var(--ink-2); }
-.kr-p { font-weight: 700; text-align: right; }
+.kr-p { font-size: 1.1rem; font-weight: 300; text-align: right; }
 .bar { height: 6px; background: var(--rule); border-radius: 999px; overflow: hidden; }
 .bar > span { display: block; height: 100%; background: var(--meter); border-radius: 999px; }
 .act.mini { grid-template-columns: 32px minmax(0, 1fr); padding: 10px 0; }
 .act.mini:first-child { border-top: 0; }
-.act.mini .act-n { width: 32px; height: 32px; border-radius: 10px; }
+.act.mini .act-n { width: 32px; height: 32px; }
 .act.mini .act-n .ic { width: 18px; height: 18px; }
 .act.mini .act-b b { font-size: .9rem; }
 .act.mini .act-do { grid-column: 2; }
@@ -143,8 +129,11 @@ footer { padding-block: 8px 48px; display: grid; gap: 14px; justify-items: start
 }
 @media (min-width: 561px) and (max-width: 860px) { .fl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 560px) {
-  .panel { padding: 16px; border-radius: 14px; }
-  .hero-t h1 { font-size: 1.6rem; }
+  .scene { margin-inline: -16px; border-radius: 0; }
+  .walk-door { right: 0; }
+  .scene::before { background: radial-gradient(circle 230px at calc(100% - 58px) calc(100% - 99px), color-mix(in srgb, var(--light) calc(var(--glow) * 100%), transparent), transparent); }
+  .score { left: 16px; }
+  .hero-t h1 { font-size: 2rem; }
   .top-in { padding-block: 10px; }
   .brand { font-size: 1rem; }
   .hero-t .row .btn, footer .row .btn { flex: 1 1 auto; }
@@ -168,24 +157,17 @@ footer { padding-block: 8px 48px; display: grid; gap: 14px; justify-items: start
   </div>
 
   <figure class="still">
-    <div class="panel nx">
-      <div class="nx-score">
-        <p class="eyebrow">Household readiness</p>
-        <div class="ring" role="img" aria-label="Readiness 17 out of 100"><svg viewBox="0 0 132 132" aria-hidden="true"><circle class="trk" cx="66" cy="66" r="56"/><circle class="val" cx="66" cy="66" r="56" pathLength="100" stroke-dasharray="17 100"/></svg>
-          <div class="score" aria-hidden="true"><span class="num">17</span><span class="of">of 100</span></div></div>
-        <span class="band">Low</span>
-        <p class="mono small muted">5&nbsp;people · 1&nbsp;pet · 3&nbsp;kits</p>
-      </div>
-      <div class="nx-steps">
-        <p class="eyebrow">Next steps</p>
-        <h2>Your next steps</h2>
-        <p class="small muted">Adding the supply below takes readiness from 17 to 31.</p>
-        <ol class="acts">
-          <li class="act"><span class="act-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M7 12h2.5l1.2-2 2 4 1.3-2H17"/></svg></span><span class="act-b"><b>CPR &amp; airway: add 1</b><span class="small muted">Such as CPR face shield or pocket mask, AED.</span></span><span class="act-do"><span class="gain">+14</span><span class="btn ghost sm" aria-hidden="true">Add to list</span></span></li>
-          <li class="act"><span class="act-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5"/></svg></span><span class="act-b"><b>Pick a meeting place and an out-of-area contact</b><span class="small muted">Two minutes now saves a frantic search later.</span></span><span class="act-do"><span class="btn ghost sm" aria-hidden="true">Open plan</span></span></li>
-        </ol>
-        <p class="small muted">39 more gaps after these.</p>
-      </div>
+    <div class="scene">
+      <div class="score" role="img" aria-label="Readiness 17 out of 100"><span class="num">17</span> <span class="of">of 100 ready</span></div>
+      <!--@door-->
+      <svg class="walk-bag ghost" style="left:39%" viewBox="16 0 66 94" aria-hidden="true"><!--@bag--></svg>
+      <svg class="walk-bag" style="left:24%" viewBox="16 0 66 94" aria-hidden="true"><!--@bag--></svg>
+    </div>
+    <div class="nx">
+      <p class="eyebrow">Next step, <span class="gain">+14 pts</span></p>
+      <h2>Get CPR &amp; airway</h2>
+      <p class="muted">Such as a CPR face shield or pocket mask, or an AED.</p>
+      <p class="mono small muted">Low · 5&nbsp;people · 1&nbsp;pet · 3&nbsp;kits · 39 more gaps after this one</p>
     </div>
     <figcaption class="small muted">A made-up family of five in Springfield, Oregon. Adding one supply takes them from 17 to 31.</figcaption>
   </figure>
@@ -194,7 +176,7 @@ footer { padding-block: 8px 48px; display: grid; gap: 14px; justify-items: start
 <section class="wrap sec" aria-labelledby="steps-h">
   <h2 id="steps-h">Three steps</h2>
   <div class="steps">
-    <div class="panel step">
+    <div class="step">
       <div class="pic" aria-hidden="true">
         <p class="eyebrow">Hall closet go-bag</p>
         <ul class="fl-grid">
@@ -206,7 +188,7 @@ footer { padding-block: 8px 48px; display: grid; gap: 14px; justify-items: start
       <h3><span class="n">1</span>Photograph your kits</h3>
       <p class="muted">Claude reads the photo and lists what's there.</p>
     </div>
-    <div class="panel step">
+    <div class="step">
       <div class="pic">
         <div class="kit-row"><span class="kr-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9a5 5 0 0 1 10 0v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM10 4.5V4a2 2 0 0 1 4 0v.5M9.5 14h5v3h-5z"/></svg><span><b>Hall closet go-bag</b><span class="small muted">72-hour go-bag</span></span></span><span class="bar" aria-hidden="true"><span style="width:6%"></span></span><span class="kr-p mono">6%</span></div>
         <div class="kit-row"><span class="kr-n"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg><span><b>Basement bin</b><span class="small muted">2-week home supply</span></span></span><span class="bar" aria-hidden="true"><span style="width:1%"></span></span><span class="kr-p mono">1%</span></div>
@@ -215,7 +197,7 @@ footer { padding-block: 8px 48px; display: grid; gap: 14px; justify-items: start
       <h3><span class="n">2</span>See your gaps</h3>
       <p class="muted">Scored for your household, your town and the emergencies you care about.</p>
     </div>
-    <div class="panel step">
+    <div class="step">
       <div class="pic" aria-hidden="true">
         <div class="act mini"><span class="act-n"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M7 12h2.5l1.2-2 2 4 1.3-2H17"/></svg></span><span class="act-b"><b>CPR &amp; airway</b><span class="small muted">CPR face shield or pocket mask, AED</span></span><span class="act-do"><span class="gain">+14</span><span class="btn ghost sm">Add to list</span></span></div>
         <div class="act mini"><span class="act-n"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg></span><span class="act-b"><b>CO alarm</b><span class="small muted">Battery or plug-in carbon monoxide alarm</span></span><span class="act-do"><span class="gain">+8</span><span class="btn ghost sm">Add to list</span></span></div>

@@ -24,7 +24,7 @@ test("an example kit holding your own items is no longer shown as an example", (
   const { run, json } = startedFromExamples();
   assert.deepEqual(json("S.kits.filter(isExampleKit).map(k => k.id)"), ["excar"]);
   run(`S.view = "kits"; S.openKit = "exgo";`);
-  const tags = run("viewKits(model())").match(/<span class="mono">[^<]*<\/span><b>[^<]*/g);
+  const tags = run("viewKits(model())").match(/<button class="tag"[\s\S]*?<\/button>/g);
   assert.ok(tags.some(t => t.includes("Hall closet go-bag") && !t.includes("EXAMPLE")));
   assert.ok(tags.some(t => t.includes("Trunk kit") && t.includes("EXAMPLE")));
 });

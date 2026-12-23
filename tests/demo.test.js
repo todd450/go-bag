@@ -39,7 +39,7 @@ test("the household is partway ready, with a next step worth taking and one thin
   assert.ok(M.overall >= 40 && M.overall < 75, `Partway, not ${M.overall}`);
   assert.ok(M.kits.every(s => s > 0), "no empty kit");
   assert.deepEqual([...new Set(M.exp)].sort(), ["expired", "soon"], "one of each to show");
-  assert.match(app.json("nextStep(model())").d, /^\+[5-9] pts/, "the next step is worth points");
+  assert.ok(app.json("nextStep(model())").gain >= 5, "the next step is worth points");
   for (const v of app.json("VIEWS")) assert.doesNotThrow(() => app.run(`S.view = "${v}"; render()`), v);
 });
 
@@ -80,14 +80,14 @@ test("in a browser it opens on the household, and taking the next step raises th
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "go-bag-demo-"));
   try {
     const probe = `<script>addEventListener("load", () => setTimeout(async () => {
-      const box = q => document.querySelector(q).getBoundingClientRect(), mid = r => [r.left + r.width / 2, r.top + r.height / 2];
-      const a = mid(box("#next-step .plate")), b = mid(box("#next-step .plate svg"));
-      const out = { off: Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])), before: model().overall, text: document.querySelector("#v-overview").textContent };
+      window.requestAnimationFrame = f => setTimeout(() => f(performance.now()), 16); // --dump-dom's clock draws no frames
+      const bag = () => { const r = document.querySelector(".walk-bag:not(.ghost)").getBoundingClientRect(); return r.left; };
+      const out = { bagBefore: bag(), before: model().overall, text: document.querySelector("#v-overview").textContent };
       const wait = () => new Promise(r => setTimeout(r, 200));
       document.querySelector('[data-act="shopAdd"]').click(); await wait();
       const line = shopItems()[0]; out.line = !!line;
       await db.doc("items/new").set(itemFromShop(line, "home")); await wait();
-      out.after = model().overall; out.wide = document.documentElement.scrollWidth - innerWidth;
+      out.after = model().overall; await new Promise(r => setTimeout(r, 900)); out.bagAfter = bag(); out.wide = document.documentElement.scrollWidth - innerWidth;
       out.head = document.querySelector('.top').getBoundingClientRect().left;
       S.view = "kits"; render(); document.querySelector('[data-act="pickPhotos"]').click(); await wait();
       out.toast = document.querySelector("#toast-msg").textContent;
@@ -110,7 +110,7 @@ test("in a browser it opens on the household, and taking the next step raises th
     assert.ok(out.after > out.before, `${out.before} to ${out.after}`);
     assert.ok(out.wide <= 0, "nothing scrolls sideways");
     assert.equal(out.head, 0, "the header reaches the edge of the screen");
-    assert.ok(out.off < 1, `the next step's icon is centred in its plate, not ${out.off}px off`);
+    assert.ok(out.bagAfter > out.bagBefore + 3, `the bag walked nearer the door (${out.bagBefore} to ${out.bagAfter})`);
     assert.match(out.text, /CPR & airway/); assert.doesNotMatch(out.text, /cpr & airway/);
     assert.match(out.toast, /your own account/);
     assert.deepEqual(out.bar, ["visible", "hidden"], "the bar's link can't take focus behind Go");

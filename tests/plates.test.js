@@ -70,7 +70,7 @@ test("a strip collapses packed plates first, then the gaps that don't fit, so a 
   }
 });
 
-test("Readiness: each kit row has its strip, every plate named, and the only next-step plate is in the panel", () => {
+test("Readiness: each kit row has its strip, every plate named", () => {
   const app = load({ fixture: "tests/household" });
   app.run(`S.canWrite = true; S.view = "overview"`);
   const html = app.run("viewOverview(model())");
@@ -80,13 +80,10 @@ test("Readiness: each kit row has its strip, every plate named, and the only nex
     const plates = [...body.matchAll(/<span class="plate (\w+) p28" role="img" aria-label="([^"]+)">/g)];
     assert.equal(plates.length, +g + +p);
     for (const [, s, label] of plates) assert.match(label, /^.+: (packed|expiring soon|short|expired|to get)$/, s);
-    assert.ok(!body.includes("plate next"), "a strip shows the next step's line as it otherwise would be");
   }
-  assert.equal(html.match(/class="plate next/g)?.length, 1, "one next-step plate on the screen");
-  assert.match(html, /id="next-step" aria-labelledby="next-h"><span class="plate next p40" role="img" aria-label="CPR &amp; airway: next step">/);
 });
 
-test("a next step that isn't a gap (add a kit, finish the plan) has no plate", () => {
+test("with no kits there are no plates", () => {
   const app = load({ fixture: "tests/household" });
   app.run(`S.canWrite = true; S.kits = []; S.items = []`);
   assert.doesNotMatch(app.run("viewOverview(model())"), /class="plate/);
@@ -111,12 +108,11 @@ test("a flat-lay item takes its own status, said in its button's label or, for a
   }
 });
 
-test("plates follow DESIGN.md: radius a quarter of the side, 1.5px edges, 2px for the next step, and never persimmon", () => {
+test("plates follow DESIGN.md: radius a quarter of the side, 1.5px edges, and never persimmon", () => {
   const css = fs.readFileSync(PAGE, "utf8").match(/<style>([\s\S]*?)<\/style>/)[1];
   const rules = css.split("\n").filter(l => /^\s*\.plate\b/.test(l)).join("\n");
   assert.match(rules, /\.plate \{[^}]*width: 28px; height: 28px; border: 1\.5px solid var\(--ink-2\); border-radius: 7px;/);
-  for (const [s, r] of [[40, 10], [48, 12], [20, 5]]) assert.match(rules, new RegExp(`\\.plate\\.p${s} \\{ width: ${s}px; height: ${s}px; border-radius: ${r}px; \\}`));
-  assert.match(rules, /\.plate\.next \{ border: 2px solid var\(--brand\); color: var\(--brand\); \}/);
+  for (const [s, r] of [[48, 12], [20, 5]]) assert.match(rules, new RegExp(`\\.plate\\.p${s} \\{ width: ${s}px; height: ${s}px; border-radius: ${r}px; \\}`));
   assert.match(rules, /\.plate\.get, \.plate\.uncounted, \.plate\.none \{ border-style: dashed; \}/);
   assert.match(rules, /\.plate \.ic \{ width: 60%; height: 60%; stroke-width: 1\.7; \}/);
   assert.match(rules, /\.plate\.p20 \.ic \{ stroke-width: 2\.4; \}/);

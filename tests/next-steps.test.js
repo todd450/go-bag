@@ -13,11 +13,12 @@ test("the next best step is the gap worth the most points, then the line worth t
   const best = app.json(`(() => { const M = model(); return splitListed(M.gaps).off.map(g => [gapName(g), gapGain(M, g)]).sort((a, b) => b[1] - a[1])[0]; })()`);
   let s = step(app);
   assert.equal(s.t, `Get ${best[0]}`);
-  assert.match(s.d, new RegExp(`^\\+${best[1]} pts?, the most of anything you're missing`));
+  assert.match(s.d, /^The most of anything you're missing\./);
+  assert.equal(s.gain, best[1]);
   assert.match(s.btn, /^data-act="shopAdd" data-cat="/);
   const html = app.run(`viewOverview(model())`);
-  assert.match(html, /<section class="panel next" id="next-step"/);
-  assert.ok(html.indexOf('id="next-step"') < html.indexOf('class="panel sum"'), "the card is above the score");
+  assert.match(html, new RegExp(`<section class="next" id="next-step"[\\s\\S]*?>Next step, \\+${best[1]} pts?<`));
+  assert.ok(html.indexOf('class="scene walk"') < html.indexOf('id="next-step"') && html.indexOf('id="next-step"') < html.indexOf('class="stack kits-now"'), "the walk, the step, then the kits");
 
   // Its button plans it, and the step is then to buy it
   app.run(`ACT.shopAdd({ dataset: { cat: ${JSON.stringify(app.json("nextStep(model()).btn").match(/data-cat="([^"]*)"/)[1])}, essential: ${JSON.stringify((s.btn.match(/data-essential="([^"]*)"/) || [])[1])} } })`);

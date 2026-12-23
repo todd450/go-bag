@@ -1,5 +1,5 @@
 // The logo (a go bag running out of an exit door) in the header, the browser tab and the icon files, and
-// the case (#49, #50): the gauge on each kit card, whose outline fills to that kit's score.
+// the kit figures: the bag, bin or car bag in the Kits line-up, filled from the bottom to that kit's score.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -13,20 +13,9 @@ const { wrap } = require("../tools/page");
 const html = fs.readFileSync(PAGE, "utf8");
 const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
 
-// What a case is filled to, read from its SVG: null when it draws no fill, 100 when the fill has no
-// dash, else the dash length. Both outline halves must agree.
-function fillOf(svg) {
-  const fills = svg.match(/<path[^>]*pathLength="100"[^>]*>/g) || [];
-  if (!fills.length) return null;
-  assert.equal(fills.length, 2, `two filled halves in ${svg}`);
-  const dash = fills.map(p => { const m = p.match(/stroke-dasharray[:=]\s*"?\s*([\d.]+)[ ,]+([\d.]+)/); return m ? `${m[1]} ${m[2]}` : null; });
-  assert.equal(dash[0], dash[1], "both halves fill the same");
-  if (dash[0] == null) return 100;
-  const [len, of] = dash[0].split(" ").map(Number);
-  assert.equal(of, 100, "the dash is out of 100");
-  return len;
-}
-const solidParts = svg => ({ rects: (svg.match(/<rect\b/g) || []).length, paths: (svg.match(/<path\b/g) || []).length });
+// How far a kit's figure is filled, as a percentage of its body, read from its SVG
+const BODY = { go: 56, home: 50, car: 46 };
+const fillOf = (svg, type) => { const m = svg.match(/<rect class="kf-a"[^>]* y="(-?[\d.]+)"[^>]* height="([\d.]+)"/); assert.ok(m, svg); assert.equal(Math.abs(m[1]), +m[2], "it fills from the floor up"); return Math.round(+m[2] / BODY[type] * 100); };
 
 // The stand-in DOM hands back a fresh element on every lookup; this keeps one per selector, so a test
 // can read what render() wrote, and lets the tab icon count its writes.
@@ -40,64 +29,50 @@ function keepElements(app) {
 }
 const iconSvg = href => { assert.match(href, /^data:image\/svg\+xml,/); return decodeURIComponent(href.slice(href.indexOf(",") + 1)); };
 
-test("the case fills to the score: none at 0, a dash of s out of 100 between, no dash at 100", () => {
+test("a kit's figure fills to its score, clamps it, and never throws on a missing one", () => {
   const { run } = load();
-  for (const s of [0, 34, 62, 75, 100]) {
-    const svg = run(`caseMark(${s}, 28)`);
-    assert.match(svg, /^<svg[^>]*viewBox="0 0 64 64"/);
-    assert.equal(fillOf(svg), s === 0 ? null : s, `score ${s}`);
-    // The handle, seam, latches and cross are always there, so it reads as a case even at 0.
-    const parts = solidParts(svg);
-    assert.equal(parts.rects, 2, `two latches at ${s}`);
-    assert.ok(parts.paths >= 5, `handle, two track halves, seam and cross at ${s}`);
+  for (const type of Object.keys(BODY)) {
+    const fill = s => fillOf(run(`kitFig("${type}", ${s}, 0)`), type);
+    for (const s of [0, 34, 62, 75, 100]) assert.equal(fill(s), s, `${type} at ${s}`);
+    assert.equal(fill(-5), 0); assert.equal(fill(140), 100);
+    for (const s of ["NaN", "undefined", "null", "'abc'"]) assert.equal(fill(s), 0, s);
   }
+  // Each type has its own shape, and a type the app doesn't know is drawn as a bag
+  assert.equal(new Set(Object.keys(BODY).map(k => run(`kitFig("${k}", 0, 0)`))).size, 3);
+  for (const odd of ["boat", "constructor", "__proto__"]) assert.equal(run(`kitFig("${odd}", 40, 0)`), run(`kitFig("go", 40, 0)`), odd);
 });
 
-test("the case clamps and rounds its score, and never throws on a missing one", () => {
+test("colours come from classes, so dark mode recolours the figures, the lamp and the walk", () => {
   const { run } = load();
-  const fill = s => fillOf(run(`caseMark(${s}, 28)`));
-  assert.equal(fill(-5), null);
-  assert.equal(fill(140), 100);
-  assert.equal(fill(62.4), 62);
-  assert.equal(fill(99.6), 100);
-  for (const s of ["NaN", "undefined", "null", "'abc'"]) {
-    assert.doesNotThrow(() => run(`caseMark(${s}, 28)`), s);
-    assert.equal(fill(s), null, s);
-  }
+  for (const x of ['kitFig("go", 62, 0)', 'kitFig("home", 62, 0)', 'kitFig("car", 62, 0)', "LAMP", "NO_KIT", "DOOR", "walkBag(62)"])
+    assert.doesNotMatch(run(x), /#[0-9a-f]{3,6}\b|rgb\(|(fill|stroke)="(?!none|url\()/i, x);
 });
 
-test("colours come from classes, so dark mode recolours the case", () => {
-  const { run } = load();
-  for (const s of [0, 62, 100]) assert.doesNotMatch(run(`caseMark(${s}, 28)`), /#[0-9a-f]{3,6}\b|rgb\(|(fill|stroke)="(?!none)/i, `score ${s}`);
-});
-
-test("strokes thicken at 32px and below, with round caps", () => {
-  const { run } = load();
-  const width = size => Number(run(`caseMark(62, ${size})`).match(/stroke-width="([\d.]+)"/)[1]);
-  assert.equal(width(24), 6.5);
-  assert.equal(width(32), 6.5);
-  assert.equal(width(48), 5);
-  assert.match(run("caseMark(62, 24)"), /stroke-linecap="round"/);
-  assert.match(run("caseMark(62, 24)"), /width="24"[^>]*height="24"|height="24"[^>]*width="24"/);
-});
-
-test("each kit card's case shows its kit's score", () => {
+test("each kit in the line-up shows its own score, in its figure and its figures", () => {
   const app = load({ fixture: "tests/household" });
-  keepElements(app);
   app.run("S.loaded = true; render()");
   const M = app.json("(() => { const M = model(); return { overall: M.overall, kits: Object.fromEntries(Object.entries(M.kitRes).map(([k, r]) => [k, r.score])) }; })()");
   assert.ok(M.overall > 0 && M.overall < 100, "the standard household is partway");
-
-  const kits = app.run("viewKits(model())");
-  const cards = kits.match(/<button class="tag"[\s\S]*?<\/button>/g) || [];
-  assert.equal(cards.length, Object.keys(M.kits).length, "one card per kit");
+  const cards = app.run("viewKits(model())").match(/<button class="tag"[\s\S]*?<\/button>/g) || [];
+  assert.equal(cards.length, Object.keys(M.kits).length, "one per kit");
+  assert.equal(cards.filter(c => c.includes('class="lamp"')).length, 1, "the lamp is over the open kit alone");
+  const clips = new Set();
   for (const card of cards) {
-    const id = card.match(/data-id="([^"]+)"/)[1];
-    const svg = card.match(/<svg[^>]*viewBox="0 0 64 64"[\s\S]*?<\/svg>/);
-    assert.ok(svg, `kit ${id} has a case`);
-    assert.match(svg[0], /width="24"/);
-    assert.equal(fillOf(svg[0]), M.kits[id] === 0 ? null : M.kits[id], `kit ${id}`);
+    const id = card.match(/data-id="([^"]+)"/)[1], type = app.run(`S.kits.find(k => k.id === "${id}").type`);
+    assert.ok(Math.abs(fillOf(card.match(/<svg class="kit-fig"[\s\S]*?<\/svg>/)[0], type) - M.kits[id]) <= 1, `kit ${id}`);
+    assert.ok(card.includes(`aria-label="Readiness ${M.kits[id]} percent">${M.kits[id]}%<`), `kit ${id}'s score in words`);
+    clips.add(card.match(/<clipPath id="([^"]+)"/)[1]);
   }
+  assert.equal(clips.size, cards.length, "no two kits share a clip id");
+});
+
+test("the bag walks to the door: it stands at the score, with its ghost where the next step takes it", () => {
+  const app = load({ fixture: "tests/household" }), at = () => [...app.run("viewOverview(model())").matchAll(/class="walk-bag( ghost)?" style="--at:([\d.]+)"/g)].map(m => [!!m[1], +m[2]]);
+  const [now, gain] = app.json("(M => [M.overall, nextStep(M).gain])(model())");
+  assert.deepEqual(at(), [[true, now + gain], [false, now]]);
+  assert.match(app.run("viewOverview(model())"), new RegExp(`role="img" aria-label="Readiness ${now} out of 100"`));
+  app.run("S.canWrite = false");
+  assert.deepEqual(at(), [[false, now]], "no next step, no ghost");
 });
 
 test("the header and the tab show the logo, drawn once, whatever the score", () => {
@@ -149,18 +124,12 @@ test("every fixture renders every tab with the logo in the header", () => {
   }
 });
 
-test("the brand is Cobalt, and Partway's orange stays the meter's", () => {
+test("one orange: it is the meter's, and green carries everything else", () => {
   const decl = name => [...css.matchAll(new RegExp(`--${name}:\\s*([^;]+);`, "g"))].map(m => m[1].trim().toUpperCase());
-  assert.deepEqual(decl("brand"), ["#2B59D9", "#8AA8FF", "#8AA8FF"], "light, then both dark blocks");
-  assert.deepEqual(decl("brand-track"), ["#CCD8F6", "#28385F", "#28385F"]);
-  assert.deepEqual(decl("brand-tint"), ["#E8EEFC"]);
-  assert.deepEqual(decl("brand-deep"), ["#1E43AE"]);
-  assert.deepEqual(decl("meter"), ["#DB5A26", "#F07A45", "#F07A45"], "persimmon, as DESIGN.md has it");
-  // The old brand orange is left only on --meter, so no var(--brand) can still resolve to it.
-  for (const old of ["#DB5A26", "#F07A45"]) {
-    const uses = (css.match(new RegExp(old, "gi")) || []).length;
-    assert.equal(uses, decl("meter").filter(v => v === old).length, `${old} appears only as --meter`);
-  }
+  assert.deepEqual(decl("brand"), ["#14332A", "#E8E0CF", "#E8E0CF"], "light, then both dark blocks");
+  assert.deepEqual(decl("meter"), ["#D9602E", "#D9602E", "#D9602E"], "persimmon, as DESIGN.md has it");
+  assert.equal((css.match(/#D9602E/gi) || []).length, 3, "the orange is written nowhere but --meter");
+  assert.doesNotMatch(css, /--brand-(track|tint|deep)|--f-(display|mark)|Fraunces|Inter/, "what the last look used is gone");
 });
 
 // The wordmark (PR #91, the founder's pick E): "Go [logo] Bag", with the logo between the words. The
@@ -229,25 +198,18 @@ test("in Chrome, with the Vercel build's icon link already in <head>, that one i
 
 for (const fixture of ["tests/household", "fixtures/empty-and-one/big-household"]) {
   for (const width of [500, 1440]) {
-    test(`in Chrome, a kit card's case takes no room from its name (${fixture}, ${width}px)`, needsChrome, () => {
+    test(`in Chrome, each kit stands on the floor over its own name and score, inside its place in the line-up (${fixture}, ${width}px)`, needsChrome, () => {
       const got = inChrome(fixture, width, () => {
         const box = el => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
-        const cards = [...document.querySelectorAll(".tag")].map(t => ({
-          card: box(t), name: box(t.querySelector("b")), mark: box(t.querySelector(".tag-pct svg")), pct: box(t.querySelector(".tag-pct")),
-        }));
-        const room = () => [...document.querySelectorAll(".tag b")].map(b => b.clientWidth);
-        const withCase = room();
-        const hide = document.createElement("style");
-        hide.textContent = ".tag-pct svg { display: none }";
-        document.head.append(hide);
-        return { cards, withCase, withoutCase: room() };
+        const room = document.querySelector(".lineup"), floor = box(room).b - parseFloat(getComputedStyle(room).getPropertyValue("--fl"));
+        return { floor, cards: [...document.querySelectorAll(".tag[data-id]")].map(t => ({ card: box(t), name: box(t.querySelector("b")), fig: box(t.querySelector(".kf-b")), pct: box(t.querySelector(".tag-pct")) })) };
       });
-      assert.ok(got.cards.length > 0, "the Kits tab shows kit cards");
-      assert.deepEqual(got.withCase, got.withoutCase, "each kit name has the same room with the case drawn as without it");
-      for (const { card, name, mark, pct } of got.cards) {
-        assert.ok(mark.r - mark.l >= 23.5, "the case is drawn at its size");
-        assert.ok(mark.t >= card.t && mark.b <= card.b && mark.r <= card.r, "the case sits inside its card");
-        assert.ok(pct.l >= name.r, "the score and its case sit clear of the name");
+      assert.ok(got.cards.length > 0, "the Kits tab shows its kits");
+      for (const { card, name, fig, pct } of got.cards) {
+        assert.ok(fig.l >= card.l && fig.r <= card.r && fig.t >= card.t, "the figure sits inside its place");
+        assert.ok(Math.abs(fig.b - got.floor) <= 2, `it stands on the floor (${fig.b}, ${got.floor})`);
+        assert.ok(name.t >= fig.b && pct.t >= name.b - 1 && pct.b <= card.b, "its name, then its score, under it");
+        assert.ok(name.l >= card.l && name.r <= card.r, "the name keeps to its own place");
       }
     });
   }
