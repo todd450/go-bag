@@ -85,7 +85,7 @@ with no signal on screen waits on the founder.
   | `--light`, `--beam`, `--glow` | `#FFFDF6`, .95, .8 | `#FFE9C4`, .42, .26 | Light through the door and from the lamp, and its strength. |
   | `--door`, `--door-2`, `--knob` | `#1B3A2F`, `#122A22`, `#D8CDB2` | `#2A4238`, `#1B2E27`, `#E9D5AC` | The door. |
   | `--flap`, `--cross` | `#14332A`, `#FFFDF6` | `#E8E0CF`, `#FFF6E6` | The bag's top and legs, and its cross. |
-  | `--zone-0` to `--zone-7` | muted | the same | The bag's packing bands. |
+  | `--zone-0` to `--zone-7` | muted | a step darker | The bag's packing bands. |
 
 - **One orange, for what is packed and what needs you.** `--meter` is what is already in the bag.
   `--bad`, a deeper orange, means expired, destructive or broken, and always comes with words. There is
@@ -168,7 +168,7 @@ alone. Every edge and strike is 1.5px.
 - **Scale:** 2, 4, 8, 12, 16, 24, 32, 48, 64.
 - **In use:** 20px phone gutters, 16px inside the column on a desktop, 48 to 64px between a room and what
   follows, 24px between sections, 10px inside a stack.
-- **Touch targets:** 40px minimum height for buttons, 32px for chips; 64px in Go.
+- **Touch targets:** 40px minimum height for a page's main buttons, 36px for "Leaving now", 34px for small buttons, 32px for chips; 64px in Go.
 
 ## Layout
 
@@ -179,11 +179,12 @@ alone. Every edge and strike is 1.5px.
 - **Ready:** the walk, edge to edge. Then the next step, the kits, what is expiring, the household's
   totals, the emergencies and what it costs. A desktop puts the next step and totals beside the kits.
 - **Kits:** the line-up, edge to edge, scrolling sideways on a phone when it is wider than the screen; the
-  next kit always shows at the edge. Then the open kit: its name, Packed and To get as underlined tabs.
+  next kit always shows at the edge. On a desktop the kits close up before the row scrolls. The open kit is
+  always brought into view. Then the open kit: its name, Packed and To get as underlined tabs.
 - **The rooms** run past the column with `border-image`, so they fill the window and nothing scrolls.
 - **Max content width:** 1320px. Text blocks stop at 70ch.
 - **Breakpoints:** 560, 640, 760 and 1000px, as the page has them.
-- **Radius:** 4px for small tags, 12px for fields, tiles, notices and menus, a quarter of the side for
+- **Radius:** 4px for small tags, 10px for fields and photos, 12px for tiles and menus, 14px for notices, a quarter of the side for
   status plates, and a full pill for buttons and chips. The rooms have none on the app's own pages.
 - **Elevation:** none, except a menu over the page. The only light is the door's and the lamp's.
 

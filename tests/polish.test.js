@@ -254,3 +254,35 @@ test("on a phone an emergency's cost shows just the amount, with the words kept 
     assert.ok(await ev(`document.documentElement.scrollWidth <= innerWidth`), `${width}px: the page doesn't scroll sideways`);
   });
 });
+
+// An item's own picture fills the top of its tile (the founder, 11 Nov 2026), and the photo prompt sits above Contents
+test("an item's picture is wider than an icon and inside its tile", { skip }, async () => {
+  for (const width of [390, 1440]) await onPage("tests/household", width, "kits", async ev => {
+    const c = JSON.parse(await ev(`(() => { S.openKit = "go"; S.items.find(i => i.kitId === "go").thumb = "t1"; render();
+      const b = e => { const r = e.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: r.width }; }, pic = document.querySelector(".fl-pic");
+      return JSON.stringify({ pic: b(pic), tile: b(pic.closest(".fl-tile")), icon: b(document.querySelector(".fl-tile .ic")), prompt: b(document.querySelector('[data-drop="photos"]')), zone: b(document.querySelector(".fl-zone")) }); })()`));
+    assert.ok(c.pic.w > c.icon.w * 2 && c.pic.r <= c.tile.r && c.pic.l >= c.tile.l, `${width}px: an item's picture is ${c.pic.w}px wide, inside its tile`);
+    assert.ok(c.prompt.b <= c.zone.t, `${width}px: the photo prompt is above the contents`);
+  });
+});
+
+// The line-up scrolls sideways when the kits outgrow it, so the open kit has to be brought into it
+test("the open kit is always in the line-up's view, and a redraw leaves the line-up where it was scrolled", { skip }, async () => {
+  for (const width of [390, 1024]) await onPage("tests/household", width, "kits", async ev => {
+    const c = JSON.parse(await ev(`(() => { for (let n = 0; n < 9; n++) S.kits.push({ ...S.kits[0], id: "x" + n, name: "Spare " + n, createdAt: 9e12 + n }); render();
+      const row = () => document.querySelector(".tags"), inView = id => { const r = row().getBoundingClientRect(), k = document.getElementById("tag-" + id).getBoundingClientRect(); return k.left >= r.left - 1 && k.right <= r.right + 1; };
+      const out = { scrolls: row().scrollWidth > row().clientWidth, y: scrollY };
+      S.view = "overview"; render(); document.querySelector('[data-act="gotoKit"][data-id="x8"]').click(); out.fromReady = inView("x8");
+      row().scrollLeft = 300; const near = [...document.querySelectorAll(".tag[data-id]")].find(t => inView(t.dataset.id)); near.focus(); near.click();
+      out.tapped = inView(near.dataset.id); out.stayed = row().scrollLeft; out.focus = document.activeElement.id === "tag-" + near.dataset.id;
+      row().scrollLeft = 0; render(); out.left = row().scrollLeft; out.page = scrollY === out.y; return JSON.stringify(out); })()`));
+    assert.deepEqual(c, { scrolls: true, y: 0, fromReady: true, tapped: true, stayed: 300, focus: true, left: 0, page: true }, `${width}px`);
+  });
+});
+
+test("on a desktop the kits close up before the line-up has to scroll", { skip }, async () => {
+  await onPage("tests/household", 1024, "kits", async ev => {
+    const over = await ev(`(() => { for (let n = 0; n < 3; n++) S.kits.push({ ...S.kits[0], id: "x" + n, name: "Spare " + n, createdAt: 9e12 + n }); render(); const r = document.querySelector(".tags"); return r.scrollWidth - r.clientWidth; })()`);
+    assert.ok(over <= 0, `six kits and Add a kit fit (${over}px over)`);
+  });
+});

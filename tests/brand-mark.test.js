@@ -201,7 +201,8 @@ for (const fixture of ["tests/household", "fixtures/empty-and-one/big-household"
     test(`in Chrome, each kit stands on the floor over its own name and score, inside its place in the line-up (${fixture}, ${width}px)`, needsChrome, () => {
       const got = inChrome(fixture, width, () => {
         const box = el => { const r = el.getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; };
-        const room = document.querySelector(".lineup"), floor = box(room).b - parseFloat(getComputedStyle(room).getPropertyValue("--fl"));
+        const room = document.querySelector(".lineup"), bottom = box(room).b, probe = room.appendChild(document.createElement("div"));
+        probe.style.cssText = "position: absolute; height: var(--fl)"; const floor = bottom - probe.getBoundingClientRect().height; probe.remove();
         return { floor, cards: [...document.querySelectorAll(".tag[data-id]")].map(t => ({ card: box(t), name: box(t.querySelector("b")), fig: box(t.querySelector(".kf-b")), pct: box(t.querySelector(".tag-pct")) })) };
       });
       assert.ok(got.cards.length > 0, "the Kits tab shows its kits");

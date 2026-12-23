@@ -68,7 +68,7 @@ body { --top: var(--paper); margin: 0; background: var(--paper); color: var(--in
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--top); }
 h1, h2, h3 { font-weight: 500; text-wrap: balance; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
 h2 { font-size: 1.27rem; letter-spacing: -.015em; }
-.wiz h2 { font-size: 1.8rem; }
+.wiz h2 { font-size: 1.93rem; }
 h3 { font-size: 1.05rem; }
 p { margin: 0; }
 a { color: var(--ink); text-underline-offset: 2px; }
@@ -111,6 +111,8 @@ body { --gut: 16px; }
 /* Go's way in, one tap from every tab: an everyday outlined button that says when to press it, never Go's black or glow */
 .btn.go-open { flex: none; min-height: 36px; padding: 5px 16px; font-size: .95rem; font-weight: 500; background: none; }
 /* The narrowest one-row header: the tabs drop their icons and everything closes up so the row still fits */
+@media (max-width: 359px) { .btn.go-open { padding: 5px 10px; font-size: .87rem; } .hdr-end { gap: 5px; } }
+@media (max-width: 19em) { .hdr-score { display: none; } } /* very large text: Ready still shows the score */
 @media (min-width: 641px) and (max-width: 1000px) { .btn.go-open { padding: 5px 12px; font-size: .87rem; } }
 @media (min-width: 641px) and (max-width: 760px) { .btn.go-open { padding: 5px 10px; } .hdr-end { gap: 5px; } }
 /* Go (DESIGN.md, "Go: the hour it happens"): black over the whole app in light and dark alike, no motion, one order a
@@ -387,7 +389,6 @@ button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
 .plate { position: relative; display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1.5px solid var(--ink-2); border-radius: 7px; overflow: hidden; color: var(--ink-2); }
 .plate[hidden], .strip-n[hidden] { display: none; }
 .plate .ic { width: 60%; height: 60%; stroke-width: 1.7; }
-.plate.p40 { width: 40px; height: 40px; border-radius: 10px; }
 .plate.p48 { width: 48px; height: 48px; border-radius: 12px; }
 .plate.p20 { width: 20px; height: 20px; border-radius: 5px; } .plate.p20 .ic { stroke-width: 2.4; }
 .plate.packed { background: var(--good); border-color: var(--good); color: var(--card); }
@@ -479,21 +480,23 @@ button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
    and the lamp hangs over the open one. The lamp is drawn in that kit's button, so it always hangs over the right kit. */
 .kits-list > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .kits-list { gap: 20px; grid-template-columns: minmax(0, 1fr); }
-.lineup { --fl: 124px; margin-inline: calc(-1 * var(--gut)); }
-.tags { display: flex; isolation: isolate; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-padding-inline: 40px; padding-inline: max(0px, calc(var(--gut) - 8px)); }
-.tag { position: relative; flex: 0 0 112px; min-width: 0; height: 358px; padding: 0 4px; border: 0; background: none; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; cursor: pointer; line-height: 1.35; text-align: center; }
+/* 234px of wall, then a floor tall enough for the words under each kit, whatever size the reader's text is */
+.lineup { --fl: max(124px, 7.75rem); margin-inline: calc(-1 * var(--gut)); }
+.tags { display: flex; height: calc(234px + var(--fl)); isolation: isolate; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-padding-inline: 40px; padding-inline: max(0px, calc(var(--gut) - 8px)); }
+.tag { position: relative; flex: 0 0 112px; min-width: 0; height: calc(234px + var(--fl)); padding: 0 4px; border: 0; background: none; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; cursor: pointer; line-height: 1.35; text-align: center; }
 .tag > * { position: relative; z-index: 1; }
-.tag > .kit-fig { position: absolute; bottom: 121px; left: 50%; width: 100px; height: 118px; margin-left: -50px; opacity: .42; transition: opacity .15s; }
+.tag > .kit-fig { position: absolute; top: 119px; left: 50%; width: 100px; height: 118px; margin-left: -50px; opacity: .42; transition: opacity .15s; }
 .tag:hover > .kit-fig { opacity: .7; }
 .tag[aria-pressed="true"] { color: var(--ink); } .tag[aria-pressed="true"] > .kit-fig { opacity: 1; }
 .tag:focus-visible { outline-offset: -4px; border-radius: 16px; }
-.tag > .lamp { position: absolute; z-index: 0; left: 50%; bottom: 0; width: 176px; height: 358px; margin-left: -88px; pointer-events: none; }
+.tag > .lamp { position: absolute; z-index: 0; left: 50%; top: 0; width: 176px; height: 358px; margin-left: -88px; pointer-events: none; }
+.tag > b, .tag > span { flex: none; }
 .tag > b { margin-top: 270px; max-width: 100%; font-size: 1rem; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tag[aria-pressed="true"] > b { font-weight: 600; }
 .tag-pct { font-size: 1.33rem; font-weight: 300; line-height: 1.25; }
-.tag .small { max-width: 100%; font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.lineup .none { min-height: 250px; padding: 150px var(--gut) 24px; position: relative; } .lineup .none .kit-fig { position: absolute; left: var(--gut); bottom: 121px; width: 100px; height: 118px; margin-left: -8px; } .lineup .none p { max-width: 34ch; }
-@media (min-width: 861px) { .lineup { margin-inline: -16px 0; } .tag { flex-basis: 176px; } .kits-list > form { max-width: 420px; } }
+.tag .small { max-width: calc(100% + 8px); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lineup .none { min-height: calc(126px + var(--fl)); padding: 150px var(--gut) 24px; position: relative; } .lineup .none .kit-fig { position: absolute; left: var(--gut); top: 11px; width: 100px; height: 118px; margin-left: -8px; } .lineup .none p { max-width: 34ch; }
+@media (min-width: 861px) { .lineup { margin-inline: -16px 0; } .tags { scrollbar-width: thin; scrollbar-color: var(--rule-2) transparent; } .tag { flex: 0 1 176px; min-width: 112px; } .kits-list > form { max-width: 420px; } }
 .kf-l { fill: none; stroke: var(--flap); } .kf-f { fill: var(--flap); } .kf-b { fill: var(--flap); fill-opacity: .07; } .kf-a { fill: var(--meter); } .kf-c { stroke: var(--flap); stroke-opacity: .3; }
 .ctr-add { justify-content: center; border-style: dashed; }
 .kit-fig .kf-d { fill: none; stroke: var(--flap); stroke-dasharray: 5 5; stroke-linecap: round; }
@@ -1600,7 +1603,7 @@ function viewKits(M) {
   return `<div class="kits-grid"${S.allKits ? " inert" : ""}>
     <div class="stack kits-list">
       <h2>Your kits</h2>
-      <div class="scene lineup">${list.length ? `<div class="tags">${list.map((k, i) => { const on = k.id === S.openKit, sc = M.kitRes[k.id].score; return `<button class="tag" data-act="openKit" data-id="${esc(k.id)}" aria-pressed="${on}" title="${esc(k.name)}">${on ? LAMP : ""}${kitFig(k.type, sc, i)}<b>${esc(k.name)}</b><span class="tag-pct" aria-label="Readiness ${sc} percent">${sc}%</span><span class="small">${isExampleKit(k) ? "EXAMPLE · " : ""}${pl(counts[k.id] || 0, "item")}</span></button>`; }).join("")}${S.canWrite && !S.addKit ? `<button class="tag add-kit" data-act="addKit">${NO_KIT}<b>Add a kit</b></button>` : ""}</div>`
+      <div class="scene lineup">${list.length ? `<div class="tags">${list.map((k, i) => { const on = k.id === S.openKit, sc = M.kitRes[k.id].score; return `<button class="tag" data-act="openKit" data-id="${esc(k.id)}" id="tag-${esc(k.id)}" aria-pressed="${on}" title="${esc([k.name, KIT_TYPES[k.type] || "Kit", k.where].filter(Boolean).join(" · "))}">${on ? LAMP : ""}${kitFig(k.type, sc, i)}<b>${esc(k.name)}</b><span class="tag-pct" aria-label="Readiness ${sc} percent">${sc}%</span><span class="small">${isExampleKit(k) ? "EXAMPLE · " : ""}${pl(counts[k.id] || 0, "item")}</span></button>`; }).join("")}${S.canWrite && !S.addKit ? `<button class="tag add-kit" data-act="addKit">${NO_KIT}<b>Add a kit</b></button>` : ""}</div>`
         : `<div class="none">${NO_KIT}<p class="muted">No kits yet. Add the first one below: a go-bag, a home supply bin or a car kit.</p></div>`}</div>
       ${!S.canWrite || S.kits.length && !S.addKit ? "" : `<form class="stack" data-submit="newKit">
         <h3>Add a kit</h3>
@@ -2222,12 +2225,23 @@ document.addEventListener("click", e => {
   if (again && drew.n !== drew.atClick) { e.preventDefault(); e.stopImmediatePropagation(); }
   else Object.assign(drew, { atClick: drew.n, t: e.timeStamp, x: e.clientX, y: e.clientY });
 }, true);
+// The line-up stays where it was scrolled to; a kit just opened is brought into it, with a little of the next one
+function showKit(x, opened) {
+  const row = $(".tags"), t = $('.tag[aria-pressed="true"]');
+  if (!row) return;
+  row.scrollLeft = x;
+  if (!opened || !t?.getBoundingClientRect) return;
+  const r = row.getBoundingClientRect(), k = t.getBoundingClientRect();
+  if (k.right > r.right) row.scrollLeft += k.right - r.right + 40;
+  else if (k.left < r.left) row.scrollLeft += k.left - r.left - 40;
+}
 function render() {
   if (hold.press || hold.blur) { hold.owed = 1; return; }
   hold.owed = 0; drew.n++;
   const a = document.activeElement, field = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   const keep = a?.id ? { id: a.id, field, value: a.value, s: a.selectionStart, e: a.selectionEnd } : null;
   const sheetY = [".review-bg", ".review-sheet"].map(s => $(s)?.scrollTop || 0); // Review keeps its scroll through a redraw
+  const row = $(".tags"), rowX = row?.scrollLeft || 0; // and so does the line-up
   const M = model();
   if (S.sel.size) { const live = new Set(S.items.filter(i => i.kitId === S.openKit).map(i => i.id)); for (const id of S.sel) if (!live.has(id)) S.sel.delete(id); }
   if (!S.openKit && S.kits.length) S.openKit = [...S.kits].sort((x, y) => (x.createdAt || 0) - (y.createdAt || 0))[0].id;
@@ -2254,6 +2268,8 @@ function render() {
   const el = $("#v-" + S.view);
   el.innerHTML = S.view === "overview" ? viewOverview(M) : S.view === "kits" ? viewKits(M) : viewHousehold();
   fitStrips();
+  if (S.view === "kits") showKit(rowX, !row || drew.kit !== S.openKit);
+  drew.kit = S.openKit;
   if (keep) {
     const n = document.getElementById(keep.id);
     if (n) {
@@ -2875,8 +2891,6 @@ document.addEventListener("input", e => {
     S.hhDirty = true;
   } else if (t.dataset.input === "ctr" && S.ctr) S.ctr[t.dataset.f] = t.value;
 });
-// A kit card whose photo won't load shows the kit's next photo, or its icon (error doesn't bubble, so capture)
-
 document.addEventListener("toggle", e => { const id = e.target.dataset?.how; if (id) e.target.open ? S.how.add(id) : S.how.delete(id); }, true);
 document.addEventListener("change", async e => {
   const t = e.target;
