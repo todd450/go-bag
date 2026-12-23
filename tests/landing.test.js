@@ -91,7 +91,7 @@ test("the logo is the page's, the font links are the page's own, and the icon is
   assert.ok(out.includes(`<div class="brand"><span class="go">Go</span> <span class="logo" aria-hidden="true">${mark}</span> <span>Bag</span></div>`), "the page's logo stands between the words");
   const pageLinks = new Set(page.match(/<link\b[^>]*>/g));
   const links = out.match(/<link\b[^>]*>/g) || [];
-  assert.ok(links.some(l => /fonts\.googleapis\.com\/css2\?family=Figtree.*family=Fraunces.*family=Inter:wght@700&/.test(l)), "the Figtree, Fraunces and Inter (wordmark) stylesheet");
+  assert.ok(links.some(l => /fonts\.googleapis\.com\/css2\?family=Figtree:wght@300;400;500;600;700&display=swap"/.test(l)), "the Figtree stylesheet");
   // The icon links are the build's own, to the files it puts at the site's root; the app's page gets the same two.
   const icons = require("../tools/build-web").ICON_LINKS.match(/<link\b[^>]*>/g);
   assert.deepEqual(links.filter(l => /rel="[^"]*icon/.test(l)), icons, "the site's icon links, as the build writes them for /app");
@@ -126,8 +126,8 @@ test("the drawn numbers are what the app scores for the standard household today
   const app = load({ fixture: "tests/household" }), t = text(out);
   const r = app.json(`(() => { const M = model(), g = c => M.gaps.find(x => x.cat === c); return { now: M.overall, cpr: gapGain(M, g("cpr")), co: gapGain(M, g("co_alarm")), more: M.gaps.length - 1, kits: S.kits.map(k => [k.name, M.kitRes[k.id].score]) }; })()`);
   assert.ok(t.includes(`Adding one supply takes them from ${r.now} to ${r.now + r.cpr}.`), "the caption");
-  assert.ok(t.includes(`Adding the supply below takes readiness from ${r.now} to ${r.now + r.cpr}.`), "the still");
-  for (const s of [`+${r.cpr} `, `+${r.co} `, `${r.more} more gaps after these.`]) assert.ok(t.includes(s), s);
+  assert.ok(t.includes(`${r.now} of 100 ready`) && t.includes(`Next step, +${r.cpr} pts Get CPR & airway`), "the still");
+  for (const s of [`+${r.cpr} `, `+${r.co} `, `${r.more} more gaps after this one`]) assert.ok(t.includes(s), s);
   for (const [name, score] of r.kits) assert.match(t, new RegExp(`${name} [^%]*?\\b${score}%`), name);
 });
 

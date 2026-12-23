@@ -1,7 +1,7 @@
-// The header the founder picked on #154 (option A, 14 Nov 2026), after Airbnb's:
-// - Desktop: one row. The wordmark is left, the tabs are centred with an illustrated icon beside each label and a
-//   3px underline under the selected one, and the score and the account button (web/runtime.js's, on Vercel) are right.
-// - Phone: the tabs are the bottom bar, with the same icons, and a short dark bar marks the selected one.
+// The header the founder picked on #154 (option A, 14 Nov 2026), in the look they picked on 22 Dec 2026:
+// - Desktop: one row. The wordmark is left, the tabs are centred with a line icon beside each label and a
+//   2px underline under the selected one, and the score and the account button (web/runtime.js's, on Vercel) are right.
+// - Phone: the tabs are the bottom bar, with the same icons; the selected one is in ink and heavier.
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -16,17 +16,11 @@ const skip = !chrome && "no Chrome found (set CHROME)";
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const markup = fs.readFileSync(path.join(__dirname, "..", "emergency-kit-audit.html"), "utf8");
 
-test("each tab's icon is an illustrated picture, hidden from screen readers, with gradient ids no other element uses", () => {
-  const icons = load().json("TAB_ICON");
-  const ids = [];
-  for (const [tab, svg] of Object.entries(icons)) {
-    assert.match(svg, /^<svg class="art" viewBox="0 0 48 48" aria-hidden="true">/, `${tab}: one 48×48 picture, not read aloud`);
-    assert.match(svg, /<(linear|radial)Gradient /, `${tab}: drawn with depth, not a line icon`);
-    ids.push(...[...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1]));
+test("each tab's icon is a line icon in its label's colour, hidden from screen readers", () => {
+  for (const [tab, svg] of Object.entries(load().json("TAB_ICON"))) {
+    assert.match(svg, /^<svg class="art" viewBox="0 0 24 24" aria-hidden="true"><path d="[^"]+"\/><\/svg>$/, tab);
   }
-  assert.equal(new Set(ids).size, ids.length, "no two icons share a gradient id");
-  const rest = markup.replace(/const TAB_ICON = \{[\s\S]*?\n\};/, "");
-  for (const id of ids) assert.ok(!rest.includes(`"${id}"`), `${id} is the icon's own`);
+  assert.match(markup, /nav\.tabs \.art \{[^}]*stroke: currentColor/);
 });
 
 // Opens the standard household at one width on one tab, with a stand-in for the runtime's 40px account button
@@ -73,28 +67,24 @@ for (const width of [1440, 1024, 800, 760, 641]) {
         return { v: b.dataset.v, current: b.getAttribute("aria-current"), line: s.borderBottomWidth, lineColor: s.borderBottomColor, icon: i.width, color: s.color }; })`);
       const ink = await ev(`getComputedStyle(document.body).color`);
       for (const t of tabs) {
-        assert.ok(t.icon >= 28, `${t.v}: its icon is ${t.icon}px`);
-        if (t.current === "page") assert.deepEqual([t.line, t.lineColor, t.color], ["3px", ink, ink], `${t.v}, selected: dark, with a 3px dark underline`);
+        assert.equal(t.icon, width > 760 ? 24 : 0, `${t.v}: its icon is ${t.icon}px`); // no room for icons on one row under 761px
+        if (t.current === "page") assert.deepEqual([t.line, t.lineColor, t.color], ["2px", ink, ink], `${t.v}, selected: dark, with a 2px dark underline`);
         else assert.notEqual(t.color, ink, `${t.v}: grey when not selected`);
       }
     });
   });
 }
 
-test("at 390px the tabs are a bottom bar with the same icons, the selected one marked on the bar's top edge", { skip }, async () => {
+test("at 390px the tabs are a bottom bar with the same icons, the selected one in ink and heavier", { skip }, async () => {
   await onPage(390, "kits", async ev => {
     const [top, nav, brand, acct] = await Promise.all([".top", "#tabs", ".brand", ".gb-acct"].map(s => ev(box(s))));
     assert.ok(top.height <= 60, `a slim top bar, ${top.height}px tall`);
     assert.ok(Math.abs(nav.bottom - 844) < 1, "the tabs sit at the bottom of the screen");
     assert.ok(brand.right < acct.left && acct.top >= top.top && acct.bottom <= top.bottom, "the account button is in the top bar, right of the wordmark");
-    const mark = await ev(`(b => { const m = getComputedStyle(b, "::before"), r = b.getBoundingClientRect(), n = b.closest("nav").getBoundingClientRect();
-      return { v: b.dataset.v, h: m.height, bg: m.backgroundColor, top: r.top + parseFloat(m.top) - n.top, icon: b.querySelector(".art").getBoundingClientRect().width }; })(document.querySelector('#tabs [aria-current="page"]'))`);
-    assert.equal(mark.v, "kits");
-    assert.equal(mark.h, "3px");
-    assert.equal(mark.bg, await ev(`getComputedStyle(document.body).color`), "in the page's ink");
-    assert.ok(Math.abs(mark.top) <= 1, `on the bar's top edge (${mark.top}px from it)`);
-    assert.equal(mark.icon, 32);
-    assert.equal(await ev(`[...document.querySelectorAll('#tabs button:not([aria-current="page"])')].map(b => getComputedStyle(b, "::before").content).join()`), "none,none", "only the selected tab is marked");
+    const tabs = await ev(`[...document.querySelectorAll("#tabs button")].map(b => { const s = getComputedStyle(b); return { v: b.dataset.v, on: b.getAttribute("aria-current") === "page", ink: s.color, weight: +s.fontWeight, icon: b.querySelector(".art").getBoundingClientRect().width }; })`);
+    const ink = await ev(`getComputedStyle(document.body).color`), on = tabs.filter(t => t.on);
+    assert.deepEqual(on.map(t => [t.v, t.ink]), [["kits", ink]], "the selected tab is in the page's ink");
+    for (const t of tabs) { assert.equal(t.icon, 24); if (!t.on) assert.ok(t.ink !== ink && t.weight < on[0].weight, `${t.v} is greyer and lighter`); }
     assert.ok(await ev("document.scrollingElement.scrollWidth <= innerWidth"), "nothing scrolls sideways");
   });
 });

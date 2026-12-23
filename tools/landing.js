@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The public landing page at / (issue #77). web/landing.html is the page; render() fills in what it
 // shares with the app, so nothing is written twice: the three :root token blocks are copied from
-// emergency-kit-audit.html at render time, as is the logo, and the deletion address comes from the caller
+// emergency-kit-audit.html at render time, as are the logo and the walk's drawings, and the deletion address comes from the caller
 // (the Vercel build passes CONTACT_EMAIL). It returns the whole page as a string.
 //   node tools/landing.js [contactEmail] > index.html
 const fs = require("node:fs");
@@ -64,6 +64,13 @@ function logo(page = fs.readFileSync(PAGE, "utf8")) {
   return m[1].replace(' xmlns="http://www.w3.org/2000/svg"', "");
 }
 
+// The page's walk to the door (its DOOR and BAG constants), which the landing's still draws too.
+function drawing(name, page = fs.readFileSync(PAGE, "utf8")) {
+  const m = page.match(new RegExp(`^const ${name} = '(<(svg|g) [^'\\n]*</\\2>)';$`, "m"));
+  if (!m) throw new Error(`landing: the page's ${name} wasn't found; update tools/landing.js`);
+  return m[1];
+}
+
 function fill(template, marker, value) {
   if (template.split(marker).length !== 2) throw new Error(`landing: web/landing.html must hold ${marker} exactly once`);
   return template.replace(marker, () => value);
@@ -74,6 +81,8 @@ function render({ contactEmail } = {}) {
   let html = fs.readFileSync(TEMPLATE, "utf8");
   html = fill(html, "/*@tokens*/", tokens());
   html = fill(html, "<!--@logo-->", logo());
+  html = fill(html, "<!--@door-->", drawing("DOOR"));
+  html = html.split("<!--@bag-->").join(drawing("BAG")); // drawn twice: the bag, and where the next step takes it
   html = fill(html, "<!--@delete-->", a ? ` To have everything deleted, email <a href="mailto:${esc(a)}">${esc(a)}</a>.` : "");
   return html;
 }

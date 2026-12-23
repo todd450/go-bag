@@ -2,63 +2,73 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@700&display=swap" media="print">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" media="print">
 <link rel="icon" type="image/svg+xml" href="data:,">
 <style>
-/* The household fieldbook (DESIGN.md): ink on warm paper, white cards with a hairline and no shadow, Figtree for text,
-   Fraunces for score numerals only, cobalt for the brand and persimmon only for progress.
-   A sticky tab strip (a bottom bar on phones) over one working column; kits read as photo cards. */
+/* The walk to the door (DESIGN.md): stone walls and deep green, hairlines instead of cards, Figtree throughout with
+   figures set light and large, and one orange, for what is packed and what needs you.
+   A sticky tab strip (a bottom bar on phones) over one working column; Ready and Kits open on a drawn room. */
 :root {
-  --paper: #F3F0E8;
+  --paper: #FBFAF7;
   --card: #FFFFFF;
-  --ink: #1E2126;
-  --ink-2: #666A70;
-  --rule: #E3DED3;
-  --rule-2: #C4BEB1;
-  --accent: #1E2126;
-  --accent-ink: #FFFFFF;
-  --brand: #2B59D9;
-  --brand-track: #CCD8F6;
-  --brand-tint: #E8EEFC;
-  --brand-deep: #1E43AE;
-  --brand-ink: #FFFFFF;
-  --meter: #DB5A26;
-  --good: #2F7D5B;
-  --warn: #8F6212;
-  --bad: #B23A2E;
-  /* The bag's band colours, one per zone of ZONES */
-  --zone-0: light-dark(#2A78D6, #3987E5);
-  --zone-1: light-dark(#EB6834, #D95926);
-  --zone-2: light-dark(#1BAF7A, #199E70);
-  --zone-3: light-dark(#EDA100, #C98500);
-  --zone-4: light-dark(#E87BA4, #D55181);
-  --zone-5: light-dark(#008300, #008300);
-  --zone-6: light-dark(#6250D6, #9085E9);
+  --wash: #F1EFE8;
+  --ink: #14261F;
+  --ink-2: #56605A;
+  --rule: #E4E1D9;
+  --rule-2: #BDBBB0;
+  --accent: #14332A;
+  --accent-ink: #FFFDF6;
+  --brand: #14332A;
+  --brand-ink: #FFFDF6;
+  --meter: #D9602E;
+  --good: #2A7453;
+  --warn: #85601A;
+  --bad: #B0461A;
+  /* The room: its wall and floor, the light through the door and from the lamp, the door, and the bag */
+  --wall: #E9E6DE;
+  --floor: #DDD9CE;
+  --light: #FFFDF6;
+  --beam: .95;
+  --glow: .8;
+  --door: #1B3A2F;
+  --door-2: #122A22;
+  --knob: #D8CDB2;
+  --flap: #14332A;
+  --cross: #FFFDF6;
+  /* The bag's band colours, one per zone of ZONES: quiet earths, since every band is labelled */
+  --zone-0: light-dark(#7FA3A8, #6E9499);
+  --zone-1: light-dark(#D08A63, #B87751);
+  --zone-2: light-dark(#7FA58C, #6C957B);
+  --zone-3: light-dark(#C9A95E, #A98C48);
+  --zone-4: light-dark(#C49A92, #A67E77);
+  --zone-5: light-dark(#5F7F5A, #5F7F5A);
+  --zone-6: light-dark(#8D8FA6, #7F819A);
   --zone-7: var(--ink-2);
-  /* Fraunces sets score numerals and nothing else; the wordmark keeps the Inter 700 it shipped in */
-  --f-display: "Fraunces", Georgia, serif;
   --f-body: "Figtree", system-ui, sans-serif;
-  --f-mark: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --paper: #15171A; --card: #1E2126; --ink: #F1EDE4; --ink-2: #A19F98; --rule: #2E3238; --rule-2: #4A4F57;
-    --accent: #F1EDE4; --accent-ink: #15171A; --brand: #8AA8FF; --brand-track: #28385F; --brand-ink: #15171A; --meter: #F07A45;
-    --good: #5BC489; --warn: #E2AE4A; --bad: #F2695C; color-scheme: dark;
+    --paper: #0E1916; --card: #15231F; --wash: #182722; --ink: #F1ECE1; --ink-2: #9DAAA2; --rule: #22332C; --rule-2: #486056;
+    --accent: #F1ECE1; --accent-ink: #14261F; --brand: #E8E0CF; --brand-ink: #14261F; --meter: #D9602E;
+    --good: #78B598; --warn: #D9B062; --bad: #F0905F;
+    --wall: #13221D; --floor: #0F1C18; --light: #FFE9C4; --beam: .42; --glow: .26; --door: #2A4238; --door-2: #1B2E27;
+    --knob: #E9D5AC; --flap: #E8E0CF; --cross: #FFF6E6; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper: #15171A; --card: #1E2126; --ink: #F1EDE4; --ink-2: #A19F98; --rule: #2E3238; --rule-2: #4A4F57;
-  --accent: #F1EDE4; --accent-ink: #15171A; --brand: #8AA8FF; --brand-track: #28385F; --brand-ink: #15171A; --meter: #F07A45;
-  --good: #5BC489; --warn: #E2AE4A; --bad: #F2695C; color-scheme: dark;
+  --paper: #0E1916; --card: #15231F; --wash: #182722; --ink: #F1ECE1; --ink-2: #9DAAA2; --rule: #22332C; --rule-2: #486056;
+  --accent: #F1ECE1; --accent-ink: #14261F; --brand: #E8E0CF; --brand-ink: #14261F; --meter: #D9602E;
+  --good: #78B598; --warn: #D9B062; --bad: #F0905F;
+  --wall: #13221D; --floor: #0F1C18; --light: #FFE9C4; --beam: .42; --glow: .26; --door: #2A4238; --door-2: #1B2E27;
+  --knob: #E9D5AC; --flap: #E8E0CF; --cross: #FFF6E6; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--card); }
-h1, h2, h3 { font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
-h2 { font-size: 1.2rem; letter-spacing: -.015em; }
-.wiz h2 { font-size: 1.4rem; }
+body { --top: var(--paper); margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--top); }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; margin: 0; line-height: 1.25; letter-spacing: -.01em; }
+h2 { font-size: 1.27rem; letter-spacing: -.015em; }
+.wiz h2 { font-size: 1.93rem; }
 h3 { font-size: 1.05rem; }
 p { margin: 0; }
 a { color: var(--ink); text-underline-offset: 2px; }
@@ -71,41 +81,40 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .how summary { cursor: pointer; width: fit-content; text-decoration: underline dotted; text-underline-offset: 3px; }
 .how p { max-width: 70ch; margin-top: 4px; }
 /* A panel folded behind one line, as a kit's checklist is while the kit has little in it */
-.fold > summary { cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 12px 16px; border: 1px solid var(--rule); border-radius: var(--r, 14px); background: var(--card); font-size: .9rem; font-weight: 600; list-style: none; }
+.fold > summary { cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 16px 0; border-top: 1px solid var(--rule); font-size: 1.07rem; font-weight: 500; list-style: none; }
 .fold > summary::-webkit-details-marker { display: none; }
 .fold > summary::after { content: "Show"; margin-left: auto; font-size: .82rem; font-weight: 500; color: var(--ink-2); }
 .fold[open] > summary::after { content: "Hide"; }
 .fold[open] > summary { margin-bottom: 10px; }
 .eyebrow { font-size: .8rem; font-weight: 500; color: var(--ink-2); }
 
-/* The header (#154, after Airbnb's): on desktop one row, the wordmark left, the tabs centred, each an illustrated
-   object beside its label with a heavy underline when selected, and the score and the account (web/runtime.js puts
-   it in .hdr-end on Vercel) right. On phones the tabs are a bottom bar with the same objects. */
-.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--card); border-bottom: 1px solid var(--rule); }
-.top-in, .wrap { max-width: 1320px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+/* The header: on desktop one row, the wordmark left, the tabs centred, each a line icon beside its label with an
+   underline when selected, and Leaving now, the score and the account (web/runtime.js puts it in .hdr-end on Vercel)
+   right. It takes the wall's colour over a room. On phones the tabs are a bottom bar with the same icons. */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--top); border-bottom: 1px solid var(--rule); }
+body:has(.scene) { --top: var(--wall); }
+body:has(.scene) .top { border-color: transparent; }
+body { --gut: 16px; }
+@media (max-width: 640px) { body { --gut: 20px; } }
+.top-in, .wrap { max-width: 1320px; margin: 0 auto; padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)); }
 .top-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch; gap: 24px; min-height: 80px; }
 .brand { display: flex; align-items: center; gap: 10px; justify-self: start; }
 .brand-mark { width: 28px; height: 28px; flex: none; }
 .brand-mark svg { display: block; width: 100%; height: 100%; }
-.case { display: block; flex: none; }
-.case .ct { stroke: var(--brand-track); }
-.case .cf { stroke: var(--brand); }
-.case .cs { fill: var(--brand); }
 /* The wordmark (founder's pick E, PR #91): the logo stands in for the space, so "Go [logo] Bag" is one lockup.
    Real spaces in the markup keep the heading's name "Go Bag"; the flex row lays out without them. */
-.brand h1 { font-family: var(--f-mark); display: flex; align-items: center; gap: .22em; font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
-.brand h1 .go { color: var(--brand); }
-.brand h1 .brand-mark { margin-top: -.12em; }
+.brand h1 { display: flex; align-items: center; gap: .3em; font-size: 1.25rem; font-weight: 600; letter-spacing: -.015em; line-height: 1; white-space: nowrap; }
 .brand h1 .brand-mark { width: 34px; height: 34px; }
 .hdr-end { display: flex; align-items: center; justify-content: flex-end; gap: 10px; justify-self: end; }
-.hdr-score { font-size: .8rem; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px; background: var(--paper); border-radius: 999px; padding: 4px 14px; white-space: nowrap; }
+.hdr-score { font-size: .8rem; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 5px; padding: 0 4px; white-space: nowrap; order: -1; }
 .hdr-score:empty { display: none; }
-/* Go's way in, one tap from every tab: an everyday button, never Go's black or glow */
-.go-open { flex: none; gap: 6px; }
-.go-open .ic { width: 16px; height: 16px; }
-@media (min-width: 641px) and (max-width: 1000px) { .btn.sm.go-open { padding: 4px 12px; } .go-open .ic { display: none; } }
-/* The narrowest one-row header: Go, the score and the account button close up so the row still fits */
-@media (min-width: 641px) and (max-width: 760px) { .btn.sm.go-open { padding: 4px 10px; } .hdr-end { gap: 5px; } }
+/* Go's way in, one tap from every tab: an everyday outlined button that says when to press it, never Go's black or glow */
+.btn.go-open { flex: none; min-height: 36px; padding: 5px 16px; font-size: .95rem; font-weight: 500; background: none; }
+/* The narrowest one-row header: the tabs drop their icons and everything closes up so the row still fits */
+@media (max-width: 359px) { .btn.go-open { padding: 5px 10px; font-size: .87rem; } .hdr-end { gap: 5px; } }
+@media (max-width: 19em) { .hdr-score { display: none; } } /* very large text: Ready still shows the score */
+@media (min-width: 641px) and (max-width: 1000px) { .btn.go-open { padding: 5px 12px; font-size: .87rem; } }
+@media (min-width: 641px) and (max-width: 760px) { .btn.go-open { padding: 5px 10px; } .hdr-end { gap: 5px; } }
 /* Go (DESIGN.md, "Go: the hour it happens"): black over the whole app in light and dark alike, no motion, one order a
    screen. Its tokens are set here and nowhere else, so neither prefers-color-scheme nor data-theme reaches them. */
 #go { --go-ground: #000000; --go-ink: #F2F6F3; --go-ink-2: #A3B0AA; --go-glow: #BDF3A4; --go-rule: #2A302D;
@@ -136,19 +145,16 @@ body:has(#go:not([hidden])) { overflow: hidden; }
 .go-btn.main { background: var(--go-glow); border-color: var(--go-glow); color: #000000; }
 .go-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .go-row { box-sizing: border-box; width: 100%; min-height: 64px; padding: 12px 20px; border: 2px solid var(--go-ink-2); border-radius: 16px; background: none; color: var(--go-ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
-.hdr-score b { font-family: var(--f-display); font-size: 1.15rem; font-weight: 600; font-variation-settings: "SOFT" 60; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; }
-/* On Readiness the ring shows the score: the header's copy fades in as the ring passes under the header (the inset is the header's height), where scroll timelines work */
+.hdr-score b { font-size: 1.2rem; font-weight: 400; letter-spacing: -.02em; }
+/* On Ready the room shows the score: the header's copy fades in as the big one passes under the header (the inset is the header's height), where scroll timelines work */
 @keyframes hs { from { opacity: 0; } }
-body { timeline-scope: --rg; } .sum-score .ring { view-timeline: --rg; view-timeline-inset: 81px 0; }
+body { timeline-scope: --rg; } .sum-score .score { view-timeline: --rg; view-timeline-inset: 81px 0; }
 body:has(#v-overview:not([hidden])) .hdr-score { animation: hs linear both; animation-timeline: --rg; animation-range: exit; }
 nav.tabs { display: flex; align-items: stretch; gap: 40px; }
-nav.tabs button { display: flex; align-items: center; gap: 10px; background: none; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 0 4px; font-weight: 500; font-size: 1rem; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+nav.tabs button { display: flex; align-items: center; gap: 10px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0 4px; font-weight: 500; font-size: 1rem; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
 nav.tabs button[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
 nav.tabs button:hover { color: var(--ink); }
-nav.tabs .art { display: block; flex: none; width: 40px; height: 40px; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
-nav.tabs button:hover .art { transform: translateY(-2px) scale(1.06); }
-nav.tabs button[aria-current="page"] .art { transform: none; }
-@media (prefers-reduced-motion: reduce) { nav.tabs .art { transition: none; } nav.tabs button:hover .art { transform: none; } }
+nav.tabs .art { display: block; flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
 /* Narrow desktops and tablets: the same row, closer together */
 @media (min-width: 641px) and (max-width: 1000px) {
   .top-in { gap: 16px; }
@@ -156,52 +162,54 @@ nav.tabs button[aria-current="page"] .art { transform: none; }
   .brand h1 .brand-mark { width: 30px; height: 30px; }
   nav.tabs { gap: 20px; }
   nav.tabs button { gap: 6px; font-size: .92rem; }
-  nav.tabs .art { width: 32px; height: 32px; }
   .hdr-score .eyebrow:first-child { display: none; }
 }
 @media (min-width: 641px) and (max-width: 760px) {
-  nav.tabs { gap: 8px; }
-  nav.tabs button { gap: 4px; padding: 0 2px; }
-  nav.tabs .art { width: 28px; height: 28px; }
+  nav.tabs { gap: 14px; }
+  nav.tabs button { padding: 0 2px; }
+  nav.tabs .art { display: none; }
 }
 @media (max-width: 640px) {
   .top-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 0; padding-block: 10px; }
   .brand { min-width: 0; }
   .brand h1 { font-size: 1rem; }
   .brand h1 .brand-mark { width: 28px; height: 28px; }
-  .hdr-score { flex: none; padding: 3px 12px; }
-  .sum-score .ring { view-timeline-inset: calc(56px + env(safe-area-inset-top, 0px)) 0; }
-  .hdr-score .eyebrow:first-child { display: none; }
-  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; gap: 0; justify-content: space-around; background: var(--card); border-top: 1px solid var(--rule); padding: 8px max(8px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)); }
-  nav.tabs button { flex: 1; flex-direction: column; gap: 2px; padding: 2px 0 4px; border-bottom: 0; margin: 0; font-size: .72rem; position: relative; }
-  nav.tabs .art { width: 32px; height: 32px; }
-  /* The selected tab's mark: a short dark bar on the bar's top edge, where the underline would be on desktop */
-  nav.tabs button[aria-current="page"]::before { content: ""; position: absolute; top: -9px; left: 50%; width: 32px; height: 3px; margin-left: -16px; border-radius: 0 0 3px 3px; background: var(--ink); }
-  nav.tabs .tab-n { position: absolute; top: 0; left: calc(50% + 10px); background: var(--brand); color: var(--brand-ink); border-radius: 999px; padding: 0 5px; font-size: .65rem; line-height: 1.5; }
+  .hdr-score { flex: none; }
+  .hdr-score .eyebrow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sum-score .score { view-timeline-inset: calc(56px + env(safe-area-inset-top, 0px)) 0; }
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; gap: 0; justify-content: space-around; background: var(--paper); border-top: 1px solid var(--rule); padding: 8px max(8px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)); }
+  nav.tabs button { flex: 1; flex-direction: column; gap: 3px; padding: 2px 0 4px; border-bottom: 0; margin: 0; font-size: .8rem; font-weight: 400; position: relative; }
+  nav.tabs .tab-n { position: absolute; top: 0; left: calc(50% + 10px); background: var(--brand); color: var(--brand-ink); border-radius: 999px; padding: 0 5px; font-size: .65rem; font-weight: 600; line-height: 1.5; }
   main.wrap { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 }
 
+/* A room (Ready's walk, Kits' line-up) runs edge to edge: its border-image paints wall and floor past the column on
+   both sides, which adds nothing to the page's width */
+.scene { --fl: 68px; position: relative; border-image: linear-gradient(var(--wall) calc(100% - var(--fl)), var(--floor) 0) fill 0 / 0 / 0 100vw; }
+body:has(.scene) main.wrap { padding-top: 0; gap: 0; }
+body:has(.scene) #banner:not(:empty) { padding: 12px 0; border-image: linear-gradient(var(--wall), var(--wall)) fill 0 / 0 / 0 100vw; }
+#banner { display: grid; gap: 8px; }
 main.wrap { padding-block: 24px 64px; display: grid; gap: 24px; }
 section.view { display: grid; gap: 24px; min-width: 0; }
 .stack { display: grid; gap: 10px; min-width: 0; }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.panel { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 20px 24px; min-width: 0; }
-@media (max-width: 560px) { .panel { padding: 16px; border-radius: 14px; } }
-.notice { border: 1px solid var(--rule); border-radius: 12px; background: var(--card); padding: 12px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: .9rem; }
+/* A section: a hairline over it, no box. Side by side, each has its own. */
+.panel { border-top: 1px solid var(--rule); padding: 20px 0 4px; min-width: 0; }
+.notice { border: 1px solid var(--rule-2); border-radius: 14px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; font-size: .9rem; }
 .notice p { max-width: 70ch; }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: .9rem; cursor: pointer; transition: background-color .15s, border-color .15s, transform .1s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 8px 18px; font-weight: 600; font-size: .9rem; cursor: pointer; transition: background-color .15s, border-color .15s, transform .1s; }
 .btn:hover { background: color-mix(in srgb, var(--accent) 86%, var(--paper)); }
 .btn:active { transform: scale(.98); }
-.btn.ghost { background: var(--card); color: var(--ink); border-color: var(--rule-2); }
-.btn.ghost:hover { border-color: var(--ink); background: var(--card); }
-.btn.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
-.btn.sm { min-height: 32px; padding: 4px 14px; font-size: .82rem; }
+.btn.ghost { background: none; font-weight: 500; color: var(--ink); border-color: var(--rule-2); }
+.btn.ghost:hover { border-color: var(--ink); background: none; }
+.btn.danger { background: var(--bad); border-color: var(--bad); color: var(--paper); }
+.btn.sm { min-height: 34px; padding: 5px 14px; font-size: .87rem; }
 .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
 .x { background: none; border: 0; color: var(--ink-2); cursor: pointer; padding: 4px 8px; border-radius: 999px; font-size: 1.1rem; line-height: 1; }
 .x:hover { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
 
-input[type=text], input[type=number], input[type=month], input[type=date], input[type=tel], select, textarea { background: var(--card); border: 1px solid var(--rule-2); border-radius: 8px; padding: 7px 10px; min-width: 0; }
+input[type=text], input[type=number], input[type=month], input[type=date], input[type=tel], select, textarea { background: var(--card); border: 1px solid var(--rule-2); border-radius: 10px; padding: 8px 11px; min-width: 0; }
 input[type=text]:focus, input[type=number]:focus, input[type=month]:focus, input[type=date]:focus, input[type=tel]:focus, select:focus, textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 1px var(--ink); }
 textarea { width: 100%; min-height: 64px; resize: vertical; }
 label.f { display: grid; gap: 6px; font-size: .85rem; font-weight: 500; color: var(--ink-2); }
@@ -209,39 +217,41 @@ label.f > input, label.f > select { color: var(--ink); font-size: .95rem; font-w
 
 /* Overview */
 .ell { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sum { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 16px 32px; }
-/* The kits and expiring lists sit at the top of their column, however tall the score beside them is */
-.sum > .stack { align-content: start; }
-.sum .sec-h ~ .sec-h { margin-top: 18px; }
+/* The walk: the bag stands as far along the floor as the household is ready (--at, 0 to 100), the door open at the end,
+   and its shadow where the next step would put it. --din is how far the door stands in from the room's right edge. */
+.walk { --din: 0px; height: 386px; margin-inline: calc(-1 * var(--gut)); }
+.walk .sum-score { position: absolute; left: var(--gut); top: 26px; z-index: 2; }
+.walk-door { position: absolute; right: var(--din); bottom: 0; width: 390px; height: 386px; overflow: visible; }
+.walk::before { content: ""; position: absolute; inset: 0 0 var(--fl); background: radial-gradient(circle 230px at calc(100% - 58px - var(--din)) calc(100% - 99px), color-mix(in srgb, var(--light) calc(var(--glow) * 100%), transparent), transparent); }
+.walk-door .lt { fill: var(--light); } .walk-door .kn { fill: var(--knob); }
+.walk-door .b0 { stop-color: var(--light); stop-opacity: var(--beam); } .walk-door .b1 { stop-color: var(--light); stop-opacity: 0; }
+.walk-door .d0 { stop-color: var(--door); } .walk-door .d1 { stop-color: var(--door-2); }
+.walk-bag { position: absolute; bottom: calc(var(--fl) - 1px); left: calc(40px + (100% - 140px - var(--din)) * var(--at) / 100); width: 66px; height: 94px; margin-left: -33px; stroke-linecap: round; stroke-linejoin: round; }
+.walk-bag .ln { fill: none; stroke: var(--flap); } .walk-bag .fl { fill: var(--flap); } .walk-bag .bd { fill: var(--meter); } .walk-bag .cr { fill: var(--cross); stroke: var(--cross); }
+.walk-bag.ghost { opacity: .13; } .walk-bag.ghost .bd { fill: var(--flap); } .walk-bag.ghost .cr { display: none; }
+@media (min-width: 761px) { .walk { --din: 170px; height: 400px; margin-inline: 0; } .walk .sum-score { left: 0; top: 34px; } }
+/* Under the room: what to do next, the kits, then the household's figures. Two columns when there's room */
+.ready { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 72px; padding: 28px 0 8px; align-items: start; }
+@media (min-width: 861px) { .ready { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); padding-top: 40px; } .ready > .kits-now { grid-column: 2; grid-row: 1 / span 2; } .ready:not(:has(> .next)) > .kits-now { grid-row: 1; } }
+.kits-now .sec-h ~ .sec-h { margin-top: 24px; }
+.house { display: grid; gap: 12px; align-content: start; }
 /* The household's counts wrap between facts, never inside one; its dollars are a label and a figure a line */
 .counts span { white-space: nowrap; }
-.facts { margin: 0; max-width: 360px; border-top: 1px solid var(--rule); font-size: .85rem; }
-.facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.facts { margin: 0; border-top: 1px solid var(--rule); }
+.facts > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
 .facts dt { color: var(--ink-2); }
 .facts dd { margin: 0 0 0 auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.facts dd.fact-n { flex-basis: 100%; text-align: right; font-size: .78rem; color: var(--ink-2); }
-.sum .sum-score { border-right: 1px solid var(--rule); padding-right: 28px; }
-.sum-score { display: grid; gap: 8px; align-content: start; }
-@media (max-width: 760px) { .sum { grid-template-columns: 1fr; } .sum .sum-score { border-right: 0; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 16px; } }
-.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.facts dd b { font-size: 1.2rem; font-weight: 400; }
+.facts dd.fact-n { flex-basis: 100%; text-align: right; font-size: .82rem; color: var(--ink-2); }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .ic-s { width: 14px; height: 14px; }
 .cat-td { display: flex; align-items: center; gap: 6px; color: var(--ink-2); }
 .shop-chk > .ic { color: var(--ink-2); margin-top: 1px; }
 .gain { color: var(--good); font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.score { display: flex; align-items: baseline; gap: 6px; }
-.score .num { font-family: var(--f-display); font-size: 3.2rem; font-weight: 600; font-variation-settings: "SOFT" 60; font-variant-numeric: lining-nums; line-height: .9; letter-spacing: -.02em; }
-.score .of { color: var(--ink-2); }
-.ring { position: relative; width: 132px; height: 132px; }
-.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.ring circle { fill: none; stroke-width: 11; }
-.ring .trk { stroke: var(--rule); }
-.ring .val { stroke: var(--c); stroke-linecap: round; transition: stroke-dasharray .7s cubic-bezier(.2, .8, .2, 1); }
-.ring .score { position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
-.ring .score .num { font-size: 2.6rem; }
-.ring .score .of { font-size: .78rem; }
-@media (prefers-reduced-motion: reduce) { .ring .val { transition: none; } }
-.score .band { margin-left: 8px; }
-.ring + .band { margin-top: 8px; }
+.score { display: flex; align-items: baseline; gap: 10px; }
+.score .num { font-size: 5.9rem; font-weight: 300; line-height: .9; letter-spacing: -.05em; }
+.score .of { color: var(--ink-2); font-size: 1.27rem; }
+@media (min-width: 761px) { .score .num { font-size: 7.4rem; } }
 .gaps { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); column-gap: 24px; }
 .gaps li { display: grid; grid-template-columns: minmax(0, 7.5em) auto minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: .88rem; }
 .gaps li b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -258,16 +268,16 @@ label.f > input, label.f > select { color: var(--ink); font-size: .95rem; font-w
 /* The emergencies: one column of rows, read top to bottom in their order, each its name, its ratings, score and needs,
    with an opened one's panel under its row. The name's button covers the whole row. */
 .hz-grid { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--rule); }
-.hz-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; gap: 4px 12px; align-items: baseline; align-content: start; padding: 9px 0 10px; border-bottom: 1px solid var(--rule); font-size: .9rem; }
+.hz-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; gap: 4px 12px; align-items: baseline; align-content: start; padding: 13px 0 14px; border-bottom: 1px solid var(--rule); }
 .hz-row.off :is(.hz-nm, .hz-needs, .bar, .pct) { opacity: .5; }
 .kit-name { display: flex; gap: 8px; align-items: baseline; background: none; border: 0; padding: 2px 0; text-align: left; cursor: pointer; }
-.kit-name b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.kit-name b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 500; font-size: 1.13rem; }
 .kit-name .mode { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .kit-name:hover b, .hz-row:hover .hz-tg, .hz-row.open .hz-tg { text-decoration: underline; text-underline-offset: 2px; }
 .hz-nm { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
 .hz-nm .mode, .hz-tg { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hz-nm .mode { flex: 1 1 0; }
-.hz-tg { flex: 0 1 auto; font-weight: 600; background: none; border: 0; padding: 2px 0; text-align: left; cursor: pointer; }
+.hz-tg { flex: 0 1 auto; font-weight: 500; background: none; border: 0; padding: 2px 0; text-align: left; cursor: pointer; }
 .hz-tg::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
 .hz-tg:focus-visible { outline: 0; }
 .hz-tg:focus-visible::after { outline: 2px solid var(--brand); }
@@ -313,7 +323,7 @@ label.f > input, label.f > select { color: var(--ink); font-size: .95rem; font-w
 .need.miss, .need.part { color: var(--ink); }
 .need.have, .need.have .ic { color: var(--good); }
 .need .amt, .need.more { color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.hz-panel { grid-column: 1 / -1; display: grid; gap: 10px; margin: 10px 0 14px; padding: 16px 20px; }
+.hz-panel { grid-column: 1 / -1; display: grid; gap: 10px; margin: 10px 0 8px; padding: 16px 0 0; }
 .hzp-needs { border-top: 1px solid var(--rule); }
 .hzp-need { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: .85rem; }
 .hzp-need .ic { align-self: start; margin-top: 2px; width: 16px; height: 16px; color: var(--ink-2); }
@@ -322,22 +332,22 @@ label.f > input, label.f > select { color: var(--ink); font-size: .95rem; font-w
 .hzp-need.have, .hzp-need.have .ic { color: var(--good); }
 .hzp-need .amt { font-variant-numeric: tabular-nums; color: var(--ink-2); white-space: nowrap; font-size: .8rem; text-align: right; }
 .hzp-note { display: block; font-size: .8rem; }
-.mode { font-size: .8rem; color: var(--ink-2); }
-.bar { height: 6px; background: var(--rule); border-radius: 999px; overflow: hidden; }
+.mode { font-size: .9rem; color: var(--ink-2); }
+.bar { height: 4px; background: var(--rule); border-radius: 999px; overflow: hidden; }
 .bar > span { display: block; height: 100%; background: var(--c); border-radius: 999px; }
-/* The band's word as a pill: neutral until the score is Ready, then green */
-.band { display: inline-flex; align-items: center; justify-self: start; font-size: .78rem; font-weight: 600; color: var(--ink); white-space: nowrap; background: var(--paper); border-radius: 999px; padding: 2px 10px; }
-.band.good { color: color-mix(in srgb, var(--good) 85%, var(--ink)); background: color-mix(in srgb, var(--good) 10%, var(--card)); }
+/* The band's word: ink until the score is Ready, then green */
+.band { display: inline-flex; align-items: center; justify-self: start; font-size: .9rem; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.band.good { color: var(--good); }
 .pct { font-size: .85rem; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; border: 1px solid transparent; background: var(--paper); color: var(--ink); border-radius: 999px; padding: 4px 11px 4px 9px; font-variant-numeric: tabular-nums; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; border: 1px solid transparent; background: var(--wash); color: var(--ink); border-radius: 999px; padding: 4px 11px 4px 9px; font-variant-numeric: tabular-nums; }
 .chip .ic { color: var(--ink-2); }
 .chip.full { border-color: color-mix(in srgb, var(--good) 30%, transparent); background: color-mix(in srgb, var(--good) 9%, var(--card)); }
 .chip.full .ic { color: var(--good); }
 /* An essential pill: present is .chip.full with a check, missing is outlined with an empty circle and its points. */
 .chip:is(.ess, .cnt) { line-height: 1.3; text-align: left; max-width: 100%; }
 .chip:is(.ess, .cnt) .ic { stroke-width: 2; }
-.chip:is(.ess, .cnt).miss { background: var(--card); border-color: var(--rule-2); }
+.chip:is(.ess, .cnt).miss { background: none; border-color: var(--rule-2); }
 .chip:is(.ess, .cnt) .gain { font-size: inherit; }
 button.chip:is(.ess, .cnt) { min-height: 32px; font-family: inherit; cursor: pointer; }
 button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
@@ -360,11 +370,14 @@ button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
   .hz-needs { flex-wrap: nowrap; overflow: hidden; }
   .hz-needs:not(:has(.more)) { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
   .hz-needs .more { position: sticky; right: 0; flex: none; padding-left: 20px; background: linear-gradient(to right, transparent, var(--paper) 16px); }
-  .hz-panel { padding: 14px 16px; }
 }
 /* The whole row opens its kit: the name's button covers it, and a chevron at the end says so */
-.kit-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 72px 40px 14px; gap: 2px 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: .9rem; }
-.kit-row .kit-miss { grid-column: 1 / -1; margin-top: -2px; }
+.kit-row { position: relative; display: grid; grid-template-columns: 25px minmax(0, 1fr) auto 14px; gap: 2px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.kit-row > .kit-ic { width: 25px; height: 25px; stroke-width: 1.35; }
+.kit-row .kit-name { flex-direction: column; gap: 1px; }
+.kit-row .kit-name > * { flex: none; max-width: 100%; white-space: nowrap; }
+.kit-row .pct { font-size: 1.47rem; font-weight: 300; letter-spacing: -.02em; }
+.kit-row .kit-miss { grid-column: 2 / -1; }
 .kit-name::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
 .kit-name:focus-visible { outline: 0; }
 .kit-name:focus-visible::after { outline: 2px solid var(--brand); }
@@ -372,11 +385,10 @@ button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
 .kit-row:hover .chev { color: var(--ink); transform: translateX(2px); }
 @media (prefers-reduced-motion: reduce) { .kit-row .chev { transition: none; } }
 /* Status plates (DESIGN.md): the form says whether a thing counts (filled, a band, an outline) and the color repeats
-   it, so no status rests on color alone. Edges and strikes are 1.5px, the next step's 2px; radius a quarter of the side. */
+   it, so no status rests on color alone. Edges and strikes are 1.5px; radius a quarter of the side. */
 .plate { position: relative; display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border: 1.5px solid var(--ink-2); border-radius: 7px; overflow: hidden; color: var(--ink-2); }
 .plate[hidden], .strip-n[hidden] { display: none; }
 .plate .ic { width: 60%; height: 60%; stroke-width: 1.7; }
-.plate.p40 { width: 40px; height: 40px; border-radius: 10px; }
 .plate.p48 { width: 48px; height: 48px; border-radius: 12px; }
 .plate.p20 { width: 20px; height: 20px; border-radius: 5px; } .plate.p20 .ic { stroke-width: 2.4; }
 .plate.packed { background: var(--good); border-color: var(--good); color: var(--card); }
@@ -386,27 +398,32 @@ button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
 .plate.expired { border-color: var(--bad); color: var(--bad); }
 .plate.expired::after { content: ""; position: absolute; left: 50%; top: 50%; width: 150%; height: 1.5px; background: var(--bad); transform: translate(-50%, -50%) rotate(-45deg); }
 .plate.get, .plate.uncounted, .plate.none { border-style: dashed; }
-.plate.next { border: 2px solid var(--brand); color: var(--brand); }
-/* A kit's strip on Readiness: what needs doing first, with what doesn't fit counted at its end (fitStrips) */
+/* A kit's strip on Ready: what needs doing first, with what doesn't fit counted at its end (fitStrips) */
 /* Nothing in a strip is a control: a tap anywhere on it opens the kit, like the rest of the row */
-.kit-row .strip { pointer-events: none; grid-column: 1 / -1; display: flex; gap: 5px; align-items: center; overflow: hidden; margin: 4px 0 2px; }
+.kit-row .strip { pointer-events: none; grid-column: 2 / -1; display: flex; gap: 5px; align-items: center; overflow: hidden; margin: 4px 0 2px; }
+/* What is still to get is the quiet part of a strip: its edge steps back, its icon stays */
+.strip .plate:is(.get, .uncounted, .none) { border-color: var(--rule-2); }
 .strip-n { flex: none; padding: 0 2px; font-size: .78rem; color: var(--ink-2); white-space: nowrap; }
 /* What it costs (#138): the kits' table */
 .cost-grid { display: grid; gap: 16px; }
 .cost-t { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .9rem; }
-.cost-t th, .cost-t td { padding: 7px 0; border-bottom: 1px solid var(--rule); text-align: right; font-weight: 400; background: none; color: var(--ink); font-size: inherit; vertical-align: baseline; }
+.cost-t th, .cost-t td { padding: 12px 0; border-bottom: 1px solid var(--rule); text-align: right; font-weight: 400; background: none; color: var(--ink); font-size: inherit; vertical-align: baseline; }
 .cost-t tr:last-child > * { border-bottom: 0; }
-.cost-t th:first-child { text-align: left; font-weight: 600; padding-right: 8px; }
-.cost-t thead th { font-size: .75rem; color: var(--ink-2); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.cost-t th:first-child { text-align: left; font-weight: 500; padding-right: 8px; }
+.cost-t thead th { font-size: .87rem; color: var(--ink-2); font-weight: 400; padding-top: 0; }
 .cost-t th:not(:first-child), .cost-t td { width: 84px; padding-left: 8px; }
 .kit-cost b, .cost-sum b { font-variant-numeric: tabular-nums; }
-.kit-pct { font-family: var(--f-display); font-size: 2rem; font-weight: 600; font-variation-settings: "SOFT" 60; font-variant-numeric: lining-nums; line-height: 1; letter-spacing: -.02em; }
-.exp-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--rule); font-size: .88rem; }
-.exp-row .flag { flex: none; font-size: .75rem; font-weight: 500; }
+.kit-pct { font-size: 2.6rem; font-weight: 300; line-height: 1; letter-spacing: -.04em; }
+.exp-row { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.exp-row .ell b { font-weight: 500; }
+.exp-row .flag { flex: none; font-size: .87rem; font-weight: 500; }
 .exp-row { align-items: center; } .exp-row .ell { flex: 1; } .exp-row .btn, .exp-on { flex: none; }
-/* The next best step: one thing to do, above the score */
-.panel.next { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; border-color: color-mix(in srgb, var(--brand) 45%, var(--rule)); }
-.next > .stack { gap: 3px; flex: 1 1 200px; min-width: 0; } .next > .plate { align-self: flex-start; } .next-t { font-size: 1.05rem; overflow-wrap: anywhere; }
+/* The next step: one thing to do, right under the room */
+.next { display: grid; gap: 20px; justify-items: start; }
+.next > .stack { gap: 4px; min-width: 0; } .next .eyebrow { font-size: 1rem; font-weight: 400; } .next .muted { font-size: 1.07rem; }
+.next-t { font-size: 1.93rem; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; overflow-wrap: anywhere; text-wrap: balance; }
+.next .btn { min-height: 52px; padding: 10px 34px; font-size: 1.07rem; }
+@media (max-width: 640px) { .next .btn { width: 100%; } }
 .kit-chk { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--ink-2); margin: 0; }
 .kit-chk.stale { color: var(--warn); }
 .cost-unp { display: block; white-space: nowrap; }
@@ -414,43 +431,36 @@ button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
 .shop-kit { display: grid; gap: 6px; justify-items: start; } .ord-tag { color: var(--ink-2); font-weight: 500; }
 .shop-kit .ord[aria-pressed="true"] { border-style: dashed; }
 @media (max-width: 560px) {
-  /* On a phone a kit's row says everything in full: its name beside the bar, what kind of kit it is on a line of its
-     own, and two lines of what it is missing. The name's button spans the row, and its name leaves the bar, score and
-     chevron their room (72 + 40 + 14 and three 12px gaps). */
-  .kit-row { align-items: start; }
-  .kit-name { grid-column: 1 / -1; grid-row: 1; flex-wrap: wrap; gap: 0 8px; }
-  .kit-name b { max-width: calc(100% - 162px); }
-  .kit-name .mode { flex: 1 0 100%; white-space: normal; }
-  .kit-row > .bar { grid-area: 1 / 2; margin-top: 11px; } .kit-row > .pct { grid-area: 1 / 3; margin-top: 2px; } .kit-row > .chev { grid-area: 1 / 4; margin-top: 6px; }
+  /* On a phone a kit's row says everything in full: its kind wraps, and two lines of what it is missing */
+  .kit-row .kit-name .mode { white-space: normal; }
+  [data-drop="photos"] > .row:first-child > .btn { width: 100%; min-height: 52px; font-size: 1.07rem; }
   .kit-row .kit-miss { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; margin-top: 0; }
   /* An expiring item's name and kit wrap instead of cutting short */
   .exp-row .ell { white-space: normal; }
 }
 
 /* Kits */
-/* One column: the kit list is a row of cards across the top with the plan bar at its right end, and the open kit takes
-   the full width below. At phone width the list stacks and the bar is fixed above the bottom nav (further down). */
+/* One column: the line-up of kits across the top, a room edge to edge with the plan at its right end, and the open kit
+   below. At phone width the line-up scrolls sideways and the plan is fixed above the bottom nav (further down). */
 .kits-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
-.plan-bar { display: flex; align-items: center; gap: 16px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px; }
+.plan-bar { display: flex; align-items: center; gap: 16px; }
 .plan-bar .stack { gap: 2px; }
 @media (min-width: 861px) {
-  .kits-grid { gap: 16px 24px; }
+  .kits-grid { gap: 32px 24px; }
   .kits-grid:has(> .plan-bar) { grid-template-columns: minmax(0, 1fr) auto; }
   .kits-grid > .kit-main { grid-column: 1 / -1; grid-row: 2; }
   .kits-grid > .plan-bar { grid-column: 2; grid-row: 1; }
-  .kits-list { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
-  .kits-list > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .kits-list > .tags { display: contents; }
-  .kits-list .tag { flex: 0 1 280px; min-width: 200px; width: auto; }
-  .kits-list > .add-kit { flex: none; padding-inline: 20px; }
-  /* The add form takes a line of its own under the cards: its right margin fills the line, so no card stretches to its height */
-  .kits-list > form { flex: 0 0 min(420px, 100%); margin-right: max(0px, calc(100% - 420px)); }
+  .kits-grid > .plan-bar { align-self: start; z-index: 2; padding-top: 34px; text-align: right; }
+  .plan-bar { flex-direction: column; align-items: flex-end; gap: 12px; }
 }
 /* The open kit: its name, Packed | To get and Delete on one row; readiness and what holds it side by side when there's room */
 .kit-main { container: kit / inline-size; }
-.kit-hd { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 16px; }
+.kit-hd { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 16px; }
+.kit-hd + .panel { border-top: 0; padding-top: 0; }
+.kit-hd h2 { font-size: 1.93rem; line-height: 1.2; letter-spacing: -.02em; }
 .kit-hd > .kit-ttl { flex: 1 1 220px; min-width: 0; }
-.kit-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.kit-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px 40px; }
+.ctr-add { align-self: start; }
 @container kit (min-width: 640px) { .kit-top:has(> :nth-child(2)) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
 /* At desktop width, until a bag or box is named, its card is only as wide as its button, and readiness takes the rest */
 @media (min-width: 861px) { @container kit (min-width: 640px) { .kit-top:has(> .ctr-card > .ctr-add) { grid-template-columns: minmax(0, 1fr) auto; } } }
@@ -463,28 +473,35 @@ button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
 @container (min-width: 600px) { .pack-body { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } .pack-body > .pack-txt { padding-top: 26px; } }
 @media (max-width: 860px) {
   .kits-grid:has(> .plan-bar) { padding-bottom: 88px; }
-  .plan-bar { position: fixed; z-index: 5; inset: auto 0 0; justify-content: space-between; border-width: 1px 0 0; border-radius: 0; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+  .plan-bar { position: fixed; z-index: 5; background: var(--paper); border: solid var(--rule); inset: auto 0 0; justify-content: space-between; border-width: 1px 0 0; border-radius: 0; padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 }
-@media (max-width: 640px) { .plan-bar { bottom: calc(55px + 1.08rem + env(safe-area-inset-bottom, 0px)); padding-bottom: 10px; } .kits-grid:has(> .plan-bar) { padding-bottom: 98px; } }
-.tags { display: grid; gap: 8px; }
-.add-kit, .ctr-add { justify-content: center; border-style: dashed; }
-.tag { position: relative; text-align: left; background: var(--card); color: var(--ink); border: 1px solid var(--rule); border-radius: 14px; padding: 10px 60px 10px 10px; cursor: pointer; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; align-content: center; gap: 0 12px; width: 100%; line-height: 1.3; transition: border-color .15s; }
-.tag:hover { border-color: var(--rule-2); }
-.tag[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-.tag-img { grid-row: span 3; width: 48px; height: 48px; border-radius: 10px; background: var(--paper); color: var(--ink-2); display: grid; place-items: center; overflow: hidden; }
-.tag-img img { width: 100%; height: 100%; object-fit: cover; }
-.tag-img .ic { width: 22px; height: 22px; }
-/* A kit with a photo: a listing card, the photo across its top */
-.tag.ph { grid-template-columns: minmax(0, 1fr); padding: 0 0 10px; overflow: hidden; }
-.tag.ph .tag-img { grid-row: auto; width: 100%; height: auto; aspect-ratio: 5 / 2; border-radius: 0; margin-bottom: 8px; }
-.tag.ph > :not(.tag-img, .tag-pct) { padding: 0 64px 0 12px; }
-.tag.ph .tag-pct { top: auto; bottom: 10px; transform: none; }
-.add-kit { align-self: center; }
-/* The case sits above the score in the same 60px gutter, so it takes no room from the kit's name. */
-.tag-pct { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1; font-family: var(--f-display); font-size: 1.15rem; font-weight: 600; font-variation-settings: "SOFT" 60; font-variant-numeric: lining-nums tabular-nums; letter-spacing: -.01em; }
-.tag b { font-size: 1rem; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tag .mono { font-size: .72rem; color: var(--ink-2); }
-.tag .small { color: var(--ink-2); font-size: .8rem; }
+@media (max-width: 640px) { .plan-bar { bottom: calc(48px + 1.2rem + env(safe-area-inset-bottom, 0px)); padding-bottom: 10px; } .kits-grid:has(> .plan-bar) { padding-bottom: 98px; } }
+/* The line-up: every kit stands on the floor, filled with orange as far as it is packed, its name and score under it,
+   and the lamp hangs over the open one. The lamp is drawn in that kit's button, so it always hangs over the right kit. */
+.kits-list > h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.kits-list { gap: 20px; grid-template-columns: minmax(0, 1fr); }
+/* 234px of wall, then a floor tall enough for the words under each kit, whatever size the reader's text is */
+.lineup { --fl: max(124px, 7.75rem); margin-inline: calc(-1 * var(--gut)); }
+.tags { display: flex; height: calc(234px + var(--fl)); isolation: isolate; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-padding-inline: 40px; padding-inline: max(0px, calc(var(--gut) - 8px)); }
+.tag { position: relative; flex: 0 0 112px; min-width: 0; height: calc(234px + var(--fl)); padding: 0 4px; border: 0; background: none; color: var(--ink-2); display: flex; flex-direction: column; align-items: center; cursor: pointer; line-height: 1.35; text-align: center; }
+.tag > * { position: relative; z-index: 1; }
+.tag > .kit-fig { position: absolute; top: 119px; left: 50%; width: 100px; height: 118px; margin-left: -50px; opacity: .42; transition: opacity .15s; }
+.tag:hover > .kit-fig { opacity: .7; }
+.tag[aria-pressed="true"] { color: var(--ink); } .tag[aria-pressed="true"] > .kit-fig { opacity: 1; }
+.tag:focus-visible { outline-offset: -4px; border-radius: 16px; }
+.tag > .lamp { position: absolute; z-index: 0; left: 50%; top: 0; width: 176px; height: 358px; margin-left: -88px; pointer-events: none; }
+.tag > b, .tag > span { flex: none; }
+.tag > b { margin-top: 270px; max-width: 100%; font-size: 1rem; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tag[aria-pressed="true"] > b { font-weight: 600; }
+.tag-pct { font-size: 1.33rem; font-weight: 300; line-height: 1.25; }
+.tag .small { max-width: calc(100% + 8px); font-size: .82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lineup .none { min-height: calc(126px + var(--fl)); padding: 150px var(--gut) 24px; position: relative; } .lineup .none .kit-fig { position: absolute; left: var(--gut); top: 11px; width: 100px; height: 118px; margin-left: -8px; } .lineup .none p { max-width: 34ch; }
+@media (min-width: 861px) { .lineup { margin-inline: -16px 0; } .tags { scrollbar-width: thin; scrollbar-color: var(--ink-2) transparent; } .tag { flex: 0 1 176px; min-width: 112px; } .kits-list > form { max-width: 420px; } }
+.kf-l { fill: none; stroke: var(--flap); } .kf-f { fill: var(--flap); } .kf-b { fill: var(--flap); fill-opacity: .07; } .kf-a { fill: var(--meter); } .kf-c { stroke: var(--flap); stroke-opacity: .3; }
+.ctr-add { justify-content: center; border-style: dashed; }
+.kit-fig .kf-d { fill: none; stroke: var(--flap); stroke-dasharray: 5 5; stroke-linecap: round; }
+.lamp .kf-lt { fill: var(--light); fill-opacity: var(--beam); filter: blur(4px); } .lamp .kf-cn { filter: blur(5px); }
+.lamp .b0 { stop-color: var(--light); stop-opacity: var(--beam); } .lamp .b1 { stop-color: var(--light); stop-opacity: calc(var(--beam) * .25); }
 .photos { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
 .photos img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--rule); flex: none; background: var(--rule); }
 .tray { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -492,9 +509,9 @@ button.chip:is(.ess, .cnt):hover { border-color: var(--ink); }
 .tray-ph img { display: block; width: 80px; height: 80px; object-fit: cover; border-radius: 10px; border: 1px solid var(--rule); background: var(--rule); }
 .tray-ph .x { position: absolute; top: 4px; right: 4px; background: var(--card); padding: 1px 6px; font-size: 1rem; }
 .drop-on { outline: 2px dashed var(--ink); outline-offset: 2px; }
-.tbl-wrap { container-type: inline-size; overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); }
+.tbl-wrap { container-type: inline-size; overflow-x: auto; border: 1px solid var(--rule); border-radius: 14px; }
 table { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: .86rem; }
-th { text-align: left; font-weight: 500; font-size: .78rem; color: var(--ink-2); padding: 10px 8px; border-bottom: 1px solid var(--rule); background: var(--paper); }
+th { text-align: left; font-weight: 500; font-size: .78rem; color: var(--ink-2); padding: 10px 8px; border-bottom: 1px solid var(--rule); background: var(--wash); }
 td { padding: 3px 6px; border-bottom: 1px solid var(--rule); vertical-align: middle; }
 tr:last-child td { border-bottom: 0; }
 td input:not([type=checkbox]), td select { width: 100%; padding: 5px 6px; background: transparent; border-color: transparent; }
@@ -514,9 +531,9 @@ td.val { padding-right: 8px; }
 .th-sort { white-space: nowrap; background: none; border: 0; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
 .th-sort[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
 .th-sort:hover { color: var(--ink); }
-tr.addrow td { background: var(--paper); }
+tr.addrow td { background: var(--wash); }
 .working { display: flex; gap: 10px; align-items: center; }
-.pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); animation: pulse 1.2s ease-in-out infinite; flex: none; }
+.pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--meter); animation: pulse 1.2s ease-in-out infinite; flex: none; }
 @keyframes pulse { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
 
@@ -554,7 +571,7 @@ tr.addrow td { background: var(--paper); }
 .pet { display: grid; grid-template-columns: minmax(0, 1fr) 90px 32px; gap: 8px; align-items: center; max-width: 420px; }
 @media (max-width: 640px) { .person { grid-template-columns: minmax(0, 1fr) 76px 32px; } .person .needs { grid-column: 1 / -1; grid-row: 2; } .person .pneeds { grid-row: 3; } .person .conds { grid-row: 4; } }
 .cond-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; align-items: start; }
-.cond { border: 1px solid var(--rule); border-radius: 12px; background: var(--card); transition: border-color .15s; }
+.cond { border: 1px solid var(--rule); border-radius: 12px; transition: border-color .15s; }
 .cond:hover { border-color: var(--rule-2); }
 .cond.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .cond-t { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; padding: 10px 12px 10px 38px; cursor: pointer; position: relative; }
@@ -587,7 +604,7 @@ textarea.ed { width: 100%; min-height: 0; resize: none; margin: 0; }
 .seg8 { display: flex; gap: 3px; }
 .seg8 i { width: 18px; height: 6px; border-radius: 3px; background: var(--rule); }
 .seg8 i.on { background: var(--good); }
-.hh-place { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 14px 18px; }
+.hh-place { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 18px 0 0; }
 .hh-where { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 1rem; min-width: 0; }
 .hh-where > .ic { color: var(--ink-2); }
 .hh-veh { display: inline-flex; align-items: baseline; gap: 4px; }
@@ -604,12 +621,12 @@ textarea.ed { width: 100%; min-height: 0; resize: none; margin: 0; }
 .bars i:nth-child(1) { height: 5px; } .bars i:nth-child(2) { height: 8px; } .bars i:nth-child(3) { height: 12px; }
 .bars.l3 i, .bars.l2 i:nth-child(-n+2), .bars.l1 i:nth-child(1) { background: var(--ink); }
 .hh-sec { gap: 12px; }
-.hh-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; align-items: start; }
-.hh-card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; padding: 14px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.hh-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 32px; align-items: start; }
+.hh-card { border-top: 1px solid var(--rule); padding: 18px 0; display: grid; gap: 10px; align-content: start; min-width: 0; }
 .hh-who { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
 .hh-who > .x { align-self: start; margin: -4px -6px 0 0; }
-.av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: .95rem; }
-.av.pt { background: var(--paper); color: var(--ink-2); border: 1px dashed var(--rule-2); }
+.av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--wash); color: var(--ink); font-weight: 500; font-size: 1.05rem; }
+.av.pt { background: none; color: var(--ink-2); border: 1px dashed var(--rule-2); }
 .hh-nm { display: grid; gap: 1px; min-width: 0; justify-items: start; }
 .ed.nm { font-weight: 600; font-size: 1rem; width: 100%; }
 .hh-age { display: inline-flex; white-space: nowrap; align-items: baseline; gap: 4px; font-size: .8rem; color: var(--ink-2); }
@@ -617,13 +634,13 @@ textarea.ed { width: 100%; min-height: 0; resize: none; margin: 0; }
 .hh-size span { display: inline-flex; gap: 3px; align-items: center; }
 .hh-size .ic { width: 13px; height: 13px; }
 .chip.hn, .chip.add { cursor: pointer; font: inherit; font-size: .78rem; }
-.chip.hn { background: var(--paper); color: var(--ink); }
+.chip.hn { background: var(--wash); color: var(--ink); }
 .chip.hn .ic { color: inherit; width: 13px; height: 13px; }
 .chip.add { background: none; border: 1px dashed var(--rule-2); color: var(--ink-2); padding: 3px 10px; }
 .chip.add:hover, .chip.hn:hover { border-color: var(--brand); color: var(--brand); }
 .hh-pick { display: grid; gap: 2px; font-size: .85rem; border: 1px solid var(--rule-2); border-radius: 12px; padding: 6px; }
 .hh-pick label { display: flex; gap: 8px; align-items: center; padding: 5px 8px; border-radius: 8px; cursor: pointer; }
-.hh-pick label:hover { background: var(--paper); }
+.hh-pick label:hover { background: var(--wash); }
 .hh-pick input { accent-color: var(--ink); }
 .hh-pick > div { padding: 4px 8px 2px; }
 /* Health-need chips and the note share a row; the note takes what's left, or wraps under the chips */
@@ -638,42 +655,43 @@ textarea.ed { width: 100%; min-height: 0; resize: none; margin: 0; }
 .hh-med .st.bad { color: var(--bad); font-weight: 600; } .hh-med .st.warn { color: var(--warn); font-weight: 600; }
 .hh-med .st .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .hh-med .st input { font-size: .8rem; font-weight: 400; color: var(--ink-2); }
-.hh-add { border-style: dashed; background: none; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; min-height: 112px; }
-.hh-plan { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.hh-add { border: 1px dashed var(--rule-2); border-radius: 12px; margin: 14px 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; min-height: 112px; }
+.hh-plan { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 28px 40px; align-items: start; }
 .hh-route { grid-column: 1 / -1; }
 .card-h { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.card-h b { font-size: 1.07rem; font-weight: 500; }
 .route { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr)); position: relative; }
 .route::before { content: ""; position: absolute; left: 22px; right: calc((100% - 72px) / 3 - 22px); top: 21px; border-top: 2px dashed var(--rule-2); }
 .stop { position: relative; display: grid; gap: 6px; padding-right: 16px; align-content: start; justify-items: start; min-width: 0; }
 .stop.home { padding-right: 28px; }
-.stop .node { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--card); border: 2px solid var(--ink); position: relative; z-index: 1; font-weight: 700; }
-.stop.home .node { background: var(--ink); color: var(--card); }
+.stop .node { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); border: 1.5px solid var(--ink); position: relative; z-index: 1; font-weight: 500; }
+.stop.home .node { background: var(--accent); color: var(--accent-ink); }
 .stop.empty .node { border-style: dashed; border-color: var(--rule-2); color: var(--ink-2); }
 .stop .when { font-size: .75rem; color: var(--ink-2); }
 .stop.home .when { width: 44px; text-align: center; }
 .ed.what { font-weight: 600; font-size: .95rem; width: 100%; }
 .shut { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.valve { border-radius: 12px; padding: 12px; display: grid; gap: 6px; align-content: start; background: var(--paper); min-width: 0; }
+.valve { border-radius: 12px; padding: 12px; display: grid; gap: 6px; align-content: start; background: var(--wash); min-width: 0; }
 .valve .k { display: flex; gap: 6px; align-items: center; font-weight: 600; font-size: .85rem; }
 .valve .ed { font-size: .88rem; width: 100%; }
 .valve .tip { font-size: .72rem; color: var(--ink-2); }
 .contact { display: flex; gap: 14px; align-items: center; }
-.call { width: 52px; height: 52px; border-radius: 50%; background: var(--good); color: #fff; display: grid; place-items: center; flex: none; }
+.call { width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
 .call .ic { width: 22px; height: 22px; }
-.call.off { background: var(--paper); color: var(--ink-2); border: 1px dashed var(--rule-2); }
+.call.off { background: none; color: var(--ink-2); border: 1px dashed var(--rule-2); }
 .contact .ed { width: 100%; }
 .contact .ed.nm { font-size: 1.05rem; }
-.hh-notes { display: grid; gap: 4px; padding: 14px 18px; cursor: text; }
+.hh-notes { display: grid; gap: 4px; padding: 18px 0 0; cursor: text; }
 .hh-rv { display: flex; gap: 12px 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .hh-rv .l { display: flex; gap: 12px; align-items: center; min-width: 0; flex: 1 1 280px; }
 .hh-rv h3 { font-size: 1rem; }
-.spark { width: 36px; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--brand) 12%, transparent); color: var(--brand); display: grid; place-items: center; flex: none; }
+.spark { width: 36px; height: 36px; border-radius: 50%; background: var(--wash); color: var(--ink); display: grid; place-items: center; flex: none; }
 @media (max-width: 860px) { .hh-plan { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
-  .hh-sep { display: none; } .hh-place .re { margin-left: 0; } .hh-place { padding: 12px 14px; }
+  .hh-sep { display: none; } .hh-place .re { margin-left: 0; }
   /* Two cards a row; one alone on its row fills it */
-  .hh-people { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
-  .hh-card { flex: 1 1 40%; padding: 12px; } .hh-card.wide, .hh-add { flex-basis: 100%; } .hh-add { min-height: 0; }
+  .hh-people { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0 20px; }
+  .hh-card { flex: 1 1 40%; padding: 16px 0; } .hh-card.wide, .hh-add { flex-basis: 100%; } .hh-add { min-height: 0; }
   .hh-who { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; } .av { width: 34px; height: 34px; }
   .route { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .route::before { left: 21px; right: auto; top: 22px; bottom: 22px; border-top: 0; border-left: 2px dashed var(--rule-2); }
@@ -785,11 +803,14 @@ tr.picked td { background: color-mix(in srgb, var(--bad) 8%, transparent); }
 .d-more .chev { flex: none; width: 14px; height: 14px; margin-left: auto; transform: rotate(90deg); }
 .d-more[aria-expanded="true"] .chev { transform: rotate(-90deg); }
 /* The Contents panel: a Flat-lay | List switch, and the flat-lay's zones of item tiles, 4 a row on a phone and more as it widens. */
-.seg { display: inline-flex; padding: 2px; border: 1px solid var(--rule-2); border-radius: 999px; background: var(--card); }
+.seg { display: inline-flex; padding: 2px; border: 1px solid var(--rule-2); border-radius: 999px; }
 .seg button { min-height: 30px; padding: 3px 14px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: inherit; font-size: .82rem; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 500; }
 /* A kit's Packed | To get switch: min-width 0, or a long name's unwrapped width would set the column's */
 .kit-sw { min-width: 0; max-width: 100%; }
+.seg.kit-sw { order: 1; flex: 1 0 100%; gap: 28px; padding: 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
+.kit-sw button { min-height: 46px; padding: 0; margin-bottom: -1px; border-bottom: 2px solid transparent; border-radius: 0; font-size: 1.13rem; }
+.kit-sw button[aria-pressed="true"] { background: none; color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
 /* Review: a sheet over the page, the whole screen on a phone. There the sheet scrolls itself, so a classic scrollbar
    sits inside it and never narrows it */
 html:has(.review-sheet) { overflow: hidden; }
@@ -802,13 +823,13 @@ html:has(.review-sheet) { overflow: hidden; }
 .fl-h { font-size: .8rem; font-weight: 500; color: var(--ink-2); }
 .fl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
 @media (min-width: 561px) { .fl-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; } }
-.fl-tile, .fl-add { position: relative; display: flex; flex-direction: column; gap: 1px; min-width: 0; min-height: 76px; padding: 8px 5px 6px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font-size: .72rem; line-height: 1.25; }
+.fl-tile, .fl-add { position: relative; display: flex; flex-direction: column; gap: 1px; min-width: 0; min-height: 76px; padding: 8px 5px 6px; border: 1px solid transparent; border-radius: 12px; background: var(--wash); color: var(--ink); font-size: .75rem; line-height: 1.25; }
 .fl-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 4px; margin-bottom: 3px; }
 .fl-pic { width: 100%; height: 52px; object-fit: contain; }
 /* An item's status on its picture: a plate on a card backing, so an outline never sits on the photo */
 .fl-badge { position: absolute; top: -2px; right: 0; display: grid; border-radius: 5px; background: var(--card); }
 .fl-top:has(.fl-pic) { position: relative; }
-.fl-top:has(.fl-pic) .fl-q { position: absolute; top: -2px; left: 0; padding: 0 4px; border-radius: 6px; background: var(--paper); }
+.fl-top:has(.fl-pic) .fl-q { position: absolute; top: -2px; left: 0; padding: 0 4px; border-radius: 6px; background: var(--wash); }
 .fl-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-weight: 500; }
 .fl-exp { color: var(--ink-2); font-size: .68rem; }
 .fl-q { min-width: 0; overflow-wrap: anywhere; font-size: .72rem; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -817,7 +838,7 @@ html:has(.review-sheet) { overflow: hidden; }
 .fl-tile.expired .fl-exp { color: var(--bad); font-weight: 500; }
 .fl-tile.soon { border-color: var(--warn); box-shadow: inset 0 0 0 1px var(--warn); }
 .fl-tile.soon .fl-exp { color: var(--warn); font-weight: 500; }
-.fl-add { align-items: center; justify-content: center; border-style: dashed; border-color: var(--rule-2); background: var(--card); font: inherit; font-size: .78rem; font-weight: 500; text-align: center; cursor: pointer; }
+.fl-add { align-items: center; justify-content: center; border-style: dashed; border-color: var(--rule-2); background: none; font: inherit; font-size: .78rem; font-weight: 500; text-align: center; cursor: pointer; }
 .fl-add:hover { border-color: var(--ink); }
 
 /* A present tile's button fills its tile. Its item's fields open under the tile's row, across the grid: dense packing
@@ -834,11 +855,12 @@ html:has(.review-sheet) { overflow: hidden; }
 .fl-f input, .fl-f select { width: 100%; } .fl-f.cat-td select { flex: 1; width: auto; }
 .fl-f a { align-self: flex-start; } .fl-f .flag { font-size: .78rem; font-weight: 500; }
 .kit-ck > div > .ess-blk:first-child { border-top: 0; padding-top: 0; }
+.fold > .panel { border-top: 0; padding-top: 0; }
 .selbar { display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; padding: 12px 16px; border: 1px solid var(--bad); border-radius: 12px; background: color-mix(in srgb, var(--bad) 7%, var(--card)); }
 .selbar b { font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.hdr-score.up b { color: color-mix(in srgb, var(--good) 85%, var(--ink)); transition: color .2s; }
-.fly { position: fixed; z-index: 30; pointer-events: none; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.15rem; color: var(--good); background: var(--card); border: 1px solid var(--good); border-radius: 4px; padding: 0 6px; }
+.hdr-score.up b { color: var(--good); transition: color .2s; }
+.fly { position: fixed; z-index: 30; pointer-events: none; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.15rem; color: var(--good); background: var(--card); border: 1px solid var(--good); border-radius: 999px; padding: 0 10px; }
 .hdr-score b { transition: color .8s; }
 .shop-row.flash { animation: flash 1.4s ease-out; }
 @keyframes flash { from { background: color-mix(in srgb, var(--good) 18%, transparent); } to { background: transparent; } }
@@ -887,11 +909,11 @@ html:has(.review-sheet) { overflow: hidden; }
   <div class="top-in">
     <div class="brand"><h1><span class="go">Go</span> <span class="brand-mark" aria-hidden="true"></span> <span>Bag</span></h1></div>
     <nav class="tabs" id="tabs" aria-label="Sections">
-      <button data-act="tab" data-v="overview">Readiness</button>
+      <button data-act="tab" data-v="overview">Ready</button>
       <button data-act="tab" data-v="kits">Kits</button>
       <button data-act="tab" data-v="household">Household</button>
     </nav>
-    <div class="hdr-end"><button type="button" class="btn sm go-open" id="go-open" data-act="goOpen" aria-label="Go: an emergency, one step at a time"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4H6v16h7.5"/><path d="M10.5 12h9.5M17 8.5l3.5 3.5-3.5 3.5"/></svg>Go</button><div class="hdr-score" id="hdr-score"></div></div>
+    <div class="hdr-end"><button type="button" class="btn ghost go-open" id="go-open" data-act="goOpen" aria-label="Leaving now: an emergency, one step at a time">Leaving now</button><div class="hdr-score" id="hdr-score"></div></div>
   </div>
 </header>
 <main class="wrap">
@@ -1046,7 +1068,7 @@ const S = {
   listKit: null, // the kit whose Contents panel shows List; any other kit shows Flat-lay. Memory only: never saved
   flOpen: null, // the item whose flat-lay tile shows its fields, cleared when a kit is opened. Memory only
   toGet: null, // the kit whose switch is on To get; any other kit shows Packed. Memory only
-  badPics: new Set(), // kit photos that failed to load: their cards fall back to the kit's icon. Memory only, so a reload tries again
+
   allKits: location.hash === "#shop" || null, // true while the Review sheet is open (#121). Memory only
   ctr: null, // the open container editor: { id, ...typed }
   hhDraft: null, hhDirty: false, wiz: null, condOpen: new Set(), how: new Set(),
@@ -1123,10 +1145,10 @@ const ICONS = {
 };
 const icon = (k, cls = "ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${Object.hasOwn(ICONS, k) ? ICONS[k] : ICONS.other}</svg>`;
 /* A status plate (DESIGN.md, Status plates): an icon in a rounded square whose form says whether the thing counts.
-   `st` is a kitLines status, an itemStatus, or "next"; `size` is 28 (a kit strip), 40 (a next step), 48 (a flat-lay
+   `st` is a kitLines status, or an itemStatus; `size` is 28 (a kit strip), 48 (a flat-lay
    item with no picture) or 20 (a badge on an item's picture). `name` and the status word are its accessible name;
    pass no name for a plate whose button already says it. */
-const PLATE_WORD = { packed: "packed", soon: "expiring soon", short: "short", expired: "expired", get: "to get", next: "next step", uncounted: "doesn't count yet", none: "doesn't count" };
+const PLATE_WORD = { packed: "packed", soon: "expiring soon", short: "short", expired: "expired", get: "to get", uncounted: "doesn't count yet", none: "doesn't count" };
 const plate = (k, st, name, size = 28) => `<span class="plate ${st} p${size}"${name ? ` role="img" aria-label="${esc(name + ": " + PLATE_WORD[st])}"` : ` aria-hidden="true"`}>${icon(k)}</span>`;
 /* A kit's strip: one plate per checklist line, what needs doing first. Every plate is in the markup, and fitStrips
    hides what doesn't fit behind "+n more" and "n packed" (stripFit). */
@@ -1150,30 +1172,37 @@ function fitStrips() {
       more.setAttribute("aria-label", `${f.more} more: ${plates.slice(f.gaps, g).map(x => x.getAttribute("aria-label")).join(", ")}`); }
   }
 }
-/* A kit's readiness gauge (#49), beside its score on each kit card: a supply case whose outline fills. Two halves run from the bottom centre up
-   each side and meet under the handle, filled to the score; handle, seam, latches and cross stay solid. */
-const caseScore = s => Math.round(Math.min(100, Math.max(0, Number(s) || 0)));
-function caseParts(score, size) {
-  const s = caseScore(score), halves = ["M32 54H13A5 5 0 0 1 8 49V26A5 5 0 0 1 13 21H32", "M32 54H51A5 5 0 0 0 56 49V26A5 5 0 0 0 51 21H32"];
-  const fill = !s ? "" : halves.map(d => `<path class="cf" d="${d}" pathLength="100"${s < 100 ? ` style="stroke-dasharray:${s} 100"` : ""}/>`).join("");
-  return `<g fill="none" stroke-width="${size <= 32 ? 6.5 : 5}" stroke-linecap="round" stroke-linejoin="round">`
-    + `<path class="cf" d="M25 21V17A2 2 0 0 1 27 15H37A2 2 0 0 1 39 17V21"/>${halves.map(d => `<path class="ct" d="${d}"/>`).join("")}${fill}`
-    + `<path class="cf" d="M10.5 29H53.5"/></g><rect class="cs" x="15" y="25.5" width="6" height="7" rx="1.5"/><rect class="cs" x="43" y="25.5" width="6" height="7" rx="1.5"/>`
-    + `<path class="cs" d="M29.7 35H34.3V39.2H38.5V43.8H34.3V48H29.7V43.8H25.5V39.2H29.7Z"/>`;
+/* A kit in the line-up: its bag, bin or car bag, filled with orange from the bottom as far as it is packed. Its lines
+   take the page's colours from the kf- classes, so it follows light and dark. Drawn on a floor at y 0. */
+const KIT_FIG = {
+  go: { h: 56, c: [-28, 12], body: "M-37 -56H37L34 -9Q33 0 24 0H-24Q-33 0 -34 -9Z", top: '<path class="kf-l" stroke-width="7" d="M-15 -96V-103Q-15 -110 -8 -110H8Q15 -110 15 -103V-96"/><path class="kf-f" d="M-38 -62Q-38 -98 0 -98Q38 -98 38 -62Z"/>' },
+  home: { h: 50, c: [-25, 10], body: "M-42 -50H42L38 -7Q37 0 30 0H-30Q-37 0 -38 -7Z", top: '<rect class="kf-f" x="-46" y="-66" width="92" height="11" rx="4"/>' },
+  car: { h: 46, c: [-23, 9], body: "M-34 -46H34Q46 -46 46 -34V-10Q46 0 36 0H-36Q-46 0 -46 -10V-34Q-46 -46 -34 -46Z", top: '<path class="kf-l" stroke-width="5.5" d="M-16 -46Q-16 -64 0 -64Q16 -64 16 -46"/>' },
+};
+const pct100 = s => Math.min(100, Math.max(0, Number(s) || 0));
+function kitFig(type, score, i) {
+  const f = Object.hasOwn(KIT_FIG, type) ? KIT_FIG[type] : KIT_FIG.go, fill = Math.round(f.h * pct100(score)) / 100, [y, a] = f.c;
+  return `<svg class="kit-fig" viewBox="-50 -115 100 118" aria-hidden="true"><clipPath id="kf-${i}"><path d="${f.body}"/></clipPath>${f.top}<path class="kf-b" d="${f.body}"/><rect class="kf-a" clip-path="url(#kf-${i})" x="-50" y="${-fill}" width="100" height="${fill}"/><path class="kf-c" stroke-width="${a * .75}" d="M${-a} ${y}H${a}M0 ${y - a}V${y + a}"/><path class="kf-l" stroke-width="2.5" d="${f.body}"/></svg>`;
 }
-const caseMark = (score, size) => `<svg class="case" viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${caseParts(score, size)}</svg>`;
+const NO_KIT = `<svg class="kit-fig" viewBox="-50 -115 100 118" aria-hidden="true"><path class="kf-d" stroke-width="2" d="${KIT_FIG.home.body}"/><path class="kf-l" stroke-width="2" stroke-linecap="round" d="M-8 -25H8M0 -33V-17"/></svg>`;
+const LAMP = '<svg class="lamp" viewBox="0 0 176 358" aria-hidden="true"><defs><linearGradient id="kl" x1="0" y1="0" x2="0" y2="1"><stop class="b0" offset="0"/><stop class="b1" offset="1"/></linearGradient></defs><path class="kf-cn" fill="url(#kl)" d="M76 32H100L172 246H4Z"/><ellipse class="kf-lt" cx="88" cy="238" rx="82" ry="13"/><path class="kf-l" stroke-width="1.6" d="M88 0V22"/><path class="kf-f" d="M74 32Q76 20 88 20Q100 20 102 32Z"/></svg>';
+/* The walk's door and its bag. The bag is the logo's, in the page's colours, so it follows light and dark. Each is one line, so the
+   landing page can copy it (tools/landing.js). */
+const DOOR = '<svg class="walk-door" viewBox="0 66 390 386" aria-hidden="true"><defs><linearGradient id="wd-b" x1="1" y1="0" x2="0" y2="0"><stop class="b0" offset="0"/><stop class="b1" offset="1"/></linearGradient><linearGradient id="wd-d" x1="0" y1="0" x2="1" y2="0"><stop class="d0" offset="0"/><stop class="d1" offset="1"/></linearGradient></defs><path fill="url(#wd-b)" d="M304 384H358L330 452H60Z"/><path class="lt" d="M304 186H358V384H304Z"/><path fill="url(#wd-d)" d="M358 186L390 172V402L358 384Z"/><circle class="kn" cx="364" cy="288" r="2"/></svg>';
+const BAG = '<g transform="rotate(7 50 50)"><path class="ln" stroke-width="8" d="M56 62L66 74L64 87H73M44 62L38 76L24 80L21 73"/><path class="ln" stroke-width="5.8" d="M40 19V15C40 5 60 5 60 15V19"/><path class="fl" d="M41 18H59C70 18 76 24 76 31C76 32.5 75 33 74 33H26C25 33 24 32.5 24 31C24 24 30 18 41 18Z"/><path class="bd" d="M24 37H76V56C76 64 71 68 64 68H36C29 68 24 64 24 56Z"/><path class="cr" stroke-width="1.6" d="M45.116 39.1h9.768v8.316h8.316v9.768h-8.316v8.316h-9.768v-8.316h-8.316v-9.768h8.316Z"/></g>';
+const walkBag = (at, ghost) => `<svg class="walk-bag${ghost ? " ghost" : ""}" style="--at:${pct100(at)}" viewBox="16 0 66 94" aria-hidden="true">${BAG}</svg>`;
 /* The logo: a go bag running out of an open exit door, on exit-sign green. Its colours are fixed, like a sign's, so they
    are the same in light and dark. This is the drawing for 48px and under; web/logo.svg is the full one, for the
    home-screen icon. The cross is white on orange because a red cross on white is a protected emblem. */
 const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#00965A"/><path fill="#fff" d="M51 9H79V91H51Z"/><path fill="#0B2E23" d="M79 9L90 5.5V94.5L79 91Z"/><g transform="translate(-9 1.5) rotate(7 50 50) translate(0 0) scale(1)" stroke-linecap="round" stroke-linejoin="round"><g fill="#00965A" stroke="#00965A"><path d="M56 62L66 74L64 87H73M44 62L38 76L24 80L21 73" fill="none" stroke-width="15"/><path d="M40 20V15C40 5 60 5 60 15V20Z" stroke-width="12.5"/><path d="M41 18H59C70 18 76 24 76 31C76 32.5 75 33 74 33H26C25 33 24 32.5 24 31C24 24 30 18 41 18ZM24 30H76V45H24ZM24 37H76V56C76 64 71 68 64 68H36C29 68 24 64 24 56Z" stroke-width="5"/></g><g fill="none" stroke="#0B2E23"><path d="M56 62L66 74L64 87H73M44 62L38 76L24 80L21 73" stroke-width="10"/><path d="M40 19V15C40 5 60 5 60 15V19" stroke-width="7.5"/></g><path fill="#0B2E23" d="M41 18H59C70 18 76 24 76 31C76 32.5 75 33 74 33H26C25 33 24 32.5 24 31C24 24 30 18 41 18Z"/><path fill="#FF6B2C" d="M24 37H76V56C76 64 71 68 64 68H36C29 68 24 64 24 56Z"/><path fill="#fff" stroke="#fff" stroke-width="1.6" d="M45.116 39.1h9.768v8.316h8.316v9.768h-8.316v8.316h-9.768v-8.316h-8.316v-9.768h8.316Z"/></g></svg>';
 const tabIconHref = "data:image/svg+xml," + encodeURIComponent(LOGO);
 const KIT_ICON = { go: "bag", home: "home", car: "car" };
-/* The tabs' illustrated icons (#154): small objects with depth, in fixed colours that read on light and dark,
-   a ground shadow under each, and gradient ids of their own (each icon is drawn once, in the nav). */
+/* The tabs' line icons, in the label's own colour: the way out, a bag, a home */
+const tabIcon = d => `<svg class="art" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const TAB_ICON = {
-  overview: '<svg class="art" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ta-rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5D86F4"/><stop offset="1" stop-color="#1E43AE"/></linearGradient><radialGradient id="ta-face" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDE5F8"/></radialGradient></defs><ellipse cx="24" cy="44" rx="13" ry="2.4" fill="#0B1A44" opacity=".14"/><circle cx="24" cy="24" r="18.5" fill="url(#ta-rim)"/><circle cx="24" cy="24" r="14.5" fill="url(#ta-face)"/><g fill="none" stroke-width="3.2" stroke-linecap="round"><path d="M14.6 28.2A10 10 0 0 1 16.4 17.6" stroke="#E0612A"/><path d="M18.6 15.6A10 10 0 0 1 29.4 15.6" stroke="#EDA100"/><path d="M31.6 17.6A10 10 0 0 1 33.4 28.2" stroke="#1BAF7A"/></g><path d="M24 25.5L31 18.2" stroke="#222" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="25.5" r="2.6" fill="#222"/><path d="M11 19a14 14 0 0 1 9-8.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/></svg>',
-  kits: '<svg class="art" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ta-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F59360"/><stop offset="1" stop-color="#D2501C"/></linearGradient><linearGradient id="ta-flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E56A33"/><stop offset="1" stop-color="#BF4718"/></linearGradient><linearGradient id="ta-pocket" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB083"/><stop offset="1" stop-color="#EE7840"/></linearGradient></defs><ellipse cx="24" cy="44" rx="13" ry="2.4" fill="#3A1205" opacity=".14"/><g fill="none" stroke="#9E3A13" stroke-linecap="round"><path d="M20.5 11.5V9.8a3.5 3.5 0 0 1 7 0v1.7" stroke-width="2.6"/><path d="M10.8 22v-3M37.2 22v-3" stroke-width="3"/></g><rect x="10.5" y="11" width="27" height="31" rx="9" fill="url(#ta-bag)"/><path d="M10.5 20a9 9 0 0 1 9-9h9a9 9 0 0 1 9 9v1.5c-4 2.6-23 2.6-27 0z" fill="url(#ta-flap)"/><rect x="21.6" y="20.5" width="4.8" height="5" rx="1.2" fill="#FFD9C2"/><rect x="15" y="28" width="18" height="11.5" rx="4.5" fill="url(#ta-pocket)"/><path d="M18 31.6h12" stroke="#B9461A" stroke-width="1.6" stroke-linecap="round"/><path d="M22.5 35.2h3M24 33.7v3" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M14.2 15.2c1.5-1.5 3.4-2.3 5.8-2.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>',
-  household: '<svg class="art" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="ta-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#628BF6"/><stop offset="1" stop-color="#2346B5"/></linearGradient><linearGradient id="ta-wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#EBD6B4"/></linearGradient></defs><ellipse cx="24" cy="44" rx="15" ry="2.4" fill="#2A1A05" opacity=".14"/><rect x="31" y="10" width="4.5" height="9" rx="1" fill="#9A6440"/><rect x="12" y="21" width="24" height="21" rx="2" fill="url(#ta-wall)"/><path d="M8.5 23.5L24 9.5l15.5 14" fill="url(#ta-roof)" stroke="url(#ta-roof)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="21" y="30" width="7" height="12" rx="1.6" fill="#D2501C"/><circle cx="26.2" cy="36.5" r=".9" fill="#FFD9C2"/><rect x="14.5" y="27.5" width="5" height="5" rx="1" fill="#FFCF5C"/><path d="M17 27.5v5M14.5 30h5" stroke="#E2A82C" stroke-width=".9"/><rect x="30.5" y="27.5" width="3.2" height="5" rx="1" fill="#FFCF5C"/><path d="M13 21.5L24 12" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".45"/></svg>',
+  overview: tabIcon("M13 4h6v16h-6M4 12h10M10 8l4 4-4 4"),
+  kits: tabIcon("M7 9a5 5 0 0 1 10 0v11H7zM10 4V3h4v1M9 14h6"),
+  household: tabIcon("M4 11l8-7 8 7M6 10v10h12V10M10 20v-6h4v6"),
 };
 // One line up front and the full explanation a tap away; the ones you open stay open when the page re-renders
 const how = (id, body) => `<details class="how" data-how="${id}" ${S.how.has(id) ? "open" : ""}><summary>How this works</summary><p>${body}</p></details>`;
@@ -1260,7 +1289,7 @@ function viewBanner() {
   return parts.join("");
 }
 
-/* The one thing to do next, for the top of Readiness: the step worth the most points, a line already on the list
+/* The one thing to do next, for the top of Ready: the step worth the most points, a line already on the list
    before a gap that isn't; then what keeps a kit true (an item going out of date, a kit not looked through in six
    months), then the plan. null when there's nothing left, or for someone who can't change anything. */
 const KIT_STALE = 182; // days since a kit was last checked before it asks to be looked through again
@@ -1270,12 +1299,13 @@ function nextStep(M) {
   if (!S.canWrite) return null;
   if (!S.kits.length) return { t: "Add your first kit", d: "A go-bag, a home supply bin or a car kit. Photograph what's in it and your score fills in.", btn: `data-act="tab" data-v="kits"`, label: "Add a kit" };
   const cost = p => p === 0 ? "free, from home" : p == null ? "" : `about ${usd(p)}`, kitOf = id => S.kits.find(k => k.id === id)?.name;
+  const about = (why, price, kit) => [why, cap([price, kit && `goes in ${kit}`].filter(Boolean).join(", "))].filter(Boolean).join(". ") + ".";
   const line = shopItems().filter(e => !e.done && !e.ordered).map(e => ({ e, i: shopInfo(e, M) })).sort((a, b) => b.i.gain - a.i.gain)[0];
   const gap = splitListed(M.gaps).off.map(g => ({ g, gain: gapGain(M, g) })).sort((a, b) => b.gain - a.gain)[0];
-  if (line?.i.gain && line.i.gain >= (gap?.gain || 0)) return { cat: line.e.cat, name: line.i.line, t: line.i.price === 0 ? `From home: ${line.i.line}` : `Buy: ${line.i.line}`,
-    d: [`${pts(line.i.gain)}, the most of anything on your list`, cost(line.i.price), kitOf(shopKit(line.e)) && `goes in ${kitOf(shopKit(line.e))}`].filter(Boolean).join(" · "), btn: `data-act="shopOpen"`, label: "Open the shopping list" };
+  if (line?.i.gain && line.i.gain >= (gap?.gain || 0)) return { gain: line.i.gain, t: line.i.price === 0 ? `From home: ${line.i.line}` : `Buy: ${line.i.line}`,
+    d: about("The most of anything on your list", cost(line.i.price), kitOf(shopKit(line.e))), btn: `data-act="shopOpen"`, label: "Open the shopping list" };
   if (gap?.gain) { const n = gapName(gap.g), e = shopFromGap(gap.g, M.h);
-    return { cat: gap.g.cat, name: cap(n), t: `Get ${n}`, d: [`${pts(gap.gain)}, the most of anything you're missing`, cost(linePrice(e, M)), kitOf(shopKit(e)) && `goes in ${kitOf(shopKit(e))}`].filter(Boolean).join(" · "),
+    return { gain: gap.gain, t: `Get ${n}`, d: about("The most of anything you're missing", cost(linePrice(e, M)), kitOf(shopKit(e))),
       btn: `data-act="shopAdd" data-cat="${esc(gap.g.cat)}"${gap.g.essential ? ` data-essential="${esc(gap.g.essential)}"` : ""}`, label: "Add to shopping list" }; }
   const old = M.exp.find(x => !replaceLine(x.it.id));
   if (old) return { t: `Replace ${old.it.name}`, d: `${old.st === "expired" ? "Expired" : "Expires"} ${old.it.expires} · in ${old.kit}${old.st === "expired" ? " · it doesn't count until it's replaced" : ""}`, btn: `data-act="shopReplace" data-id="${esc(old.it.id)}"`, label: "Add to shopping list" };
@@ -1289,7 +1319,6 @@ const HZ_TOP = 5; // how many of a group's emergencies the Readiness list shows 
 function viewOverview(M) {
   const { h, results, overall, exp } = M;
   const sc = overall ?? 0;
-  const c = statusColor(sc);
   const assessed = S.hazards?.assessedAt;
   const hzNote = assessed
     ? `Hazard levels for <b>${esc(S.hazards.location || S.profile?.location || "your area")}</b> checked ${when(assessed)}.`
@@ -1317,32 +1346,31 @@ function viewOverview(M) {
     ${shown.length ? `<div class="hz-grid">${shown.map(r => hzRow(r, h, M)).join("")}</div>` : ""}
     ${low.size ? `<div class="grp-low"><button class="btn ghost sm" data-act="toggleLow" data-g="${key}" aria-expanded="${open}">${past.length ? (open ? `Show the first ${HZ_TOP} only` : `Show ${low.size} more`) : `${open ? "Hide" : "Show"} ${low.size} less likely`}</button></div>` : ""}</div>` : ""; };
   return `
-  ${step ? `<section class="panel next" id="next-step" aria-labelledby="next-h">${step.cat ? plate(step.cat, "next", step.name, 40) : ""}<div class="stack"><p class="eyebrow" id="next-h">Next best step</p><b class="next-t">${esc(step.t)}</b><p class="small muted">${esc(step.d)}</p></div><button class="btn sm" id="next-go" ${step.btn}>${esc(step.label)}</button></section>` : ""}
-  <div class="panel sum">
-    <div class="sum-score">
-      <p class="eyebrow">Household readiness</p>
-      <div class="ring" style="--c:${c}" role="img" aria-label="Readiness ${sc} out of 100">
-        <svg viewBox="0 0 132 132" aria-hidden="true"><circle class="trk" cx="66" cy="66" r="56"/><circle class="val" cx="66" cy="66" r="56" pathLength="100" stroke-dasharray="${sc} 100"/></svg>
-        <div class="score"><span class="num" style="color:${overall == null ? "var(--ink)" : statusInk(sc)}">${overall ?? "–"}</span><span class="of">of 100</span></div>
-      </div>
-      ${overall == null ? "" : bandTag(sc)}
-      <p class="mono small muted counts">${[pl(h.people, "person", "people"), pl(h.pets, "pet"), pl(S.kits.length, "kit"), pl(S.items.length, "item")].map((x, i, a) => `<span>${x}${i < a.length - 1 || exp.length ? " ·" : ""}</span>`).join(" ")}${exp.length ? ` <span style="color:var(--warn)">${exp.length} expiring</span>` : ""}</p>
-      <dl class="facts cost-sum">
-        <div><dt>Spent so far</dt><dd>${spentAmt(hc.spent)}</dd>${factNote(hc.spent.unpriced)}</div>
-        <div><dt>To close every gap</dt><dd>${toGetAmt(hc.toGet)}</dd>${factNote(hc.toGet.unpriced)}</div>
-      </dl>
-      ${S.kits.length && (open.length || M.gaps.length) ? `<div><button class="btn sm" id="ov-shop" data-act="shopOpen">Shopping list${[toBuy && `${toBuy} to buy`, ordered && `${ordered} ordered`].filter(Boolean).map(x => " · " + x).join("")}</button></div>` : ""}
-      <p class="small muted">${hzNote}</p>
-      ${how("score", "Your score is averaged across the emergencies that apply to you, weighted by how likely each one is, how bad it is to face unprepared and how much it matters to you.")}
-    </div>
-    <div class="stack">
-      <div class="sec-h"><h2>Kits</h2><span class="small muted">Each against a standard kit of its type</span></div>
+  <div class="scene walk">
+    <div class="sum-score"><div class="score" role="img" aria-label="Readiness ${sc} out of 100"><span class="num">${overall ?? "–"}</span><span class="of">of 100 ready</span></div></div>
+    ${DOOR}${step?.gain ? walkBag(sc + step.gain, true) : ""}${walkBag(sc)}
+  </div>
+  <div class="ready">
+    ${step ? `<section class="next" id="next-step" aria-labelledby="next-h"><div class="stack"><p class="eyebrow" id="next-h">Next step${step.gain ? `, ${pts(step.gain)}` : ""}</p><b class="next-t">${esc(step.t)}</b><p class="muted">${esc(step.d)}</p></div><button class="btn" id="next-go" ${step.btn}>${esc(step.label)}</button></section>` : ""}
+    <div class="stack kits-now">
+      <div class="sec-h"><h2>Your kits</h2><span class="small muted">Each against a standard kit of its type</span></div>
       ${S.kits.length ? `<div class="hz">${[...S.kits].sort((a, b) => M.kitRes[a.id].score - M.kitRes[b.id].score).map(k => kitRow(k, M.kitRes[k.id])).join("")}</div>`
         : `<p class="small muted">No kits yet. <button class="btn ghost sm" data-act="tab" data-v="kits">Add your first kit</button></p>`}
       <div class="sec-h"><h2>Expiring</h2><span class="small muted">Expired items don't count</span></div>
       ${exp.length ? `<div class="hz">${exp.map(x => `<div class="exp-row"><span class="ell"><b>${esc(x.it.name)}</b> <span class="muted">· ${esc(x.kit)}</span></span><span class="mono flag ${x.st}">${x.st === "expired" ? "Expired" : "Expires"} ${esc(x.it.expires)}</span>${replaceLine(x.it.id) ? `<span class="small muted exp-on">On your list</span>` : S.canWrite ? `<button class="btn ghost sm" data-act="shopReplace" data-id="${esc(x.it.id)}" aria-label="Add replacing ${esc(x.it.name)} to your shopping list">Replace</button>` : ""}</div>`).join("")}</div>`
         : `<p class="small muted">Nothing expires in the next 90 days${S.items.some(i => i.expires) ? "" : ". Add expiry dates to food, water, batteries and medications so they show up here"}.</p>`}
     </div>
+    <section class="house" aria-labelledby="house-h">
+      <div class="sec-h"><h2 id="house-h">Your household</h2>${overall == null ? "" : bandTag(sc)}</div>
+      <p class="mono small muted counts">${[pl(h.people, "person", "people"), pl(h.pets, "pet"), pl(S.kits.length, "kit"), pl(S.items.length, "item")].map((x, i, a) => `<span>${x}${i < a.length - 1 || exp.length ? " ·" : ""}</span>`).join(" ")}${exp.length ? ` <span style="color:var(--warn)">${exp.length} expiring</span>` : ""}</p>
+      <dl class="facts cost-sum">
+        <div><dt>Spent so far</dt><dd>${spentAmt(hc.spent)}</dd>${factNote(hc.spent.unpriced)}</div>
+        <div><dt>To close every gap</dt><dd>${toGetAmt(hc.toGet)}</dd>${factNote(hc.toGet.unpriced)}</div>
+      </dl>
+      ${S.kits.length && (open.length || M.gaps.length) ? `<div><button class="btn ghost" id="ov-shop" data-act="shopOpen">Shopping list${[toBuy && `${toBuy} to buy`, ordered && `${ordered} ordered`].filter(Boolean).map(x => " · " + x).join("")}</button></div>` : ""}
+      <p class="small muted">${hzNote}</p>
+      ${how("score", "Your score is averaged across the emergencies that apply to you, weighted by how likely each one is, how bad it is to face unprepared and how much it matters to you.")}
+    </section>
   </div>
 
   <div class="stack">
@@ -1378,7 +1406,6 @@ function costsSection(M) {
   </section>`;
 }
 function kitRow(k, r) {
-  const c = statusColor(r.score);
   const miss = r.rows.filter(x => x.cov < 1).sort((a, b) => a.cov - b.cov);
   // The missing essentials by name, in the categories' order, then the counted categories it is short on
   const lacks = Object.keys(ESSENTIALS).flatMap(cat => miss.find(x => x.cat === cat && x.ess)?.ess.filter(e => !e.have).map(e => essWord(cat, e.label)) || []);
@@ -1387,8 +1414,8 @@ function kitRow(k, r) {
     : [lacks.length ? `Missing ${lacks.length > 3 ? `${lacks.slice(0, 2).join(", ")} and ${lacks.length - 2} more` : orList(lacks, "and")}.` : "",
       short.length ? `Short on ${short.join(", ")}.` : ""].filter(Boolean).join(" ");
   return `<div class="kit-row">
+    ${icon(KIT_ICON[k.type], "ic kit-ic")}
     <button class="kit-name ell" data-act="gotoKit" data-id="${esc(k.id)}" title="Open ${esc(k.name)}"><b>${esc(k.name)}</b><span class="mode">${esc(r.std.label)} · ${esc(servesLine(r))}</span></button>
-    <div class="bar" style="--c:${c}"><span style="width:${r.score}%"></span></div>
     <div class="pct">${r.score}%</div>
     ${icon("chev", "ic chev")}
     ${plateStrip(kitLines(k, r))}
@@ -1576,13 +1603,10 @@ function viewKits(M) {
   return `<div class="kits-grid"${S.allKits ? " inert" : ""}>
     <div class="stack kits-list">
       <h2>Your kits</h2>
-      <div class="tags">${list.map(k => { const pic = k.photos?.find(p => !S.badPics.has(p)); return `<button class="tag${pic ? " ph" : ""}" data-act="openKit" data-id="${esc(k.id)}" aria-pressed="${k.id === S.openKit}">
-        <span class="tag-img">${pic ? `<img src="/_blob/${esc(pic)}" alt="" loading="lazy" data-pic="${esc(pic)}">` : icon(KIT_ICON[k.type])}</span>
-        <span class="mono">${esc(KIT_TYPES[k.type] || "Kit")}${isExampleKit(k) ? " · EXAMPLE" : ""}</span><b>${esc(k.name)}</b>
-        <span class="small">${pl(counts[k.id] || 0, "item")}${k.where ? " · " + esc(k.where) : ""}</span>
-        <span class="tag-pct" style="color:${statusInk(M.kitRes[k.id].score)}" aria-label="Readiness ${M.kitRes[k.id].score} percent">${caseMark(M.kitRes[k.id].score, 24)}${M.kitRes[k.id].score}%</span></button>`; }).join("") || `<p class="muted">No kits yet. Add the first one below: a go-bag, a home supply bin or a car kit.</p>`}</div>
-      ${!S.canWrite ? "" : S.kits.length && !S.addKit ? `<button class="btn ghost add-kit" data-act="addKit">+ Add a kit</button>` : `<form class="panel stack" data-submit="newKit">
-        <p class="eyebrow">Add a kit</p>
+      <div class="scene lineup">${list.length ? `<div class="tags">${list.map((k, i) => { const on = k.id === S.openKit, sc = M.kitRes[k.id].score; return `<button class="tag" data-act="openKit" data-id="${esc(k.id)}" id="tag-${esc(k.id)}" aria-pressed="${on}" title="${esc([k.name, KIT_TYPES[k.type] || "Kit", k.where].filter(Boolean).join(" · "))}">${on ? LAMP : ""}${kitFig(k.type, sc, i)}<b>${esc(k.name)}</b><span class="tag-pct" aria-label="Readiness ${sc} percent">${sc}%</span><span class="small">${isExampleKit(k) ? "EXAMPLE · " : ""}${pl(counts[k.id] || 0, "item")}</span></button>`; }).join("")}${S.canWrite && !S.addKit ? `<button class="tag add-kit" data-act="addKit">${NO_KIT}<b>Add a kit</b></button>` : ""}</div>`
+        : `<div class="none">${NO_KIT}<p class="muted">No kits yet. Add the first one below: a go-bag, a home supply bin or a car kit.</p></div>`}</div>
+      ${!S.canWrite || S.kits.length && !S.addKit ? "" : `<form class="stack" data-submit="newKit">
+        <h3>Add a kit</h3>
         <label class="f">Name<input type="text" id="nk-name" name="name" required placeholder="Hall closet go-bag" maxlength="60"></label>
         <label class="f">Type<select id="nk-type" name="type">${Object.entries(KIT_TYPES).map(([k, v]) => `<option value="${k}">${v}</option>`).join("")}</select></label>
         <label class="f">Where it's kept<input type="text" id="nk-where" name="where" placeholder="Garage shelf" maxlength="60"></label>
@@ -1698,7 +1722,7 @@ function kitDetail(kit, ready, M = model()) {
   ${sparse ? "" : top}
   ${S.canWrite ? `<div class="panel stack" data-drop="photos">
     <div class="row" style="justify-content:space-between">
-      <div><b>Photograph the contents</b>${items.length && !tray.length && !scanning ? "" : `<p class="small muted">Lay items out so labels face up. Add as many photos as you need, from the camera or your library, or drop them here. Claude reads them together, then you check the list before anything is saved.</p>`}</div>
+      <div><h3>Photograph the contents</h3>${items.length && !tray.length && !scanning ? "" : `<p class="small muted">Lay items out so labels face up. Add as many photos as you need, from the camera or your library, or drop them here. Claude reads them together, then you check the list before anything is saved.</p>`}</div>
       ${working ? `<button class="btn ghost" data-act="stopScan">Stop</button>` : tray.length ? "" : `<button class="btn" data-act="pickPhotos">Add photos</button>`}
     </div>
     ${shots}
@@ -1851,7 +1875,6 @@ function viewWizard(d) {
    each field. The wizard keeps its own form and saves at its last step. */
 const COND_CHIP = { meds: ["Daily medication", "medications"], allergy: ["Severe allergy", "allergy"], diabetes: ["Diabetes", "sugar"], heart: ["Heart condition", "cpr"],
   asthma: ["Asthma or COPD", "breathing"], seizures: ["Seizures", "seizure"], opioids: ["Opioid medication", "naloxone"], device: ["Powered device", "power"], mobility: ["Limited mobility", "person"] };
-const AV_ZONES = [0, 1, 2, 6, 4, 5];
 // An inline field sized to what it holds, for browsers without field-sizing
 const fit = (v, ph) => Math.max(String(v ?? "").length, String(ph || "").length, 2) + 1;
 function hhPlace(d) {
@@ -1895,7 +1918,7 @@ function hhPerson(m, i, meds) {
   const extra = { infant: "Diapers, formula, wipes", child: "Comfort or activity item", senior: "Raises cardiac risk" }[g];
   const hints = S.canWrite ? hintButtons(m, i) : "";
   return `<div class="hh-card ${pick || showMeds ? "wide" : ""}">
-    <div class="hh-who"><span class="av" style="background:var(--zone-${AV_ZONES[i % AV_ZONES.length]})" aria-hidden="true">${esc((m.label || "").trim().charAt(0).toUpperCase() || String(i + 1))}</span>
+    <div class="hh-who"><span class="av" aria-hidden="true">${esc((m.label || "").trim().charAt(0).toUpperCase() || String(i + 1))}</span>
       <div class="hh-nm"><input type="text" class="ed nm" id="hh-m${i}-label" value="${esc(m.label || "")}" data-input="hh" data-p="members.${i}.label" placeholder="Name or role" aria-label="Person ${i + 1} name" ${D()}>
         <label class="hh-age">${yearsOf(m) == null ? AGE[g][0] + " ·" : "age"} <input type="number" class="ed" min="0" max="120" step="1" id="hh-m${i}-years" value="${yearsOf(m) ?? ""}" size="3" data-input="hh" data-p="members.${i}.years" data-blank="1" placeholder="${yearsOf(m) == null ? "age" : ""}" aria-label="Person ${i + 1} age in years" ${D()}></label></div>
       ${S.canWrite ? `<button type="button" class="x" data-act="hhDel" data-k="members" data-i="${i}" aria-label="Remove ${esc(name)}">×</button>` : ""}
@@ -2202,12 +2225,23 @@ document.addEventListener("click", e => {
   if (again && drew.n !== drew.atClick) { e.preventDefault(); e.stopImmediatePropagation(); }
   else Object.assign(drew, { atClick: drew.n, t: e.timeStamp, x: e.clientX, y: e.clientY });
 }, true);
+// The line-up stays where it was scrolled to; a kit just opened is brought into it, with a little of the next one
+function showKit(x, opened) {
+  const row = $(".tags"), t = $('.tag[aria-pressed="true"]');
+  if (!row) return;
+  row.scrollLeft = x;
+  if (!opened || !t?.getBoundingClientRect) return;
+  const r = row.getBoundingClientRect(), k = t.getBoundingClientRect();
+  if (k.right > r.right) row.scrollLeft += k.right - r.right + 40;
+  else if (k.left < r.left) row.scrollLeft += k.left - r.left - 40;
+}
 function render() {
   if (hold.press || hold.blur) { hold.owed = 1; return; }
   hold.owed = 0; drew.n++;
   const a = document.activeElement, field = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
   const keep = a?.id ? { id: a.id, field, value: a.value, s: a.selectionStart, e: a.selectionEnd } : null;
   const sheetY = [".review-bg", ".review-sheet"].map(s => $(s)?.scrollTop || 0); // Review keeps its scroll through a redraw
+  const row = $(".tags"), rowX = row?.scrollLeft || 0; // and so does the line-up
   const M = model();
   if (S.sel.size) { const live = new Set(S.items.filter(i => i.kitId === S.openKit).map(i => i.id)); for (const id of S.sel) if (!live.has(id)) S.sel.delete(id); }
   if (!S.openKit && S.kits.length) S.openKit = [...S.kits].sort((x, y) => (x.createdAt || 0) - (y.createdAt || 0))[0].id;
@@ -2234,6 +2268,8 @@ function render() {
   const el = $("#v-" + S.view);
   el.innerHTML = S.view === "overview" ? viewOverview(M) : S.view === "kits" ? viewKits(M) : viewHousehold();
   fitStrips();
+  if (S.view === "kits") showKit(rowX, !row || drew.kit !== S.openKit);
+  drew.kit = S.openKit;
   if (keep) {
     const n = document.getElementById(keep.id);
     if (n) {
@@ -2289,6 +2325,7 @@ function countUp(from, to) {
   const step = t => {
     const k = Math.min(1, Math.max(0, t - t0) / 700), v = Math.round(from + (to - from) * (1 - (1 - k) ** 3));
     document.querySelectorAll("#hdr-score b, .sum-score .num").forEach(n => { n.textContent = v; });
+    $(".walk-bag:not(.ghost)")?.style.setProperty("--at", v);
     if (k < 1) S.upRaf = requestAnimationFrame(step);
   };
   cancelAnimationFrame(S.upRaf); S.upRaf = requestAnimationFrame(step);
@@ -2854,8 +2891,6 @@ document.addEventListener("input", e => {
     S.hhDirty = true;
   } else if (t.dataset.input === "ctr" && S.ctr) S.ctr[t.dataset.f] = t.value;
 });
-// A kit card whose photo won't load shows the kit's next photo, or its icon (error doesn't bubble, so capture)
-document.addEventListener("error", e => { const p = e.target.closest?.(".tag-img img")?.dataset.pic; if (p && !S.badPics.has(p)) { S.badPics.add(p); render(); } }, true);
 document.addEventListener("toggle", e => { const id = e.target.dataset?.how; if (id) e.target.open ? S.how.add(id) : S.how.delete(id); }, true);
 document.addEventListener("change", async e => {
   const t = e.target;
